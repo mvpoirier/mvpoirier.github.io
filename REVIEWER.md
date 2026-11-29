@@ -22,6 +22,14 @@
 6. If your tools can't do part of a brief (for example you have no browser), say so in the report and do the rest.
 7. Open a pull request that contains only your files in `docs/review/` and the queue row. Mark the row **Done (PR #n)**, then move on to the next Open brief. Stop when no Open briefs are left.
 
-## Effort
+## Effort and Setup
 
-Use the effort level in the queue row: **Medium** for proofreading and brainstorming, **High** for audits and design work, **Highest** only to re-check one disputed finding.
+Each queue row has an **Effort** level and a **Run with** suggestion picked for that task, one setup per tool family (for example "Neon High · Opus 5.5 Medium"). Use the setup for the tool you are in. If Run with is blank, use these defaults:
+
+| Effort | Typical tasks | Gemini (Antigravity) | Claude (Claude Code or a chat) |
+|---|---|---|---|
+| **Medium** | proofreading, brainstorming, idea lists, playtests | Neon, Medium | Sonnet 5.5, Medium |
+| **High** | audits (physics, data, content), code and security review, specs, design | Neon, High | Opus 5.5, High |
+| **Highest** | re-checking one disputed finding | Neon, Extra High | Opus 5.5, Max |
+
+If your tool names its settings differently, pick the nearest level. Record the model and level you actually used at the top of your report.
