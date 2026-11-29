@@ -8,7 +8,7 @@ Every AI agent working in this repo reads this file first, whatever model or too
 
 | Paths | Owner |
 |---|---|
-| `physics-lab/`, `mvphysics/`, `revision-lab/` (redirects) | MVPhysics Lab (private repo `mvphysics-lab`) |
+| `physics-lab/`, `mvphysics/` (redirect) | MVPhysics Lab (private repo `mvphysics-lab`) |
 | `science-lab/` | MYPoirier Science Lab (private repo `science-lab`) |
 | `mvplanner/` | MVPlanner (`mvplanner` repo) |
 | Everything else: `_config.yml`, `_layouts/`, `_includes/`, `_sass/`, `_posts/`, `style.scss`, root pages, `images/`, `media/`, `404.md`, `CNAME` | The website itself |
