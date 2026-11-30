@@ -56,7 +56,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.top .wrap { max-width: none; display: flex; align-items: center; gap: 12px; padding-block: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
 .brand-mark {
   width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
@@ -83,7 +83,7 @@ nav.menu a[aria-current="page"] { color: var(--ink); font-weight: 700; }
 }
 .hero h1 { font-size: clamp(2.4rem, 5.6vw, 3.8rem); font-weight: 800; letter-spacing: -.03em; }
 .hero h1 span { color: var(--accent); }
-.lede { font-size: clamp(1.08rem, 2vw, 1.25rem); max-width: 40ch; margin: 12px 0 0; }
+.lede { font-size: clamp(1.08rem, 2vw, 1.25rem); margin: 12px 0 0; }
 .social { margin-top: 20px; display: flex; gap: 10px; }
 .social a {
   width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
@@ -130,8 +130,8 @@ section.block { padding-block: 56px 0; }
 /* Page headers for Gallery and About */
 .page-head { padding-block: 48px 8px; }
 .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; }
-.page-head p { margin: 10px 0 0; color: var(--muted); max-width: 60ch; }
-.note { margin-top: 14px; font-size: .88rem; color: var(--muted); border-left: 3px solid var(--spark); padding-left: 12px; max-width: 60ch; }
+.page-head p { margin: 10px 0 0; color: var(--muted); }
+.note { margin-top: 14px; font-size: .88rem; color: var(--muted); border-left: 3px solid var(--spark); padding-left: 12px; }
 
 /* Gallery */
 .shelf { padding-block: 36px 0; }
@@ -162,7 +162,7 @@ section.block { padding-block: 56px 0; }
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: start; padding-top: 28px; }
 @media (max-width: 800px) { .about { grid-template-columns: 1fr; gap: 28px; } }
-.about-text p { margin: 0 0 1em; max-width: 62ch; }
+.about-text p { margin: 0 0 1em; }
 .facts { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .facts div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .facts div:last-child { border-bottom: 0; }
@@ -177,7 +177,7 @@ blockquote.feynman cite { display: block; margin-top: 8px; font-family: var(--mo
 
 footer { padding-block: 56px 36px; color: var(--muted); font-size: .84rem; }
 footer .wrap > div { border-top: 1px solid var(--line); padding-top: 20px; }
-footer p { margin: 0; max-width: 72ch; }
+footer p { margin: 0; }
 footer a { color: var(--muted); }
 
 /* v4 additions */
@@ -254,7 +254,7 @@ nav.menu a { white-space: nowrap; }
 }
 .card:hover { border-color: var(--accent); }
 .card .badge { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); font-family: var(--display); font-weight: 700; }
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); font-family: var(--display); font-weight: 700; font-size: .85rem; letter-spacing: -.02em; overflow: hidden; }
 .card .badge .ic { width: 18px; height: 18px; }
 .card .txt { min-width: 0; }
 .card .t { display: block; font-weight: 700; line-height: 1.3; }
