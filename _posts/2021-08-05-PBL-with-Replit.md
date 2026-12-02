@@ -18,6 +18,6 @@ A few interesting things learned from this PD excercise:
 - [x] Use of [Python dictionaries](https://www.w3schools.com/python/python_dictionaries.asp) to keep track of inventory items in any 'adventure game' format
 - [x] Providing instructions using [Markdown](https://www.markdownguide.org/) files within each Replit project to help guide and support student learning
 
-<iframe frameborder="1" width="100%" height="500px" src="https://replit.com/@PDJuly2021/Input-Loop-Adventure09Project-Text-Based-Adventu-mpoirier?lite=true"></iframe>
+<iframe loading="lazy" title="Replit project" frameborder="1" width="100%" height="500px" src="https://replit.com/@PDJuly2021/Input-Loop-Adventure09Project-Text-Based-Adventu-mpoirier?lite=true"></iframe>
 
 Mike

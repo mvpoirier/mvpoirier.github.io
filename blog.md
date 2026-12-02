@@ -3,23 +3,16 @@ layout: page
 title: Blog
 permalink: /blog/
 published: true
+intro: "My rarely updated blog: things on education, physics, coding projects and other geeky stuff."
 ---
-
-Welcome to my _rarely_ updated blog! A place for me to share things on education, physics, coding projects, and other random geeky stuff.
-
-<div class="posts">
-  {% for post in site.posts %}
-  <article class="post">
-    
-    <div style="background-color:Gainsboro;">
-      <h2>{{ post.date | date: "%B %e, %Y" }} - {{ post.title }}</h2>
-    </div>
-    
-    <div class="entry">
-      {{ post.excerpt }}
-    </div>
-
-    <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-  </article>
-  {% endfor %}
-</div>
+<ul class="postlist">
+{%- for post in site.posts %}
+  <li>
+    <a href="{{ post.url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+      <span class="t">{{ post.title }}</span>
+      <span class="s">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 150 }}</span>
+    </a>
+  </li>
+{%- endfor %}
+</ul>

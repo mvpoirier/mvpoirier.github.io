@@ -38,7 +38,7 @@ layout: post
 **Player 1** = Spacebar  
 **Player 2** = Left Shift Key  
 <!--Added additional pixels to width and height to remove iframe scrolling -->
-<iframe 
+<iframe loading="lazy" title="Embedded sketch" 
 width="475" height="625"
 frameborder="0" 
 src="https://raw.githack.com/mvpoirier/Javascript/master/flappyBirdClones/WEEK2_2/index.html">

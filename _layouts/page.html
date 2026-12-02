@@ -1,36 +1,15 @@
 ---
-layout: default
-published: true
+layout: mvp
 ---
-<!-- Adding MathJax support for LaTeX Code -->
-<!-- https://talk.jekyllrb.com/t/how-to-use-latex-on-jekyll/4119/3 -->
-<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
-
-<article class="page">
-
-  {% if page.url contains '404' %}
-  <h1 style=background-color:rgb(25,25,25);color:orangered; align="center">{{ page.title }}</h1>
-  {% else %}
-  <h1 style=background-color:#1c4587;color:White; align="center">{{ page.title }}</h1>  
-  {% endif %}
-  
-<!--
-  {% if page.url contains 'coding' %}
-  <h1 style=background-color:#1c4587;color:White; align="center">{{ page.title }}</h1>
-  {% endif %}
-
-  {% if page.url contains 'portfolio' %}
-<h1 style=background-color:#1c4587;color:White; align="center">{{ page.title }}</h1>
-  {% endif %}
-
-  {% if page.url contains 'physics' %}
-  <h1 style=background-color:#1c4587;color:White; align="center">{{ page.title }}</h1>
-  {% endif %}
--->
-
-  <!--<h1>{{ page.title }}</h1>-->
-
-  <div class="entry">
-    {{ content }}
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="/">Home</a> / {{ page.title }}</p>
+      <h1>{{ page.title }}</h1>
+      {%- if page.intro %}
+      <p>{{ page.intro }}</p>
+      {%- endif %}
+    </div>
+    <div class="prose">
+{{ content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' | replace: 'disabled="disabled" checked="checked" />', 'disabled="disabled" checked="checked" aria-label="Done" />' | replace: 'class="task-list-item-checkbox" disabled="disabled" />', 'class="task-list-item-checkbox" disabled="disabled" aria-label="Not done" />' }}
+    </div>
   </div>
-</article>
