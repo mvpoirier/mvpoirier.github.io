@@ -4,7 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% if page.title %}{{ page.title }} · {% endif %}Mike Poirier</title>
-  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}Mike Poirier, physics and science teacher. Web apps and resources for students and teachers.{% endif %}">
+  {%- if page.description -%}{%- assign desc = page.description -%}{%- elsif page.excerpt -%}{%- assign desc = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}{%- else -%}{%- assign desc = site.description -%}{%- endif %}
+  <meta name="description" content="{{ desc | escape }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="Mike Poirier">
+  <meta property="og:title" content="{{ page.title | default: 'Mike Poirier' | escape }}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:image" content="{{ site.url }}/images/mvpoirier.jpg">
+  <meta property="og:image:alt" content="Mike Poirier">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="420x420" href="/images/favicon.png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
@@ -12,11 +22,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="/assets/site.css">
+  {%- if page.math %}
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  {%- endif %}
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Mike Poirier, home"><span class="brand-mark">MP</span>Mike Poirier</a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MP</span>Mike Poirier</a>
         <nav class="menu" aria-label="Pages">
       <a href="/projects/" {% if page.nav == 'projects' %}aria-current="page"{% endif %}>Projects</a>
       <a href="/physics/" {% if page.nav == 'physics' %}aria-current="page"{% endif %}>Physics</a>

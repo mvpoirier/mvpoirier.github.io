@@ -37,7 +37,7 @@ window.addEventListener("keydown", function (e) {
 
 **Current State**
 <!--Added additional pixels to width and height to remove iframe scrolling -->
-<iframe 
+<iframe loading="lazy" title="Embedded sketch" 
 width="875" height="700"
 frameborder="0" 
 src="https://raw.githack.com/mvpoirier/Javascript/master/flappyBirdClones/WEEK1/flappybird_mp.html">

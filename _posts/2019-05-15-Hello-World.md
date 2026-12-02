@@ -6,15 +6,15 @@ published: true
 
 The purpose of this website is to share information with students and colleagues relating to education, physics, and computer science.
 
-### How This Site Works:
+## How This Site Works:
 This is my first blog post using [Jekyll](https://github.com/barryclark/jekyll-now), running on [GitHub Pages](https://mvpoirier.github.io/).
 
 The code is hosted on my personal GitHub repository @ <http://github.com/mvpoirier/>, and edited using [prose.io](https://prose.io).
 
-### Reminder to Myself:
+## Reminder to Myself:
 To add more posts: go into /_posts/ and update the Hello World markdown file. For more instructions, check out the [Jekyll Now](https://github.com/barryclark/jekyll-now) GitHub repository.
 
-### Testing with Code Blocks in Markdown
+## Testing with Code Blocks in Markdown
 The syntax highlighting was modified on the default Jekyll Now installation for proper line numbers using the [minimal-mistakes Jekyll theme](https://github.com/mmistakes/minimal-mistakes/tree/master/_sass/minimal-mistakes), by importing both the variables and syntax style sheets, then importing them appropriately in the base style.css sheet.
 
 To add code blocks, use triple _backticks_ to start syntax highlighting, as shared and described [here](https://frankindev.com/2017/03/18/syntax-highlight-with-rouge-in-jekyll/):
@@ -33,7 +33,7 @@ for i in range(3):
 	print("bacon!")
 {% endhighlight %}
   
-### Inline Syntax Highlighting
+## Inline Syntax Highlighting
 This is some standard code `System.out.println("Test");` written in-line. The CSS code which was added to `/_sass/_syntax.scss` to enable in-line syntax highlights with backticks is shared below:
 
 {% raw %}

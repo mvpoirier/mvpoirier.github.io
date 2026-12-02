@@ -34,7 +34,16 @@
     window.addEventListener('resize', function () { size(); draw(); });
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     if (mq.addEventListener) mq.addEventListener('change', draw);
-    if (!reduce) (function loop() { t += 0.016; draw(); requestAnimationFrame(loop); })();
+    // Animate only while the hero is on screen (saves battery when scrolled away)
+    if (!reduce) {
+      var running = false, visible = true;
+      var loop = function () { if (!visible) { running = false; return; } t += 0.016; draw(); requestAnimationFrame(loop); };
+      var start = function () { if (!running) { running = true; requestAnimationFrame(loop); } };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
+      }
+      start();
+    }
   }
 
   // Sims & Sketches: play a tile in the player instead of leaving the page

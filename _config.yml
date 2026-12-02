@@ -7,7 +7,7 @@ name: Mike Poirier
 
 # Short bio or description (displayed in the header)
 #description: Teaching a bit, learning a lot.
-description: Education, Physics, and Coding
+description: Physics and science teacher. Web apps and resources for students and teachers.
 
 # URL of your avatar or profile pic (you could use your GitHub profile pic)
 avatar: https://mvpoirier.github.io/images/mvpoirier.png
@@ -86,9 +86,20 @@ sass:
   style:  :compressed
 
 # Use the following plug-ins
-gems:
+plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
   - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
+
+# Keep redirect pages and raw bookmark files out of sitemap.xml
+defaults:
+  - scope:
+      path: "mvphysics"
+    values:
+      sitemap: false
+  - scope:
+      path: "media"
+    values:
+      sitemap: false
 
 # Exclude these files from your production _site
 exclude:
