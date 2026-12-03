@@ -1,26 +1,23 @@
-# Github Pages with Jekyll
+# Mike Poirier's Website
 
-## What is this site?
-- It's using [Jekyll](https://github.com/jekyll/jekyll), a static site generator that is perfect for GitHub hosted blogs
-- Based on a fork of the [Jekyll Now Theme](https://github.com/barryclark/jekyll-now/), which allows instant use on GitHub
-- Hosted on [GitHub Pages](https://github.io/) at <https://mvpoirier.github.io/>
+My website at <https://mvpoirier.github.io/>: physics and coding resources for students and teachers, and the home of my web apps. Built with [Jekyll](https://jekyllrb.com/) on [GitHub Pages](https://pages.github.com/).
 
-## Why am I using it?
-- Communicate what I'm doing relating to coding, physics, and teaching
-- Allow a convenient place share my coding projects
-- Take advantage of the syntax-highlighting capabilities of Jekyll for coding demos
-- A place to showcase and share resources to a wider audience
+## How It's Built
+- **One layout** for every page: `_layouts/mvp.html` (header, footer, link previews), with `page.html` (simple pages), `post.html` (blog posts) and `hub.html` (hubs, archives and Projects) on top of it.
+- **One stylesheet and one script:** `assets/site.css` and `assets/site.js`.
+- **Link cards live in data files**, so adding a link doesn't mean touching HTML:
+  - `_data/hubs/*.yml`: the cards on /physics/, /coding/ and the three archives.
+  - `_data/projects.yml`: the apps on the home page and /projects/.
+- **Shared pieces** in `_includes/`: `icon.html` (line icons by name), `social.html` (GitHub, YouTube, LinkedIn, Email), `page-head.html` and `prose.html`.
+- **Blog posts** are Markdown files in `_posts/`. Maths works on a post with `math: true` (MathJax 3).
+- **Apps** (`physics-lab/`, `science-lab/`, `mvplanner/`) are released by their own projects. See [AGENTS.md](AGENTS.md).
 
-## How am I using it?
-- Edited online and maintained online using the [Prose.io](http://prose.io/) online editor, or with [Git & GitHub on VSCode](https://www.youtube.com/watch?v=9cMWR-EGFuY).
-- Content-specific pages are coded using [Markdown](https://www.markdownguide.org/)
-- This [Markdown with Jekyll Style Guide](http://www.jekyllnow.com/Markdown-Style-Guide/) is handy
-- Also implemented [MathJax](https://www.mathjax.org/), a Javascript display engine for supporting $\LaTeX$ and math equations
+To preview locally: `bundle install`, then `bundle exec jekyll serve` and open <http://localhost:4000>.
 
 ## Licensing
 - **MVPhysics Lab** (`physics-lab/`) and **MYPoirier Science Lab** (`science-lab/`): © 2026 Mike Poirier, all rights reserved. Free for students and teachers; no copying, hosting elsewhere, adapting, or commercial or tutoring use without written permission.
 - **Everything else** I have written here (pages, posts, resources, code examples): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), unless a file says otherwise.
-- **Theme:** based on [Jekyll Now](https://github.com/barryclark/jekyll-now/) (MIT).
+- **Theme:** originally based on [Jekyll Now](https://github.com/barryclark/jekyll-now/) (MIT); the current design is my own.
 - Details: see [LICENSE](LICENSE).
 
 

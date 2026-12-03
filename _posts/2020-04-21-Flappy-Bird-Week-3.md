@@ -11,14 +11,14 @@ layout: post
 - Tweaked visual cues and transitions
 
 ## Current State
-- Runnable Java Applet: [WEEK 3 Flappy Bird Clone](https://rawcdn.githack.com/mvpoirier/Javascript/10c9ddfab73272a126eefb6ac23b20ef061236a2/flappyBirdClones/WEEK3/index.html)
+- Play it in the browser (p5.js): [WEEK 3 Flappy Bird Clone](https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK3/index.html)
 - Source Code: [Github Repository](https://github.com/mvpoirier/Javascript/tree/master/flappyBirdClones)
 
 <!--Added additional pixels to width and height to remove iframe scrolling -->
 <iframe loading="lazy" title="Embedded sketch" 
 width="475" height="625"
 frameborder="0" 
-src="https://raw.githack.com/mvpoirier/Javascript/master/flappyBirdClones/WEEK3/index.html">
+src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK3/index.html">
 </iframe>
 
 **pipe.js - Colour Transition (x-axis)**

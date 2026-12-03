@@ -1,0 +1,11 @@
+{%- comment -%}
+  Page title block. Front matter: title, intro (optional), crumb (optional label after "Home /",
+  default the title), parent and parent_url (optional: a linked crumb instead of the label).
+{%- endcomment %}
+    <div class="page-head">
+      <p class="crumb"><a href="/">Home</a> / {% if page.parent_url %}<a href="{{ page.parent_url }}">{{ page.parent }}</a>{% else %}{{ page.crumb | default: page.title | escape }}{% endif %}</p>
+      <h1>{{ page.title | escape }}</h1>
+      {%- if page.intro %}
+      <p>{{ page.intro }}</p>
+      {%- endif %}
+    </div>

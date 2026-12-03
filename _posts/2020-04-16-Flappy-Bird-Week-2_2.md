@@ -41,8 +41,10 @@ layout: post
 <iframe loading="lazy" title="Embedded sketch" 
 width="475" height="625"
 frameborder="0" 
-src="https://raw.githack.com/mvpoirier/Javascript/master/flappyBirdClones/WEEK2_2/index.html">
+src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK2_2/index.html">
 </iframe>
+
+[Open the sketch in its own tab ↗](https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK2_2/index.html)
 
 **Next Steps**
 - Scoring

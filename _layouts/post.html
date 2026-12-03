@@ -9,7 +9,7 @@ layout: mvp
         <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
       </div>
       <div class="prose">
-{{ content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' | replace: 'disabled="disabled" checked="checked" />', 'disabled="disabled" checked="checked" aria-label="Done" />' | replace: 'class="task-list-item-checkbox" disabled="disabled" />', 'class="task-list-item-checkbox" disabled="disabled" aria-label="Not done" />' }}
+{% include prose.html content=content %}
       </div>
       <p class="license">Free to use under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless noted otherwise. <a href="/blog/">More posts →</a></p>
     </article>
