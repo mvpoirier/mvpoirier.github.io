@@ -34,10 +34,10 @@ Using the online editor [Mathcha](https://www.mathcha.io) each equation, graph, 
 
 ## 3. Using MathJax with Markdown for LaTeX Code Display in Jekyll
 
-One way to use LaTeX in Markdown, is to import the package [MathJax](https://www.mathjax.org/) into to your webite. To do so for [Jekyll](https://jekyllrb.com/), add the [following code](https://talk.jekyllrb.com/t/how-to-use-latex-on-jekyll/4119/3) to **_\_layouts/post.html_**: 
+One way to use LaTeX in Markdown, is to import the package [MathJax](https://www.mathjax.org/) into to your webite. To do so for [Jekyll](https://jekyllrb.com/), add the [following code](https://talk.jekyllrb.com/t/how-to-use-latex-on-jekyll/4119/3) to **_\_layouts/post.html_** (updated in 2026 for MathJax 3, as the old cdn.mathjax.org address has shut down): 
   
 ```html
-<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 ```
   
   

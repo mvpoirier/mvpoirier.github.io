@@ -1,8 +1,11 @@
 ---
 published: true
+excerpt: "Develop a separate folder in posts, which will act as a category: 2019-ABA-CS"
 title: Making Course Pages in Jekyll
 layout: post
 ---
+> **Note (2026):** this post describes how this site was first set up in 2019. The site has since been rebuilt, so some details here no longer apply.
+
 - Develop a separate folder in posts, which will act as a category: 2019-ABA-CS  
   
 - The course page `pages/2019-ABA-CS.html` uses a `post category` when handeling posts located in subdirectories, such as `posts/2019-ABA-CS/`
