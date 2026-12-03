@@ -1,0 +1,25 @@
+---
+layout: mvp
+---
+{%- comment -%}
+  Hub, archive and other card pages. Front matter: title, intro, crumb or parent/parent_url (see
+  _includes/page-head.html), license: true for the CC BY-NC-SA line, and hub: <name> to draw the
+  link cards from _data/hubs/<name>.yml. The page's own content (if any) comes after the cards.
+{%- endcomment %}
+  <div class="wrap">
+{% include page-head.html %}
+    {%- if page.license %}
+    <p class="license">Free to use in your classes under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Please link back to this site.</p>
+    {%- endif %}
+    {%- for section in site.data.hubs[page.hub] %}
+    <section class="hub">
+      <h2>{% include icon.html name=section.icon %}{{ section.title | escape }}{% if section.flag %}<span class="flag">{{ section.flag | escape }}</span>{% endif %}</h2>
+      <div class="cards">
+        {%- for card in section.cards %}
+        <a class="card{% if card.icon == 'folder' %} folder{% endif %}" href="{{ card.link | escape }}"><span class="badge">{% if card.icon %}{% include icon.html name=card.icon %}{% else %}{{ card.badge | escape }}{% endif %}</span><span class="txt"><span class="t">{{ card.title | escape }}</span><span class="s">{{ card.note | escape }}</span></span></a>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endfor %}
+{{ content }}
+  </div>

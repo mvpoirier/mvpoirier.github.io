@@ -1,0 +1,99 @@
+# Link cards on /coding/, drawn by _layouts/hub.html.
+# Each section: title, icon (a name from _includes/icon.html), optional flag, and cards.
+# Each card: title, note (the small grey line), link, and either icon (a name) or badge (1 to 3 letters).
+
+- title: "My resources"
+  icon: star
+  cards:
+    - title: "GitHub"
+      note: "@mvpoirier"
+      link: "https://github.com/mvpoirier"
+      icon: branch
+    - title: "DP Computer Science Archive"
+      note: "FE2014 notes and odds and ends"
+      link: "/coding_dp/"
+      icon: monitor
+    - title: "Sims & Sketches"
+      note: "p5.js sketches and simulations"
+      link: "/sims-sketches/"
+      icon: wave
+    - title: "Replit lessons"
+      note: "Online coding lessons"
+      link: "https://replit.com/@mpoirier"
+      icon: code
+    - title: "DP Computer Science vocabulary"
+      note: "Quizlet sets"
+      link: "https://quizlet.com/mvpoirier/folders/dp-computer-science"
+      icon: cards
+    - title: "DP Command Terms"
+      note: "Quizlet flashcards"
+      link: "https://quizlet.com/kr/308164418/dp-command-terms-flash-cards/"
+      icon: cards
+
+- title: "Favourite sites"
+  icon: globe
+  cards:
+    - title: "The Coding Train"
+      note: "thecodingtrain.com"
+      link: "https://thecodingtrain.com/"
+      badge: "T"
+    - title: "Canadian Computing Competition"
+      note: "CEMC, University of Waterloo"
+      link: "https://cemc.uwaterloo.ca/contests/computing.html"
+      badge: "C"
+    - title: "IB CompSci Hub"
+      note: "ib.compscihub.net"
+      link: "http://ib.compscihub.net/"
+      badge: "I"
+    - title: "Invent with Python"
+      note: "inventwithpython.com"
+      link: "https://inventwithpython.com/"
+      badge: "I"
+    - title: "CodingBat"
+      note: "Java and Python practice"
+      link: "https://codingbat.com/python"
+      badge: "C"
+    - title: "My old coding bookmarks"
+      note: "Archive from April 2020"
+      link: "/media/compsci_bookmarks.html"
+      icon: bookmark
+
+- title: "Languages and tools I use"
+  icon: tools
+  cards:
+    - title: "Python"
+      note: "with pygame"
+      link: "https://www.python.org/downloads/"
+      badge: "Py"
+    - title: "JavaScript"
+      note: "p5.js and ml5.js"
+      link: "https://p5js.org/"
+      badge: "JS"
+    - title: "Java"
+      note: "Eclipse and WindowBuilder"
+      link: "https://www.eclipse.org/downloads/"
+      badge: "J"
+    - title: "HTML, CSS, Markdown"
+      note: "Visual Studio Code"
+      link: "https://code.visualstudio.com/"
+      badge: "</>"
+    - title: "LaTeX"
+      note: "Overleaf and Mathcha"
+      link: "https://www.overleaf.com/project"
+      badge: "TeX"
+
+- title: "AI tools I use"
+  icon: sparkle
+  cards:
+    - title: "Claude"
+      note: "Anthropic"
+      link: "https://claude.ai/"
+      badge: "C"
+    - title: "Gemini"
+      note: "Google"
+      link: "https://gemini.google.com/"
+      badge: "G"
+    - title: "Antigravity"
+      note: "Google"
+      link: "https://antigravity.google/"
+      badge: "A"

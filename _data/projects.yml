@@ -1,0 +1,54 @@
+# The apps on the home page (Current Projects) and on /projects/, in this order.
+# short: the one line on the home page. who, about and features: the Projects page card.
+
+- name: "MVPhysics Lab"
+  link: "/physics-lab/"
+  icon: "/images/icons/mvphysics-lab.svg"
+  short: "Revision for IB DP Physics, SL and HL"
+  who: "IB DP Physics · SL and HL"
+  about: "A revision site for the DP Physics course (first exams 2025). Practice questions are generated fresh each time, so there is always a new one to try."
+  features:
+    - "Practice questions by topic"
+    - "Test mode"
+    - "Skills, recall, notes and stats"
+    - "Simulations and games"
+  button: "Open MVPhysics Lab ↗"
+
+- name: "MYPoirier Science Lab"
+  link: "/science-lab/"
+  icon: "/images/icons/science-lab.svg"
+  short: "MYP Science practice for Years 9 to 11"
+  who: "MYP Science · Years 9 to 11"
+  about: "Practice for MYP Science Criterion A (Knowing and understanding), sorted by unit and achievement level."
+  features:
+    - "Questions for levels 1 to 8"
+    - "Three hints for every question"
+    - "Games, including Blitz"
+    - "Printable worksheets and tests"
+  button: "Open Science Lab ↗"
+
+- name: "MVPlanner"
+  link: "/mvplanner/"
+  icon: "/images/icons/mvplanner.png"
+  short: "A ring-binder lesson planner for teachers"
+  who: "For teachers · Lesson planning"
+  about: "A lesson planner that looks and feels like a ring binder, built around rotating school timetables."
+  features:
+    - "Rotating cycles, such as A to J days"
+    - "Bump lessons forward when plans change"
+    - "Unit planner and lesson sequences"
+    - "Duplex printing, and sync through a file with no sign-in"
+  button: "Open MVPlanner ↗"
+
+- name: "Espanso Helper"
+  link: "/espanso-helper/"
+  icon: "/images/icons/espanso-helper.svg"
+  short: "Edit Espanso comment banks for feedback"
+  who: "For teachers · Feedback comment banks"
+  about: "Organize, search and edit an Espanso comment bank for assessment feedback, then export a clean file without editing YAML by hand."
+  features:
+    - "Import and export Espanso .yml files"
+    - "Sort by programme, criterion and tag"
+    - "Warnings when triggers clash"
+    - "Everything stays on your computer"
+  button: "Open Espanso Helper ↗"

@@ -14,8 +14,10 @@ layout: post
 <iframe loading="lazy" title="Embedded sketch" 
 width="825" height="625"
 frameborder="0" 
-src="https://raw.githack.com/mvpoirier/Javascript/master/sootyDetector/index.html">
+src="https://mvpoirier.github.io/Javascript/sootyDetector/index.html">
 </iframe>
+
+[Open the sketch in its own tab ↗](https://mvpoirier.github.io/Javascript/sootyDetector/index.html)
 
 ## How it Works in a Nutshell...
 **index.html - import p5.js and ml5.js libraries**

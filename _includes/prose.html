@@ -1,0 +1,2 @@
+{%- comment -%} Markdown body: lets keyboard users scroll code blocks and labels task-list ticks for screen readers. {%- endcomment -%}
+{{ include.content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' | replace: 'disabled="disabled" checked="checked" />', 'disabled="disabled" checked="checked" aria-label="Done" />' | replace: 'class="task-list-item-checkbox" disabled="disabled" />', 'class="task-list-item-checkbox" disabled="disabled" aria-label="Not done" />' }}

@@ -4,14 +4,14 @@ Every AI agent working in this repo reads this file first, whatever model or too
 
 ## The Project
 
-**Mike's website** (https://mvpoirier.github.io/): GitHub Pages with Jekyll (Jekyll Now theme). The same repo also serves several **student apps**, each built and released by its own project:
+**Mike's website** (https://mvpoirier.github.io/): GitHub Pages with Jekyll, using its own layout (`_layouts/mvp.html`; see `README.md`, How It's Built). The same repo also serves several **student apps**, each built and released by its own project:
 
 | Paths | Owner |
 |---|---|
 | `physics-lab/`, `mvphysics/` (redirect) | MVPhysics Lab (private repo `mvphysics-lab`) |
 | `science-lab/` | MYPoirier Science Lab (private repo `science-lab`) |
 | `mvplanner/` | MVPlanner (`mvplanner` repo) |
-| Everything else: `_config.yml`, `_layouts/`, `_includes/`, `_sass/`, `_posts/`, `style.scss`, root pages, `images/`, `media/`, `404.md`, `CNAME` | The website itself |
+| Everything else: `_config.yml`, `_layouts/`, `_includes/`, `_data/`, `_posts/`, `assets/`, root pages, `images/`, `media/`, `404.md`, `CNAME`, `Gemfile` | The website itself |
 
 A top-level folder not in this table: ask Mike who owns it before touching it.
 

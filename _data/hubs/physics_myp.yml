@@ -1,0 +1,19 @@
+# Link cards on /physics_myp/, drawn by _layouts/hub.html.
+# Each section: title, icon (a name from _includes/icon.html), optional flag, and cards.
+# Each card: title, note (the small grey line), link, and either icon (a name) or badge (1 to 3 letters).
+
+- title: "Folders"
+  icon: cap
+  cards:
+    - title: "MYP Year 4 Physics"
+      note: "Grade 9"
+      link: "https://drive.google.com/drive/folders/1MnHPPstl2PCHG4EiuMVrE7OkWOg6pxR5"
+      icon: folder
+    - title: "MYP Year 5 Physics"
+      note: "Grade 10"
+      link: "https://drive.google.com/drive/folders/11uGwLgK0LBgZbbiACSwYfUcmnw6drZKO"
+      icon: folder
+    - title: "Odds & Ends"
+      note: "MYP Science and Physics extras"
+      link: "https://drive.google.com/drive/folders/16fx30AXuvzOzKW9iMtK_oZRm98zFpJyU"
+      icon: folder

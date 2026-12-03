@@ -12,8 +12,10 @@ layout: post
 <iframe loading="lazy" title="Embedded sketch" 
 width="825" height="525"
 frameborder="0" 
-src="https://raw.githack.com/mvpoirier/Javascript/master/flappyBirdClones/WEEK2_1/index.html">
+src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK2_1/index.html">
 </iframe>
+
+[Open the sketch in its own tab ↗](https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK2_1/index.html)
 
 **Next Steps**
 - Two players

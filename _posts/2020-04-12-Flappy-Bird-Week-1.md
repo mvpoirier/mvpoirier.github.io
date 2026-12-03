@@ -40,8 +40,10 @@ window.addEventListener("keydown", function (e) {
 <iframe loading="lazy" title="Embedded sketch" 
 width="875" height="700"
 frameborder="0" 
-src="https://raw.githack.com/mvpoirier/Javascript/master/flappyBirdClones/WEEK1/flappybird_mp.html">
+src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK1/flappybird_mp.html">
 </iframe>
+
+[Open the sketch in its own tab ↗](https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK1/flappybird_mp.html)
 
 **Next Steps**
 - Tweak size/scale of the game objects

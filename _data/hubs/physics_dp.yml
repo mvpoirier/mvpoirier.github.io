@@ -1,0 +1,36 @@
+# Link cards on /physics_dp/, drawn by _layouts/hub.html.
+# Each section: title, icon (a name from _includes/icon.html), optional flag, and cards.
+# Each card: title, note (the small grey line), link, and either icon (a name) or badge (1 to 3 letters).
+
+- title: "Current course (first exams 2025)"
+  icon: book
+  cards:
+    - title: "Course notes"
+      note: "Selected notes for Topics A to E"
+      link: "https://drive.google.com/drive/folders/14RB8bEV9POD_1nyFy7sVjNn5wlLzG41k"
+      icon: folder
+    - title: "Skills in the Study of Physics"
+      note: "SSP and the Internal Assessment"
+      link: "https://drive.google.com/drive/folders/1pWcKStPeRES0EM35ETh4ErNpKnk7glxO"
+      icon: folder
+    - title: "Nuts & Bolts"
+      note: "Extras for teaching and learning"
+      link: "https://drive.google.com/drive/folders/1TxSI2nMl2Cj8kDSBVJPbl0Y2g4ZIeB4z"
+      icon: folder
+
+- title: "Previous course (first exams 2016)"
+  icon: book
+  flag: "No longer updated"
+  cards:
+    - title: "Course notes"
+      note: "SL and HL Topics 1 to 12, Option D"
+      link: "https://drive.google.com/drive/folders/1MSyUEFRDhUt1I0qFVv5cwW0fhDq3Am4i"
+      icon: folder
+    - title: "Practical work"
+      note: "Lab investigations"
+      link: "https://drive.google.com/drive/folders/1JQkWaMRqpPUVfuP74xRaUqqL4WUTT6NO"
+      icon: folder
+    - title: "Odds & Ends"
+      note: "Miscellaneous resources"
+      link: "https://drive.google.com/drive/folders/1pA6bdFvxmsir_gH1V8oTpFycaNysMXYT"
+      icon: folder
