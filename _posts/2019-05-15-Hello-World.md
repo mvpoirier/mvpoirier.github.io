@@ -2,7 +2,10 @@
 layout: post
 title: Hello World! Blogging with Jekyll.
 published: true
+excerpt: "The purpose of this website is to share information with students and colleagues relating to education, physics, and computer science."
 ---
+
+> **Note (2026):** this post describes how this site was first set up in 2019. The site has since been rebuilt, so some details here no longer apply.
 
 The purpose of this website is to share information with students and colleagues relating to education, physics, and computer science.
 
