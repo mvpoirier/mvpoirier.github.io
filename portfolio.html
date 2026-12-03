@@ -1,0 +1,124 @@
+---
+layout: mvp
+title: "Portfolio"
+permalink: /portfolio/
+sitemap: false
+noindex: true
+description: "Mike Poirier, physics and science teacher: teaching approach, resources and projects."
+---
+  <section class="hero" aria-labelledby="hello">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <img class="avatar" src="/images/mvpoirier-320.jpg" alt="Mike Poirier" width="148" height="148">
+      <div>
+        <p class="pf-kicker">Portfolio</p>
+        <h1 id="hello">Mike <span>Poirier</span></h1>
+        <p class="lede">I teach physics and science at NIST International School in Bangkok. My wife <a href="https://sites.google.com/view/amyivanyportfolio">Amy Ivany</a> (PYP and early childhood educator) and I have taught internationally since 2009, in China, South Korea, Oman and now Thailand, and we're still learning and growing as teachers.</p>
+        <div class="social">
+{% include social.html %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Photos">
+    <div class="wrap">
+      <div class="pf-photos">
+        <figure><img src="/images/mike_amy_olympics.jpg" alt="Mike and Amy at the 2018 Winter Olympics"><figcaption>2018 Winter Olympics, Korea</figcaption></figure>
+        <figure><img src="/images/mike_amy_jeju10k.jpg" alt="Mike and Amy at the Jeju 10K race"><figcaption>Jeju 10K race</figcaption></figure>
+        <figure><img src="/images/mike_amy_paris.jpg" alt="Mike and Amy in Paris, 2019"><figcaption>Paris, 2019</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="teach-h">
+    <div class="wrap">
+      <h2 id="teach-h">How I Teach</h2>
+      <div class="pf-cols">
+        <article class="pf-col"><span class="badge">{% include icon.html name="globe" %}</span><h3>As an International Educator</h3>
+          <ul class="feats">
+            <li>I celebrate our differences and share our cultures</li>
+            <li>I get involved in the school community and build strong relationships</li>
+            <li>I value the pastoral role teachers play in students' day-to-day lives</li>
+            <li>I meet students' affective needs as a first step to learning</li>
+            <li>I reflect regularly and try to model lifelong learning</li>
+          </ul></article>
+        <article class="pf-col"><span class="badge">{% include icon.html name="star" %}</span><h3>As a Colleague</h3>
+          <ul class="feats">
+            <li>I value respectful, productive dialogue (the Norms of Collaboration)</li>
+            <li>I meet deadlines and expectations, and help others when needed</li>
+            <li>I focus my goals on what students need to learn well</li>
+            <li>I clear up misunderstandings early and work towards next steps</li>
+            <li>I aim for a healthy work-life balance and care about others' well-being</li>
+          </ul></article>
+        <article class="pf-col"><span class="badge">{% include icon.html name="atom" %}</span><h3>As a Science Teacher</h3>
+          <ul class="feats">
+            <li>I invite students to inquire about the natural world and make their thinking visible</li>
+            <li>I treat practical work as central to conceptual understanding</li>
+            <li>I scaffold tasks so students know how to succeed</li>
+            <li>I use technology and online tools to enhance learning</li>
+            <li>I emphasise the learning journey and a growth mindset</li>
+          </ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="make-h">
+    <div class="wrap">
+      <h2 id="make-h">Apps I've Built</h2>
+      <div class="projects">
+        {%- for p in site.data.projects %}
+        <a class="proj" href="{{ p.link }}">
+          <img src="{{ p.icon }}" alt="" width="46" height="46">
+          <div><h3>{{ p.name | escape }}</h3><p>{{ p.short | escape }}</p></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="res-h">
+    <div class="wrap">
+      <h2 id="res-h">Teaching Resources</h2>
+      <div class="lists">
+        <div>
+          <h3>Physics</h3>
+          <ul>
+            <li><a class="inside" href="/physics_dp/">{% include icon.html name="book" %}DP Physics Archive</a></li>
+            <li><a class="inside" href="/physics_myp/">{% include icon.html name="cap" %}MYP Physics Archive</a></li>
+            <li><a href="https://quizlet.com/mvpoirier/folders/dp-physics/sets">{% include icon.html name="cards" %}DP Physics Vocabulary (Quizlet)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Computer Science</h3>
+          <ul>
+            <li><a class="inside" href="/coding_dp/">{% include icon.html name="monitor" %}DP Computer Science Archive</a></li>
+            <li><a href="https://github.com/mvpoirier">{% include icon.html name="branch" %}GitHub</a></li>
+            <li><a href="https://replit.com/@mpoirier">{% include icon.html name="code" %}Replit Lessons</a></li>
+            <li><a class="inside" href="/sims-sketches/">{% include icon.html name="wave" %}Sims &amp; Sketches</a></li>
+            <li><a href="https://youtu.be/tQPgqTJ87Kc">{% include icon.html name="play" %}Java GUI Video Tutorial</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="folders-h">
+    <div class="wrap">
+      <h2 id="folders-h">Photo Folders</h2>
+      <div class="cards">
+        <a class="card folder" href="https://drive.google.com/drive/folders/1ze-c7pArKdb_ZVdRN_NtHbPRVUAanBTL"><span class="badge">{% include icon.html name="folder" %}</span><span class="txt"><span class="t">Teaching and School Life</span><span class="s">Classroom and community photos</span></span></a>
+        <a class="card folder" href="https://drive.google.com/drive/folders/1T3tvd9Hb7FEzu3MVFnUcb8m6yUqomjwK"><span class="badge">{% include icon.html name="folder" %}</span><span class="txt"><span class="t">Physics Practicals</span><span class="s">Investigations I've designed and run</span></span></a>
+        <a class="card folder" href="https://drive.google.com/drive/folders/1h_Vd5_l0wNhV4EJgykBVR7qFrVMwgjH8"><span class="badge">{% include icon.html name="folder" %}</span><span class="txt"><span class="t">STEM: Robotics, Design and Coding</span><span class="s">Clubs, projects and events</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="Thanks">
+    <div class="wrap">
+      <span class="mark" aria-hidden="true"></span>
+      <p class="pf-thanks">Thank you for taking a look. I'd be glad to talk about any of these resources or teaching experiences.</p>
+      <p class="pf-cta"><a class="mail pf-btn" href="/">Email Me</a></p>
+    </div>
+  </section>
