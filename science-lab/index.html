@@ -12953,18 +12953,30 @@ const SKILL_NOTES = [
     }
     async function enter() {
       const L = LV, F = FBX.F;
+      try { /* Mike 3 Dec: no two players share a name. Check the room just before joining. */
+        const now0 = (await F.get(R(room('players')))).val() || {}; L.taken = Object.entries(now0).filter(([u]) => u !== FBX.uid).map(([, p]) => p.nick);
+        if (L.taken.includes(L.nick)) L.nick = nickFor(L.av, L.taken);
+      } catch (e) { /* carry on: the lobby check below still runs */ }
       try { await F.set(R(room('players/' + FBX.uid)), { nick: L.nick, av: L.av, joined: srvNow(), online: true }); F.onDisconnect(R(room('players/' + FBX.uid + '/online'))).set(false); }
       catch (e) { err(e); LV = null; renderGames($('#main')); return; }
       S.liveAv = L.av; save(); L.phase = 'in';
       listen(room('meta'), (m) => { if (!m) { gone('The host closed the game.'); return; } L.meta = m; pstate(); });
       listen(room('kicked/' + FBX.uid), (v) => { if (v) gone('The host removed you from the game.'); });
-      listen(room('players'), (v) => { L.count = Object.keys(v || {}).length; if (L.phase === 'in') draw(); });
+      listen(room('players'), (v) => { L.count = Object.keys(v || {}).length; dedupe(v || {}); if (L.phase === 'in') draw(); });
       listen(room('q'), (q) => { if (q && (!L.q || L.q.n !== q.n)) { L.q = q; L.pick = null; } else if (q) L.q = q; pstate(); });
       listen(room('reveal'), (r) => { L.rev = r; if (r && r.res) L.my = r.res[FBX.uid] || null; pstate(); });
       listen(room('board'), (b) => { L.board = b || []; });
       listen(room('final'), (f) => { L.final = f; pstate(); });
       timer = setInterval(tick, 250);
       draw();
+    }
+    /* two players who joined at the same moment with the same name: the later one (or, at the same time, the higher id) takes a new name, while the lobby is open */
+    function dedupe(v) {
+      const L = LV; if (!L || L.role !== 'player' || !FBX) return; const mine = v[FBX.uid]; if (!mine || (L.meta || {}).state !== 'lobby') return;
+      const clash = Object.entries(v).some(([u, p]) => u !== FBX.uid && p.nick === mine.nick && ((p.joined || 0) < (mine.joined || 0) || ((p.joined || 0) === (mine.joined || 0) && u < FBX.uid)));
+      if (!clash || L.renaming) return;
+      L.renaming = true; const taken = Object.entries(v).filter(([u]) => u !== FBX.uid).map(([, p]) => p.nick), nick = nickFor(L.av, taken);
+      FBX.F.update(R(room('players/' + FBX.uid)), { nick }).then(() => { L.nick = nick; L.renaming = false; draw(); }).catch(() => { L.renaming = false; });
     }
     function gone(msg) { stopAll(); LV = null; toast(msg); renderGames($('#main')); }
     function pstate() {
