@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   MYPoirier Science Lab: MYP Science Criterion A revision (Years 9-11, MYP 3-5)
-  Version: 1.5 · Built: 03 December 2026
+  Version: 1.6 · Built: 03 December 2026
   Author: Mike Poirier (https://mvpoirier.github.io/), developed with Claude by Anthropic
   Terms: © 2026 Mike Poirier. All rights reserved. Free for students and teachers for their own study and classroom teaching; any other copying, hosting, adapting or commercial or tutoring use needs written permission.
   Site: https://mvpoirier.github.io/science-lab/
@@ -1146,7 +1146,7 @@ details.hist-stage > ol.history { margin-top: 12px; }
 @media print {
   .print-only { display: block !important; }
   .doc-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 8pt; color: #555; }
-  @page { @bottom-left { content: "MYPoirier Science Lab · 1.5 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
+  @page { @bottom-left { content: "MYPoirier Science Lab · 1.6 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
 }
 #termsInfo, #creditsInfo { scroll-margin-top: 84px; }
 
@@ -1613,12 +1613,115 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 .tr .tr-cup { font-size: 26px; filter: grayscale(1); opacity: .45; } .tr.on .tr-cup { filter: none; opacity: 1; }
 .tr .tr-tier { color: var(--muted); } .tr.on { background: color-mix(in srgb, #f5b301 8%, var(--surface)); }
 
+/* ===== Beta 1.6: Games page (live bar, four themed cards with animated icons, gold Achievements) ===== */
+.classbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 0 0 14px; }
+.classbar .spacer { flex: 1; }
+.classbar .ans { width: 170px; max-width: 100%; font-family: var(--f-mono); }
+.pill.lv-live { background: #e03131; color: #fff; font-weight: 800; border-color: transparent; }
+.gx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 16px; }
+.gx { position: relative; overflow: hidden; border-radius: 16px; border: 2px solid; min-height: 176px; display: flex; transition: transform .15s; }
+.gx:hover { transform: translateY(-2px); }
+.gx .gx-main { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; text-align: left; color: inherit; }
+.gx .gx-main:focus-visible { outline: 3px solid #ffd166; outline-offset: -5px; border-radius: 14px; }
+.gx-ic svg { width: 112px; height: 65px; display: block; }
+.gx-t { font: 800 20px var(--f-mono); letter-spacing: .03em; }
+.gx-d { font-size: 14px; max-width: 46ch; }
+.gx-best { font-size: 13px; font-weight: 700; margin-top: auto; }
+.gx-modes { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; z-index: 1; max-width: 60%; }
+.gx-m { font: 700 11px var(--f-body, inherit); border-radius: 999px; padding: 3px 9px; background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .9); border: 1px solid rgba(255, 255, 255, .25); white-space: nowrap; cursor: pointer; }
+.gx-m:hover { background: rgba(255, 255, 255, .24); }
+.gx-m.lv { background: rgba(224, 49, 49, .9); border-color: transparent; color: #fff; }
+.gx-m.lv:hover { background: #e03131; }
+.gx-climb { color: #e6fff4; border-color: #3ddc97; background: radial-gradient(120% 90% at 85% 10%, rgba(61, 220, 151, .30), transparent 55%), linear-gradient(160deg, #0d4a43 0%, #073330 60%, #04201e 100%); }
+.gx-climb .gx-t, .gx-climb .gx-best { color: #7ff0c0; } .gx-climb .gx-d { color: #bfe9da; }
+.gx-cat { color: #e9f6ff; border-color: #ff8a3d; background: radial-gradient(120% 90% at 85% 10%, rgba(255, 138, 61, .35), transparent 55%), linear-gradient(160deg, #16244a 0%, #0e1733 60%, #090f22 100%); }
+.gx-cat .gx-t, .gx-cat .gx-best { color: #ffb070; } .gx-cat .gx-d { color: #c9d7f2; }
+.gx-bp { color: #fff1e6; border-color: #ff6b3d; background: radial-gradient(120% 90% at 85% 10%, rgba(255, 107, 61, .38), transparent 55%), linear-gradient(160deg, #4a1220 0%, #2c0b26 60%, #1a0718 100%); }
+.gx-bp .gx-t, .gx-bp .gx-best { color: #ffb36b; } .gx-bp .gx-d { color: #f0cfd6; }
+.gx-lms { color: #f4e6e6; border-color: #7a1015; background: linear-gradient(160deg, #2a0507 0%, #140405 60%, #070404 100%); }
+.gx-lms .gx-t { color: #ff4d4d; text-shadow: 0 0 12px rgba(212, 20, 27, .55); } .gx-lms .gx-d { color: #d9b8b8; } .gx-lms .gx-best { color: #ff8080; }
+.gx-ach { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-radius: 16px; border: 2px solid #e0b236; background: linear-gradient(160deg, #fff7da, #fde9a6); color: #3b2a06; padding: 12px 18px; text-align: left; cursor: pointer; font: inherit; transition: transform .15s; }
+.gx-ach:hover { transform: translateY(-2px); }
+.gx-ach-ic { font-size: 40px; line-height: 1; }
+.gx-ach b { font: 800 18px var(--f-mono); color: #7a5300; }
+.gx-ach-t { flex: 1; min-width: 200px; color: #5a4410; }
+.gx-ach-n { display: flex; gap: 12px; font-weight: 700; color: #5a4410; flex-wrap: wrap; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gx-ach { background: linear-gradient(160deg, #3a2c0a, #2a2006); color: #f3e2b0; }
+  :root:not([data-theme="light"]) .gx-ach b { color: #ffd166; }
+  :root:not([data-theme="light"]) .gx-ach-t, :root:not([data-theme="light"]) .gx-ach-n { color: #e8d39a; }
+}
+:root[data-theme="dark"] .gx-ach { background: linear-gradient(160deg, #3a2c0a, #2a2006); color: #f3e2b0; }
+:root[data-theme="dark"] .gx-ach b { color: #ffd166; }
+:root[data-theme="dark"] .gx-ach-t, :root[data-theme="dark"] .gx-ach-n { color: #e8d39a; }
+@media (max-width: 720px) { .gx-grid { grid-template-columns: 1fr; } .gx-modes { position: static; max-width: none; justify-content: flex-start; padding: 12px 18px 0; } .gx { flex-direction: column; } }
+/* animated icons (they stop for anyone who prefers less motion) */
+.gi-step rect { animation: gi-lit 2s ease-in-out infinite; }
+@keyframes gi-lit { 0%, 100% { fill: #0f5c50; } 20% { fill: #1f9e7a; } }
+.gi-climber { animation: gi-climb 2s steps(1, end) infinite; }
+@keyframes gi-climb { 0% { transform: translate(0, 0); } 20% { transform: translate(22px, -11px); } 40% { transform: translate(44px, -22px); } 60% { transform: translate(66px, -33px); } 80% { transform: translate(88px, -44px); } }
+.gi-climber circle:first-child { animation: gi-hop .4s ease-in-out infinite alternate; }
+@keyframes gi-hop { to { transform: translateY(-2px); } }
+.gi-flag { transform-box: fill-box; transform-origin: 0 50%; animation: gi-wave .7s ease-in-out infinite alternate; }
+@keyframes gi-wave { to { transform: scaleX(.7) skewY(-8deg); } }
+.gi-bub circle { animation: gi-rise 1.5s ease-in infinite; }
+@keyframes gi-rise { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+.gi-spark { transform-box: fill-box; transform-origin: center; animation: gi-twinkle 1.2s ease-in-out infinite alternate; } .gi-spark.s2 { animation-delay: .6s; }
+@keyframes gi-twinkle { from { transform: scale(.6) rotate(0); opacity: .5; } to { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+.gi-steam { animation: gi-steam 1.8s ease-out infinite; opacity: 0; }
+@keyframes gi-steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(-6px); opacity: 0; } }
+.gi-merc { transform-box: fill-box; transform-origin: 50% 100%; animation: gi-heat 2.4s ease-in-out infinite alternate; }
+@keyframes gi-heat { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+.gi-orbit { transform-box: view-box; transform-origin: 60px 35px; animation: gi-spin 2.2s linear infinite; } .gi-orbit.o2 { animation-duration: 3.1s; animation-direction: reverse; }
+@keyframes gi-spin { to { transform: rotate(360deg); } }
+.gi-nuc { transform-box: fill-box; transform-origin: center; animation: gi-pulse .9s ease-in-out infinite alternate; }
+@keyframes gi-pulse { to { transform: scale(1.12); } }
+.gi-ghost circle { animation: gi-fade 2s ease-in-out infinite; }
+@keyframes gi-fade { 0%, 100% { opacity: .9; } 50% { opacity: .1; } }
+@media (prefers-reduced-motion: reduce) { .gi * { animation: none !important; } .gx, .gx-ach { transition: none; } }
+
+/* Catalyst solo */
+.ca-top .gscore { font: 800 22px var(--f-mono); color: #f76707; }
+.ca-left { font: 800 20px var(--f-mono); min-width: 2ch; text-align: right; }
+.ca-bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); overflow: hidden; margin: 6px 0 12px; }
+.ca-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a3d, #ffd166); transition: width .25s linear; }
+.ca-review { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; margin: 10px 0; }
+.ca-review li { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 13px; } .ca-review li.ok { border-color: color-mix(in srgb, #2f9e44 50%, var(--line)); } .ca-review li.no { border-color: color-mix(in srgb, #e03131 50%, var(--line)); }
+
+/* Boiling Point head to head */
+.bp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bp-duo > div { border-radius: 20px; } .bp-duo > .now .bp-thermo { box-shadow: 0 0 0 3px #f76707; }
+.bp-nm { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 13px; z-index: 1; }
+.bp-turn { border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; background: color-mix(in srgb, #f76707 14%, var(--surface)); }
+.bp-turn.p1 { background: color-mix(in srgb, #7048e8 16%, var(--surface)); }
+.bp-names .ans { width: 160px; }
+.bp-reveal { margin-top: 10px; } .bp-reveal .btn { margin-top: 10px; }
+.bp-h2h .bp-thermo { margin: 8px 0; }
+
+/* Live: game picker, Boiling Point and Last Atom Standing */
+.lvx-gpick { margin: 0 0 10px; }
+.lvx-logo.lg-bp { color: #ffb36b; } .lvx-logo.lg-las { color: #ff4d4d; text-shadow: 0 0 10px rgba(212, 20, 27, .6); }
+.lvx-boil { background: #e03131; color: #fff; font-weight: 800; text-align: center; border-radius: 10px; padding: 6px 12px; margin: 0 0 12px; letter-spacing: .03em; }
+.lvx-bets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 14px; }
+.lvx-bets span { width: 100%; text-align: center; color: var(--lx-mut); }
+.lvx-stage .lvx-bet { font-weight: 700; padding: 10px 14px; } .lvx-stage .lvx-bet.w1 { border-color: #f59f00; } .lvx-stage .lvx-bet.w2 { border-color: #f76707; } .lvx-stage .lvx-bet.w3 { border-color: #e03131; background: #3a1016; }
+.lvx-arena { padding: 22px 26px; }
+.lvx-cd { text-align: center; font: 900 64px var(--f-display); color: #ff4d4d; }
+.lvx-ar { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }
+.lvx-at { display: grid; grid-template-columns: 26px 40px 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 8px; background: rgba(255, 255, 255, .05); border: 1px solid var(--lx-line); border-radius: 12px; padding: 8px 10px; }
+.lvx-at .rk { grid-row: 1 / 3; font: 800 16px var(--f-mono); color: var(--lx-mut); }
+.lvx-at svg { grid-row: 1 / 3; width: 40px; height: 40px; }
+.lvx-at .tm { font: 800 18px var(--f-mono); color: #7ff0c0; } .lvx-at .ok { grid-column: 3 / 5; color: var(--lx-mut); }
+.lvx-at.low .tm { color: #ff4d4d; } .lvx-at.out { opacity: .45; } .lvx-at.out .tm { color: var(--lx-mut); font-size: 14px; } .lvx-at.wait { opacity: .7; }
+.lvx-phone .lms-sound { position: static; }
+.bp-duo .bp-100 { font-size: 0; }
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logoMark" viewBox="0 0 120 120"><rect x="2" y="2" width="116" height="116" rx="28" fill="#141B3D" stroke="#2A3366" stroke-width="2"/><circle cx="22" cy="24" r="1.5" fill="#FFFFFF"/><circle cx="100" cy="26" r="1.5" fill="#AEB6D9"/><circle cx="98" cy="98" r="1.5" fill="#FFFFFF"/><circle cx="60" cy="104" r="1.2" fill="#AEB6D9"/><g fill="none" stroke="#C9D0EE" stroke-width="3"><ellipse cx="60" cy="60" rx="46" ry="17"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="11" fill="#FFD166"/><circle cx="106" cy="60" r="7" fill="#34D399" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="20.2" r="7" fill="#60A5FA" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="99.8" r="7" fill="#C4B5FD" stroke="#141B3D" stroke-width="2"/></symbol></defs></svg>
 <header class="top"><div class="top-inner">
-  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.5">BETA 1.5</span></h1></div>
+  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.6">BETA 1.6</span></h1></div>
   <nav class="tabs" id="tabs" aria-label="Modes"></nav>
   <div class="hbar">
     <div class="course-seg year-seg" id="yearSeg" role="group" aria-label="Year"></div>
@@ -1633,7 +1736,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 </div>
 <footer class="site-foot"><div class="foot-wrap">
   <div class="foot-inner">
-    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.5</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
+    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.6</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
     <nav class="foot-links" aria-label="Site">
       <a href="#about">About</a>
       <a href="#about" data-terms="1">Terms of Use</a>
@@ -11814,7 +11917,7 @@ const SKILL_NOTES = [
    Rail, practice sheet, markscheme ticks, spaced-repetition recall, notes panels, stats tabs and backup code. Organised for MYP: years → units → subtopics, Criterion A strands and level bands. */
 (function () {
   'use strict';
-  const VERSION = '1.5', BUILT = '03 December 2026';
+  const VERSION = '1.6', BUILT = '03 December 2026';
   const KEY = 'myp-science-lab.v1';
   const DAY = 864e5;
   const $ = (s, el = document) => el.querySelector(s);
@@ -12419,7 +12522,7 @@ const SKILL_NOTES = [
       return `<section class="unit-games" id="ug-${u.id}">${hd}<div class="mode-cards">${sims.map(simCard).join('')}${gs.map(g => gameCard(g, '<span class="pill tag-act">Activity</span>')).join('')}</div></section>`;
     }).join('');
     const jump = `<nav class="games-jump" aria-label="Jump to a unit">${yearUnits().map(u => `<button type="button" class="chip" data-gjump="ug-${u.id}" title="${esc(u.title)}">${u.em} Unit ${u.n} · ${esc(u.subject)}</button>`).join('')}</nav>`;
-    return head('Activities 🔬', `Quick activities and interactive sims for each Year ${Y()} unit. Then practice the topic.`) + jump + panels;
+    return head('Activities 🧩', `Quick activities and interactive sims for each Year ${Y()} unit. Then practice the topic.`) + jump + panels;
   }
   function renderGames(main) {
     if (LIVE.active()) { LIVE.render(main); return; }
@@ -12429,8 +12532,8 @@ const SKILL_NOTES = [
     if (!GA) {
       const list = gamesForYear(), cls = yearLive().length ? list.filter(g => g.y === 0) : [];
       if (currentView() === 'activities') { main.innerHTML = activitiesList(list); return; }
-      main.innerHTML = head('Games 🕹️', 'Class games for all your units: play on your own, share a code with your class, or join a live game.') + gameCodeBox() + (LIVE.available() ? LIVE.panel() : '') +
-        (cls.length ? `<section class="unit-games class-games" id="classGames"><div class="ug-head"><span class="ug-em" aria-hidden="true">🏁</span><div><span class="ug-n">All Year ${Y()} units</span><h3>Class Games</h3></div></div><div class="mode-cards">${cls.map(g => gameCard(g)).join('')}</div></section>` : '') + achCard();
+      main.innerHTML = head('Games 🕹️', 'Climb the periodic table on your own, or play live with your class. Enter a code from your teacher or a friend.') + gameCodeBox() + (LIVE.available() ? LIVE.classBar() : '') +
+        (cls.length ? gamesGrid() : `<p class="muted">Games open when a Year ${Y()} unit goes live.</p>`);
       return;
     }
     const g = gameById(GA.id);
@@ -12446,12 +12549,13 @@ const SKILL_NOTES = [
       const b = e.target.closest('button'); if (!b || b.dataset.pt) return;
       if (LIVE.active()) { LIVE.click(b); return; }
       if (b.dataset.gjump) { const t = document.getElementById(b.dataset.gjump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-      if (b.dataset.game) { const g = gameById(b.dataset.game); GA = { id: g.id, ...g.start(makeR(newSeed())) }; startTimer(); render(); return; }
+      if (b.dataset.game) { const g = gameById(b.dataset.game); GA = { id: g.id, ...g.start(makeR(newSeed())) }; if (b.dataset.gmode && 'mode' in GA) GA.mode = b.dataset.gmode; startTimer(); render(); return; }
       if (b.id === 'gaBack') { GA = null; ACH = false; stopGA(); render(); return; }
       if (b.id === 'achOpen') { ACH = true; render(); window.scrollTo({ top: 0 }); return; }
       if (b.dataset.elpick) { S.liveAv = b.dataset.elpick; save(); toast(`You are now playing as ${ELX.avName(b.dataset.elpick)}.`); render(); return; }
       if (!GA) return;
       const g = gameById(GA.id);
+      if (b.id === 'lmsSound' && g.sound) { if (SFX.toggle()) SFX.unlock(); b.outerHTML = soundBtn(); return; }
       if (b.id === 'gAgain') { GA = { id: g.id, ...g.start(makeR(newSeed()), GA) }; startTimer(); render(); return; }
       const r = g.click(GA, b, main);
       if (r && r.wrong) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); }
@@ -12600,6 +12704,10 @@ const SKILL_NOTES = [
     }
     return {
       unlock() { if (on()) ac(); },
+      /* Beta 1.6: a rising blip (higher for bigger wins), a click when a bet locks, and a short fanfare */
+      up(n) { if (!on() || !ac()) return; const t = ctx.currentTime, b = 64 + Math.min(20, n || 0); tone(N(b), t, 0.1, 'triangle', 0.16); tone(N(b + 4), t + 0.07, 0.1, 'triangle', 0.14); tone(N(b + 7), t + 0.14, 0.18, 'triangle', 0.14); },
+      tick() { if (!on() || !ac()) return; tone(N(88), ctx.currentTime, 0.05, 'square', 0.08); },
+      win() { if (!on() || !ac()) return; const t = ctx.currentTime; [[72, 0], [76, 0.12], [79, 0.24], [84, 0.38]].forEach(([n, d]) => tone(N(n), t + d, n === 84 ? 0.7 : 0.16, 'square', 0.14)); tone(N(48), t + 0.38, 0.8, 'triangle', 0.18); },
       count(n) { if (!on() || !ac()) return; const t = ctx.currentTime; if (n === 'GO!') { tone(N(81), t, 0.6, 'square', 0.22); tone(N(76), t, 0.6, 'square', 0.12); tone(N(69), t, 0.7, 'sawtooth', 0.1); } else tone(N(69), t, 0.28, 'square', 0.2); },
       good() { if (!on() || !ac()) return; const t = ctx.currentTime; tone(N(76), t, 0.09, 'square', 0.12); tone(N(83), t + 0.08, 0.14, 'square', 0.12); },
       bad() { if (!on() || !ac()) return; const t = ctx.currentTime; tone(110, t, 0.45, 'sawtooth', 0.18, 70); tone(116, t, 0.45, 'square', 0.08, 72); },
@@ -12652,12 +12760,12 @@ const SKILL_NOTES = [
         if (c) c.classList.toggle('low', left < 30);
         SFX.music(true, left < 60);
         if (left < 30 && left > 0 && now() - (G.lastBeat || 0) > (left < 10 ? 520 : 850)) { G.lastBeat = now(); SFX.beat(); }
-        TROPHY.lmsTick(G, left);
+        TROPHY.lmsTick(G, left); if (G.live) LIVE.lasPush(G);
         if (left <= 0) { lmsGame.over(G); return true; }
       }
       return false;
     },
-    over(G) { G.phase = 'over'; G.end = G.gaveUp ? now() : G.endAt; G.survived = Math.max(0, Math.round((G.end - G.t0) / 1000)); SFX.music(false); SFX.over(); if (!G.gaveUp) TROPHY.lmsOver(); },
+    over(G) { G.phase = 'over'; G.end = G.gaveUp ? now() : Math.min(now(), Math.max(G.endAt, G.lastAns || 0)); /* a wrong answer can take the clock below zero: the run ends at that answer */ G.survived = Math.max(0, Math.round((G.end - G.t0) / 1000)); SFX.music(false); SFX.over(); if (!G.gaveUp) TROPHY.lmsOver(); if (G.live) LIVE.lasPush(G, true); },
     render(G) {
       if (G.phase === 'setup') {
         const c = G.code;
@@ -12681,7 +12789,7 @@ const SKILL_NOTES = [
       const best = S.games.lms && S.games.lms.time;
       return soundBtn() + `<section class="lms-stage lms-over-stage"><div class="gameover" aria-live="assertive">GAME<br>OVER</div>
         <div class="go-stats"><div>TIME <b>${fmtClock(G.survived)}</b></div><div>BEST TIME <b>${best ? fmtClock(Math.max(best, G.gaveUp ? 0 : G.survived)) : (G.gaveUp ? '–' : fmtClock(G.survived))}</b></div><div>CORRECT <b>${G.correct}</b> / ${G.answered}</div>${G.newBest ? '<div class="go-best">NEW BEST!</div>' : ''}${G.gaveUp ? '<div class="go-gave">GAVE UP</div>' : ''}</div>
-        <div class="go-actions"><button class="btn primary" id="lmsRestart">Restart</button><button class="btn" id="lmsEnd">End</button></div></section>`;
+        <div class="go-actions">${G.live ? '<button class="btn primary" id="lmsRoom">Back to the Room</button>' : '<button class="btn primary" id="lmsRestart">Restart</button><button class="btn" id="lmsEnd">End</button>'}</div></section>`;
     },
     afterRender(G) {
       lmsTheme();
@@ -12701,6 +12809,7 @@ const SKILL_NOTES = [
         if (b.id === 'lmsGo') { if (!G.code) { const c = lmsMake(G.startMin); if (!c) { G.err = 'Tick at least one subtopic with multiple-choice questions first.'; return true; } G.code = c; G.solo = true; } G.err = ''; SFX.unlock(); G.phase = 'ready'; return { rail: true }; }
         return false;
       }
+      if (b.id === 'lmsRoom') { SFX.music(false); GA = null; stopGA(); lmsTheme(); render(); return false; }
       if (b.id === 'lmsLeave' || b.id === 'lmsEnd') { SFX.music(false); Object.assign(G, { phase: 'setup', end: null, saved: false }); return { rail: true }; }
       if (b.id === 'lmsReady' || b.id === 'lmsRestart') {
         SFX.unlock(); Object.assign(G, { phase: 'count', countStart: now(), lastCount: null, seq: lmsSeq(G.code), idx: 0, correct: 0, answered: 0, k: 0, trLow: false, gaveUp: false, confirm: false, newBest: false, end: null, saved: false, t0: null });
@@ -12711,11 +12820,11 @@ const SKILL_NOTES = [
       if (b.id === 'lmsGiveNo') { G.confirm = false; return true; }
       if (b.id === 'lmsGiveYes') { G.gaveUp = true; lmsGame.over(G); return true; }
       if (b.dataset.ci !== undefined && G.cur.picked == null) {
-        G.cur.picked = +b.dataset.ci; G.answered++; const ok = G.cur.picked === G.cur.inst.ans;
+        G.cur.picked = +b.dataset.ci; G.answered++; G.lastAns = now(); const ok = G.cur.picked === G.cur.inst.ans;
         logAttempt(G.cur.q, ok ? 1 : 0, 0, 'lms');
         const leftBefore = (G.endAt - now()) / 1000;
         if (ok) { G.correct++; G.k = (G.k || 0) + 1; G.endAt += 60000; toast('+60 s'); SFX.good(); clearMissed(G.cur.q.qid); TROPHY.lmsAnswer(G.k, leftBefore); } else { G.k = 0; G.endAt -= 60000; addMissed(G.cur.q.qid); toast('−60 s'); SFX.bad(); }
-        G.flash = ok ? 'flash-ok' : 'flash-no'; save();
+        G.flash = ok ? 'flash-ok' : 'flash-no'; save(); if (G.live) LIVE.lasPush(G, true);
         if (now() >= G.endAt) { lmsGame.over(G); return { wrong: true }; }
         clearTimeout(gaNext); gaNext = setTimeout(() => { if (GA === G && G.phase === 'run') { lmsGame.next(G); renderGames($('#main')); } }, ok ? 650 : 1500);
         return ok ? true : { wrong: true };
@@ -12738,6 +12847,10 @@ const SKILL_NOTES = [
      - Players play as one of the first 20 elements (unlocked by period: H–Ne at the start, Na–Ar after 2 finished live
        games, K and Ca after 5). Names are a random adjective and the element, e.g. "Fearless Fluorine".
      - Streaks: Spark ×2, Fizz ×3, Exothermic ×4, Explosive ×5 (the chain bonus).
+     - Beta 1.6: the host picks the game. Catalyst (above); Boiling Point (same rounds, but each phone also bets Warm, Hot or
+       Scorching, answers/<n>/<uid>/w = 1-3; temperatures start at 20 °C, the last question doubles the bets); Last Atom Standing
+       (meta.lc is a MYP-G-S class code, so every phone plays the same questions on its own clock and reports to lms/<uid>;
+       the host's screen shows who is still standing).
      - Only nicknames, elements and answers go to the game. Offline edition: live games are not available.
      ====================================================================== */
   const LIVE = (() => {
@@ -12746,7 +12859,10 @@ const SKILL_NOTES = [
     const ADJ = 'Agile Bold Brave Bright Brilliant Calm Cheerful Clever Cosmic Curious Daring Dazzling Eager Electric Epic Fearless Frosty Galactic Gentle Gleaming Glowing Golden Jolly Keen Kind Lively Lucky Lunar Magnetic Mighty Nimble Noble Plucky Polar Quick Radiant Rapid Shining Silver Sonic Steady Stellar Sunny Swift Zesty'.split(' ');
     const TIERS = { 2: 'Spark ×2', 3: 'Fizz ×3', 4: 'Exothermic ×4', 5: 'Explosive ×5' };
     const tier = (k) => k >= 2 ? TIERS[Math.min(5, k)] : '';
-    const COUNTS = [10, 15, 20], SECS = [20, 30, 45, 60];
+    const COUNTS = [10, 15, 20], SECS = [20, 30, 45, 60], LAS_START = [3, 5, 8, 10];
+    const GNAME = { cat: 'Catalyst', bp: 'Boiling Point', las: 'Last Atom Standing' }, GLOGO = { cat: 'CATALYST', bp: 'BOILING POINT', las: 'LAST ATOM STANDING' };
+    const BPW = [0, 5, 10, 20], BPN = ['', 'Warm', 'Hot', 'Scorching'];
+    const gm = () => (LV && ((LV.set && LV.set.game) || (LV.meta && LV.meta.game))) || 'cat';
     let LV = null, FBX = null, timer = null;
     const rnd = (n) => Math.floor(Math.random() * n);
     const srvNow = () => now() + (FBX ? FBX.off : 0);
@@ -12845,7 +12961,7 @@ const SKILL_NOTES = [
     function listen(path, fn) { const F = FBX.F, r = R(path), h = (s) => fn(s.val()); F.onValue(r, h, () => {}); (LV.subs = LV.subs || []).push(() => F.off(r, 'value', h)); }
     function stopAll() { if (LV && LV.subs) LV.subs.forEach(f => { try { f(); } catch (e) { /* ignore */ } }); clearInterval(timer); timer = null; }
     const err = (e) => { console.error(e); toast(/permission|denied/i.test(String(e && e.message)) ? 'That room is closed or full.' : 'Live games could not reach the server. Check the internet connection.'); };
-    const draw = () => { const m = $('#main'); if (m && currentView() === 'games' && LV) renderLive(m); };
+    const draw = () => { const m = $('#main'); if (m && currentView() === 'games' && LV && !(GA && GA.live)) renderLive(m); };
     function full(on) {
       document.documentElement.classList.toggle('lvx-full', !!on);
       try { if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) { /* ignore */ }
@@ -12854,8 +12970,8 @@ const SKILL_NOTES = [
 
     /* ---------- host ---------- */
     const pool = () => Q.filter(q => q.mcqOnly && inPractice(q) && matches(q, { ignoreMissed: true, ignoreFilters: true }));
-    const settings = () => { const o = Object.assign({ count: 15, secs: 30 }, S.settings.liveCat || {}); if (!COUNTS.includes(o.count)) o.count = 15; if (!SECS.includes(o.secs)) o.secs = 30; return o; };
-    function hostSetup() { if (!allowed()) { toast(window.__OFFLINE ? 'Live games need the website, not the offline copy.' : 'Live games are not available here.'); return; } LV = { role: 'host', phase: 'setup' }; render(); }
+    const settings = () => { const o = Object.assign({ count: 15, secs: 30, game: 'cat', start: 5 }, S.settings.liveCat || {}); if (!COUNTS.includes(o.count)) o.count = 15; if (!SECS.includes(o.secs)) o.secs = 30; if (!GNAME[o.game]) o.game = 'cat'; if (!LAS_START.includes(o.start)) o.start = 5; return o; };
+    function hostSetup(game) { if (!allowed()) { toast(window.__OFFLINE ? 'Live games need the website, not the offline copy.' : 'Live games are not available here.'); return; } if (game && GNAME[game]) { S.settings.liveCat = { ...settings(), game }; save(); } LV = { role: 'host', phase: 'setup' }; if (currentView() !== 'games') location.hash = '#games'; render(); }
     function makeQ(qq, seed) {
       const inst = buildInst(qq, seed); if (inst.type !== 'mcq' || inst.choices.length < 2 || inst.choices.length > 4) return null;
       const opts = inst.order.map(ci => String(inst.choices[ci])), ans = inst.order.indexOf(inst.ans);
@@ -12867,8 +12983,10 @@ const SKILL_NOTES = [
       const L = LV, st = settings(), p = pool();
       if (!p.length) { toast('Tick at least one subtopic in the panel on the left.'); return; }
       const shuffled = p.slice().sort(() => Math.random() - 0.5), list = [];
-      for (let k = 0; list.length < st.count && k < st.count * 4; k++) { const qq = shuffled[k % shuffled.length], seed = 1 + rnd(0x7ffffff); if (makeQ(qq, seed)) list.push({ qid: qq.qid, seed }); }
-      if (!list.length) { toast('No multiple-choice questions match the ticked subtopics.'); return; }
+      let lc = null;
+      if (st.game === 'las') { lc = lmsMake(st.start); if (!lc) { toast('No multiple-choice questions match the ticked subtopics.'); return; } }
+      else for (let k = 0; list.length < st.count && k < st.count * 4; k++) { const qq = shuffled[k % shuffled.length], seed = 1 + rnd(0x7ffffff); if (makeQ(qq, seed)) list.push({ qid: qq.qid, seed }); }
+      if (!lc && !list.length) { toast('No multiple-choice questions match the ticked subtopics.'); return; }
       L.busy = true; draw();
       try {
         await fb();
@@ -12881,8 +12999,8 @@ const SKILL_NOTES = [
           if (m && m.expires > t) continue;
           if (m) { try { await FBX.F.remove(R('rooms/' + code)); } catch (e) { continue; } }
           try {
-            await FBX.F.set(R('rooms/' + code), { meta: { host: FBX.uid, game: 'cat', state: 'lobby', created: t, expires: t + HOURS * 3600e3 - 120e3, count: list.length, secs: st.secs, y: Y() } });
-            Object.assign(L, { code, set: { ...st, list }, phase: 'lobby', players: {}, scores: {}, streak: {}, hist: [], qi: -1, busy: false });
+            await FBX.F.set(R('rooms/' + code), { meta: { host: FBX.uid, game: st.game, state: 'lobby', created: t, expires: t + HOURS * 3600e3 - 120e3, count: list.length, secs: st.secs, y: Y(), ...(lc ? { lc: lc.str, start: st.start } : {}) } });
+            Object.assign(L, { code, set: { ...st, list, lc }, phase: 'lobby', players: {}, scores: {}, streak: {}, hist: [], qi: -1, busy: false });
             (S.liveHosted = S.liveHosted || []).push(code); save();
             listen(room('players'), (v) => { L.players = v || {}; draw(); });
             timer = setInterval(tick, 250);
@@ -12913,14 +13031,19 @@ const SKILL_NOTES = [
       const on = online().map(([u]) => u), got = Object.keys(L.answers || {});
       if ((on.length && on.every(u => got.includes(u))) || srvNow() > L.q.closes + 600) reveal();
     }
-    const ranks = () => { const L = LV, ids = Object.keys(L.scores || {}).sort((a, b) => (L.scores[b] || 0) - (L.scores[a] || 0)), r = {}; ids.forEach((u, i) => { r[u] = i + 1; }); return r; };
+    const ranks = () => { const L = LV; if (gm() === 'bp') Object.keys(L.players || {}).forEach(u => { if (L.scores[u] == null) L.scores[u] = 20; }); const ids = Object.keys(L.scores || {}).sort((a, b) => (L.scores[b] || 0) - (L.scores[a] || 0)), r = {}; ids.forEach((u, i) => { r[u] = i + 1; }); return r; };
     function board() { const L = LV, r = ranks(); return Object.keys(r).sort((a, b) => r[a] - r[b]).slice(0, 8).map(u => { const p = L.players[u] || {}; return { nick: p.nick || '?', av: p.av || '', pts: L.scores[u] || 0, k: L.streak[u] || 0 }; }); }
     function reveal() {
       const L = LV; if (L.revealed) return; L.revealed = true;
       const ans = L.cur.ans, counts = [0, 0, 0, 0], res = {};
       Object.values(L.answers || {}).forEach(a => { if (a && a.c >= 0 && a.c < 4) counts[a.c]++; });
+      const bp = gm() === 'bp', last = L.qi >= L.set.list.length - 1;
       Object.keys(L.players || {}).forEach(u => {
         const a = (L.answers || {})[u], ok = !!a && a.c === ans, dt = a ? Math.max(0, a.at - L.q.opens) : 0;
+        if (bp) { /* Boiling Point: the temperature moves by the bet (doubled on the last question); never below 0 °C */
+          const w = a && a.w >= 1 && a.w <= 3 ? a.w : 0, d = BPW[w] * (last ? 2 : 1), t0 = L.scores[u] == null ? 20 : L.scores[u], k = ok ? (L.streak[u] || 0) + 1 : 0; L.streak[u] = k;
+          const t1 = a ? (ok ? t0 + d : Math.max(0, t0 - d)) : t0; L.scores[u] = t1; res[u] = { ok, pts: d, w, temp: t1, k, c: a ? a.c : -1 }; return;
+        }
         const sp = ok ? Math.max(0, Math.round(500 * (1 - dt / (L.set.secs * 1000)))) : 0;
         const k = ok ? (L.streak[u] || 0) + 1 : 0; L.streak[u] = k;
         const ch = ok && k >= 2 ? Math.min(500, 100 * (k - 1)) : 0, pts = ok ? 500 + sp + ch : 0;
@@ -12944,15 +13067,52 @@ const SKILL_NOTES = [
       try { await FBX.F.update(R(room()), { final: L.final, q: null, ['meta/state']: 'over' }); } catch (e) { err(e); }
       draw();
     }
+    /* ---------- Last Atom Standing (live) ---------- */
+    async function lasStart() {
+      const L = LV, go = srvNow() + 4200;
+      try { await FBX.F.update(R(room('meta')), { state: 'run', go }); } catch (e) { err(e); return; }
+      L.phase = 'arena'; L.arena = {}; L.go = go;
+      listen(room('lms'), (v) => { L.arena = v || {}; if (L.phase === 'arena') { const ps = Object.keys(L.players || {}), a = L.arena; if (ps.length && ps.every(u => a[u] && a[u].out)) lasFinish(); else draw(); } });
+      draw();
+    }
+    const lasLeft = (r) => !r ? null : r.out ? 0 : Math.max(0, r.left - Math.max(0, (srvNow() - r.at) / 1000));
+    function lasOrder() {
+      const L = LV, a = L.arena || {};
+      return Object.keys(L.players || {}).map(u => ({ u, p: L.players[u], r: a[u] })).sort((x, y) => {
+        const xo = !x.r || x.r.out, yo = !y.r || y.r.out; if (xo !== yo) return xo ? 1 : -1;
+        return xo ? ((y.r ? y.r.lasted || 0 : -1) - (x.r ? x.r.lasted || 0 : -1)) || ((y.r || {}).ok || 0) - ((x.r || {}).ok || 0) : lasLeft(y.r) - lasLeft(x.r);
+      });
+    }
+    async function lasFinish() {
+      const L = LV; if (L.phase === 'over') return; const o = lasOrder(), r = {};
+      o.forEach((x, i) => { r[x.u] = i + 1; });
+      const lab = (x) => !x.r ? 'No run' : x.r.out ? `Lasted ${fmtClock(x.r.lasted || 0)}` : 'Still standing';
+      L.final = { pod: o.slice(0, 3).map(x => ({ nick: x.p.nick || '?', av: x.p.av || '', lab: lab(x) })), players: o.length, ranks: r, labs: Object.fromEntries(o.map(x => [x.u, lab(x)])), standing: o.filter(x => x.r && !x.r.out).length };
+      L.phase = 'over';
+      try { await FBX.F.update(R(room()), { final: L.final, ['meta/state']: 'over' }); } catch (e) { err(e); }
+      draw();
+    }
+    function lasPush(G, force) {
+      const L = LV; if (!L || L.role !== 'player' || !FBX || !G || !G.live) return;
+      if (!force && now() - (L.lastPush || 0) < 2500) return; L.lastPush = now();
+      const left = G.phase === 'over' ? 0 : Math.max(0, Math.round((G.endAt - now()) / 1000)), lasted = Math.max(0, Math.round(((G.phase === 'over' ? G.end : now()) - (G.t0 || now())) / 1000));
+      FBX.F.set(R(room('lms/' + FBX.uid)), { left: Math.min(36000, left), ok: G.correct || 0, n: G.answered || 0, out: G.phase === 'over', lasted: Math.min(86400, lasted), at: FBX.F.serverTimestamp() }).catch(() => {});
+    }
+    function lasBegin() { /* the phone's own run: the Last Atom Standing engine with the room's class code */
+      const L = LV, c = lmsDecode(L.meta.lc || ''); if (!c) { toast('This game could not start on your device.'); return; }
+      const g = lmsGame; GA = { id: g.id, ...g.start(makeR(1)) }; Object.assign(GA, { code: c, live: true, solo: false, phase: 'count', countStart: now() + ((L.meta.go || srvNow()) - srvNow()) - 3700, lastCount: null, seq: lmsSeq(c), idx: 0, correct: 0, answered: 0, k: 0, trLow: false, gaveUp: false, confirm: false, newBest: false, end: null, saved: false, t0: null });
+      SFX.unlock(); startTimer(); render();
+    }
     async function end() {
-      const L = LV; stopAll(); full(false);
+      const L = LV; stopAll(); full(false); if (GA && GA.live) { GA = null; stopGA(); }
       if (L && L.role === 'host' && L.code && FBX) { try { await FBX.F.remove(R(room())); S.liveHosted = (S.liveHosted || []).filter(c => c !== L.code); save(); } catch (e) { /* removed later */ } }
       LV = null; renderGames($('#main'));
     }
-    function next() { const L = LV; if (!L || L.role !== 'host') return; if (L.phase === 'lobby') { if (!Object.keys(L.players || {}).length) { toast('Wait for at least one player to join.'); return; } ask(); } else if (L.phase === 'q') reveal(); else if (L.phase === 'reveal') { if (L.qi >= L.set.list.length - 1) finish(); else showBoard(); } else if (L.phase === 'board') ask(); }
+    function next() { const L = LV; if (!L || L.role !== 'host') return; if (L.phase === 'arena') return; if (L.phase === 'lobby') { if (!Object.keys(L.players || {}).length) { toast('Wait for at least one player to join.'); return; } if (gm() === 'las') lasStart(); else ask(); } else if (L.phase === 'q') reveal(); else if (L.phase === 'reveal') { if (L.qi >= L.set.list.length - 1) finish(); else showBoard(); } else if (L.phase === 'board') ask(); }
     function tick() {
       const L = LV; if (!L) return;
       if (L.role === 'host' && L.phase === 'q') { maybeClose(); const el = document.getElementById('lvxLeft'); if (el) { const left = Math.max(0, Math.ceil((L.q.closes - srvNow()) / 1000)); el.textContent = left; const ring = document.getElementById('lvxRing'); if (ring) ring.setAttribute('stroke-dashoffset', String(327 * (1 - left / L.set.secs))); } }
+      if (L.role === 'host' && L.phase === 'arena' && now() - (L.drawn || 0) > 1000) { L.drawn = now(); draw(); }
       if (L.role === 'player' && L.phase === 'q' && L.q) { const el = document.getElementById('lvxLeft'); if (el) el.textContent = Math.max(0, Math.ceil((L.q.closes - srvNow()) / 1000)); }
     }
 
@@ -12988,8 +13148,8 @@ const SKILL_NOTES = [
       listen(room('meta'), (m) => { if (!m) { gone('The host closed the game.'); return; } L.meta = m; pstate(); });
       listen(room('kicked/' + FBX.uid), (v) => { if (v) gone('The host removed you from the game.'); });
       listen(room('players'), (v) => { L.count = Object.keys(v || {}).length; dedupe(v || {}); if (L.phase === 'in') draw(); });
-      listen(room('q'), (q) => { if (q && (!L.q || L.q.n !== q.n)) { L.q = q; L.pick = null; } else if (q) L.q = q; pstate(); });
-      listen(room('reveal'), (r) => { L.rev = r; if (r && r.res) L.my = r.res[FBX.uid] || null; if (r && L.q && r.n === L.q.n && L.trN !== r.n) { L.trN = r.n; if (typeof TROPHY === 'object') TROPHY.catAnswer(L); } pstate(); });
+      listen(room('q'), (q) => { if (q && (!L.q || L.q.n !== q.n)) { L.q = q; L.pick = null; L.sel = null; } else if (q) L.q = q; pstate(); });
+      listen(room('reveal'), (r) => { L.rev = r; if (r && r.res) L.my = r.res[FBX.uid] || null; if (r && L.q && r.n === L.q.n && L.trN !== r.n) { L.trN = r.n; if (L.my && L.my.c >= 0) { if (L.my.ok) SFX.up(L.my.k * 3); else SFX.bad(); } if (typeof TROPHY === 'object') TROPHY.liveAnswer(L); } pstate(); });
       listen(room('board'), (b) => { L.board = b || []; });
       listen(room('final'), (f) => { L.final = f; pstate(); });
       timer = setInterval(tick, 250);
@@ -13006,54 +13166,63 @@ const SKILL_NOTES = [
     function gone(msg) { stopAll(); LV = null; toast(msg); renderGames($('#main')); }
     function pstate() {
       const L = LV; if (!L || L.role !== 'player') return; const st = (L.meta || {}).state;
+      if (st === 'run' && L.meta.game === 'las') { if (!L.started) { L.started = true; L.phase = 'arena'; lasBegin(); } return; }
       if (st === 'q' && L.q) L.phase = L.pick != null ? 'locked' : 'q';
       else if (st === 'reveal' && L.rev && L.q && L.rev.n === L.q.n) L.phase = 'result';
       else if (st === 'board') L.phase = 'board';
-      else if (st === 'over') { if (L.phase !== 'over') { L.phase = 'over'; S.liveCount = (S.liveCount || 0) + 1; save(); if (typeof TROPHY === 'object') TROPHY.catEnd(L); } }
+      else if (st === 'over') { if (L.phase !== 'over') { L.phase = 'over'; if (L.meta.game !== 'las') S.liveCount = (S.liveCount || 0) + 1; S.liveN = (S.liveN || 0) + 1; save(); } if (L.final && !L.trEnd && typeof TROPHY === 'object') { L.trEnd = true; TROPHY.liveEnd(L, (L.final.ranks || {})[FBX.uid] || 0, (L.final.scores || {})[FBX.uid]); if ((L.final.ranks || {})[FBX.uid] === 1) SFX.win(); } if (GA && GA.live && GA.phase !== 'over') { lmsGame.over(GA); lasPush(GA, true); settle(lmsGame); const m = $('#main'); if (m && currentView() === 'games') renderGames(m); } }
       else if (st === 'lobby') L.phase = 'in';
       draw();
     }
-    async function answer(i) {
+    async function answer(i, w) {
       const L = LV; if (!L || L.phase !== 'q' || L.pick != null) return;
-      L.pick = i; L.pickAt = srvNow(); L.phase = 'locked'; draw();
-      try { await FBX.F.set(R(room('answers/' + L.q.n + '/' + FBX.uid)), { c: i, at: FBX.F.serverTimestamp() }); }
+      if (L.meta.game === 'bp' && !w) { L.sel = i; draw(); return; } /* Boiling Point: choose an answer, then a bet */
+      L.pick = i; L.w = w || 0; L.pickAt = srvNow(); L.phase = 'locked'; draw(); if (typeof SFX === 'object') SFX.unlock();
+      try { await FBX.F.set(R(room('answers/' + L.q.n + '/' + FBX.uid)), { c: i, at: FBX.F.serverTimestamp(), ...(w ? { w } : {}) }); }
       catch (e) { L.pick = null; L.phase = 'q'; toast(srvNow() > L.q.closes ? 'Too late: time was up.' : 'Your answer did not reach the game. Try again.'); draw(); }
     }
 
     /* ---------- screens ---------- */
     const KEYS = 'ABCD';
-    const top = (right) => `<div class="lvx-top"><span class="lvx-logo">CATALYST</span>${LV.code ? `<span class="lvx-code">MYP-L-${LV.code}</span>` : ''}<span class="spacer"></span>${right || ''}</div>`;
+    const top = (right) => `<div class="lvx-top"><span class="lvx-logo lg-${gm()}">${GLOGO[gm()]}</span>${LV.code ? `<span class="lvx-code">MYP-L-${LV.code}</span>` : ''}<span class="spacer"></span>${right || ''}</div>`;
     const tile = (av, nick, extra) => `<div class="lvx-pc">${avArt(av)}<b>${esc(nick)}</b>${extra || ''}</div>`;
     const joinLink = () => location.href.split('#')[0].split('?')[0] + '#join=' + LV.code;
     function hostHTML() {
       const L = LV, st = settings();
       const ctl = `<button class="btn sm" id="lvxFull">${document.documentElement.classList.contains('lvx-full') ? 'Exit Full Screen' : '⛶ Full Screen'}</button><button class="btn sm ghost" id="lvxEnd">End Game</button>`;
       if (L.phase === 'setup') {
-        const n = pool().length;
-        return `<section class="panel"><h3>Host Catalyst</h3><p class="small">Everyone answers the same question on their own device. Points for a right answer, a speed bonus, and a streak bonus: Spark ×2, Fizz ×3, Exothermic ×4, Explosive ×5. Questions come from the Year ${Y()} subtopics ticked on the left (<b>${n}</b> question types).</p>
-          <div class="row"><span class="small muted">Questions</span>${COUNTS.map(c => `<button type="button" class="chip ${st.count === c ? 'on' : ''}" data-lvxc="${c}" aria-pressed="${st.count === c}">${c}</button>`).join('')}</div>
-          <div class="row" style="margin-top:8px"><span class="small muted">Time per question</span>${SECS.map(c => `<button type="button" class="chip ${st.secs === c ? 'on' : ''}" data-lvxs="${c}" aria-pressed="${st.secs === c}">${c} s</button>`).join('')}</div>
+        const n = pool().length, g = st.game;
+        const about = { cat: 'Everyone answers the same question on their own device. Points for a right answer, a speed bonus, and a streak bonus: Spark ×2, Fizz ×3, Exothermic ×4, Explosive ×5.', bp: 'Everyone answers the same question, then bets Warm (+5 °C), Hot (+10 °C) or Scorching (+20 °C). Right answers heat you up, wrong ones cool you down. Everyone starts at 20 °C; the last question is a Boil Over with double bets. Hottest wins.', las: 'Everyone plays the same questions on their own clock: right answers add a minute, wrong ones take one away. Your screen shows who is still standing. Last atom standing wins.' };
+        return `<section class="panel"><h3>Host a Live Game</h3><div class="row lvx-gpick">${Object.keys(GNAME).map(k => `<button type="button" class="chip ${g === k ? 'on' : ''}" data-lvxg="${k}" aria-pressed="${g === k}">${{ cat: '🧪', bp: '🌡️', las: '⚛️' }[k]} ${GNAME[k]}</button>`).join('')}</div>
+          <p class="small">${about[g]} Questions come from the Year ${Y()} subtopics ticked on the left (<b>${n}</b> question types).</p>
+          ${g === 'las' ? `<div class="row"><span class="small muted">Starting time</span>${LAS_START.map(c => `<button type="button" class="chip ${st.start === c ? 'on' : ''}" data-lvxt="${c}" aria-pressed="${st.start === c}">${c} min</button>`).join('')}</div>`
+          : `<div class="row"><span class="small muted">Questions</span>${COUNTS.map(c => `<button type="button" class="chip ${st.count === c ? 'on' : ''}" data-lvxc="${c}" aria-pressed="${st.count === c}">${c}</button>`).join('')}</div>
+          <div class="row" style="margin-top:8px"><span class="small muted">Time per question</span>${SECS.map(c => `<button type="button" class="chip ${st.secs === c ? 'on' : ''}" data-lvxs="${c}" aria-pressed="${st.secs === c}">${c} s</button>`).join('')}</div>`}
           <div class="row" style="margin-top:14px"><button class="btn primary" id="lvxOpen" ${n && !L.busy ? '' : 'disabled'}>${L.busy ? 'Opening…' : 'Open the Lobby'}</button><button class="btn ghost" id="lvxBack">Back</button></div>
           <p class="muted small">Only nicknames, elements and answers go to the game (Google Firebase, Singapore), and they are deleted when you end the game.</p></section>`;
       }
       let body = '';
       if (L.phase === 'lobby') {
         const ps = Object.values(L.players || {});
-        body = `<div class="lvx-lobby"><div class="lvx-hero"><p class="lvx-sub">Join on your device: Games › Live Games, then type the code</p><div class="lvx-big">MYP-L-${L.code}</div><div class="lvx-qr" id="lvxQR" aria-label="QR code to join"></div><p class="lvx-count"><b>${ps.length}</b> player${ps.length === 1 ? '' : 's'}</p><button class="btn primary lvx-go" id="lvxNext" ${ps.length ? '' : 'disabled'}>Start (${L.set.list.length} questions)</button></div>
+        body = `<div class="lvx-lobby"><div class="lvx-hero"><p class="lvx-sub">Join on your device: Games › Live Games, then type the code</p><div class="lvx-big">MYP-L-${L.code}</div><div class="lvx-qr" id="lvxQR" aria-label="QR code to join"></div><p class="lvx-count"><b>${ps.length}</b> player${ps.length === 1 ? '' : 's'}</p><button class="btn primary lvx-go" id="lvxNext" ${ps.length ? '' : 'disabled'}>Start (${gm() === 'las' ? `${L.set.start} minutes each` : `${L.set.list.length} questions`})</button></div>
           <div class="lvx-field">${ps.length ? ps.map(p => tile(p.av, p.nick)).join('') : '<p class="lvx-sub">Waiting for players…</p>'}</div></div>`;
       } else if (L.phase === 'q' || L.phase === 'reveal') {
         const q = L.q, rv = L.phase === 'reveal' ? L.rev : null, left = Math.max(0, Math.ceil((q.closes - srvNow()) / 1000));
         const got = Object.keys(L.answers || {}).length, np = Object.keys(L.players || {}).length, mx = rv ? Math.max(1, ...rv.counts) : 1;
-        body = `<div class="lvx-q"><div class="lvx-qhead"><div class="lvx-qtext"><div class="lvx-qn">Question ${q.n} of ${q.total}</div>${q.stem}</div>${rv ? `<div class="lvx-pct"><b>${rv.pct}%</b><span>right</span></div>` : `<div class="lvx-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#26304a" stroke-width="10" fill="none"/><circle id="lvxRing" cx="60" cy="60" r="52" stroke="#ff8a3d" stroke-width="10" fill="none" stroke-dasharray="327" stroke-dashoffset="${327 * (1 - left / L.set.secs)}" stroke-linecap="round" transform="rotate(-90 60 60)"/></svg><b id="lvxLeft">${left}</b></div>`}</div>
+        body = `<div class="lvx-q">${gm() === 'bp' && L.qi >= L.set.list.length - 1 ? '<div class="lvx-boil">🔥 BOIL OVER: every bet is doubled</div>' : ''}<div class="lvx-qhead"><div class="lvx-qtext"><div class="lvx-qn">Question ${q.n} of ${q.total}</div>${q.stem}</div>${rv ? `<div class="lvx-pct"><b>${rv.pct}%</b><span>right</span></div>` : `<div class="lvx-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#26304a" stroke-width="10" fill="none"/><circle id="lvxRing" cx="60" cy="60" r="52" stroke="#ff8a3d" stroke-width="10" fill="none" stroke-dasharray="327" stroke-dashoffset="${327 * (1 - left / L.set.secs)}" stroke-linecap="round" transform="rotate(-90 60 60)"/></svg><b id="lvxLeft">${left}</b></div>`}</div>
           <div class="lvx-opts">${q.opts.map((o, i) => `<div class="lvx-op c${i}${rv ? (i === rv.ans ? ' right' : ' dim') : ''}"><span class="k">${KEYS[i]}</span><span class="t">${o}</span>${rv ? `<span class="n">${rv.counts[i]}</span><span class="bar" style="width:${Math.round(100 * rv.counts[i] / mx)}%"></span>` : ''}</div>`).join('')}</div>
           ${rv && rv.why ? `<div class="lvx-why">${rv.why}</div>` : ''}
           <div class="lvx-meta"><span>${rv ? `${rv.answered} of ${np} answered` : `${got} of ${np} answered`}</span><button class="btn primary" id="lvxNext">${rv ? (L.qi >= L.set.list.length - 1 ? 'Final Results' : 'Leaderboard') : 'Reveal Now'}</button></div></div>`;
+      } else if (L.phase === 'arena') {
+        const o = lasOrder(), cd = Math.ceil((L.go - srvNow()) / 1000), alive = o.filter(x => x.r && !x.r.out).length;
+        body = `<div class="lvx-arena">${cd > 0 ? `<div class="lvx-cd">${cd > 3 ? 'Get ready…' : cd}</div>` : ''}<p class="lvx-sub"><b>${alive}</b> of ${o.length} still standing</p><div class="lvx-ar">${o.map((x, i) => { const r = x.r, left = lasLeft(r); return `<div class="lvx-at${!r ? ' wait' : r.out ? ' out' : left < 30 ? ' low' : ''}"><span class="rk">${i + 1}</span>${avArt(x.p.av)}<b>${esc(x.p.nick || '?')}</b><span class="tm num">${!r ? '…' : r.out ? `out · ${fmtClock(r.lasted || 0)}` : fmtClock(left)}</span><span class="ok small">${r ? `${r.ok} right` : ''}</span></div>`; }).join('')}</div>
+          <div class="lvx-meta"><span>Each player's clock runs on their own device.</span><button class="btn primary" id="lvxLasEnd">End and Show Results</button></div></div>`;
       } else if (L.phase === 'board') {
-        body = `<div class="lvx-board"><h3>Leaderboard</h3>${board().map((b, i) => `<div class="lvx-pr"><span class="rk">${i + 1}</span>${avArt(b.av)}<span class="nm">${esc(b.nick)}${tier(b.k) ? `<span class="lvx-tier">${tier(b.k)}</span>` : ''}</span><span class="s">${b.pts.toLocaleString('en-GB')}</span></div>`).join('')}<div class="lvx-meta"><span>Next: question ${L.qi + 2} of ${L.set.list.length}</span><button class="btn primary" id="lvxNext">Next Question</button></div></div>`;
+        body = `<div class="lvx-board"><h3>Leaderboard</h3>${board().map((b, i) => `<div class="lvx-pr"><span class="rk">${i + 1}</span>${avArt(b.av)}<span class="nm">${esc(b.nick)}${gm() === 'bp' ? (b.pts >= 100 ? '<span class="lvx-tier">Boiling 💨</span>' : '') : tier(b.k) ? `<span class="lvx-tier">${tier(b.k)}</span>` : ''}</span><span class="s">${gm() === 'bp' ? b.pts + ' °C' : b.pts.toLocaleString('en-GB')}</span></div>`).join('')}<div class="lvx-meta"><span>Next: question ${L.qi + 2} of ${L.set.list.length}</span><button class="btn primary" id="lvxNext">Next Question</button></div></div>`;
       } else if (L.phase === 'over') {
         const f = L.final || { pod: [] }, order = [1, 0, 2].filter(i => f.pod[i]);
-        body = `<div class="lvx-over"><h3>Final Results</h3><div class="lvx-pod">${order.map(i => `<div class="lvx-step s${i}"><div class="av">${avArt(f.pod[i].av)}</div><b>${esc(f.pod[i].nick)}</b><span>${f.pod[i].pts.toLocaleString('en-GB')}</span><div class="blk">${i + 1}</div></div>`).join('')}</div>
-          <p class="lvx-sub">${f.players} player${f.players === 1 ? '' : 's'} · class average ${f.avg}% right${f.hard ? ` · hardest: question ${f.hard.n} (${f.hard.pct}% right)` : ''}</p><div class="row" style="justify-content:center"><button class="btn primary" id="lvxEnd">End and Close the Room</button></div></div>`;
+        body = `<div class="lvx-over"><h3>Final Results</h3><div class="lvx-pod">${order.map(i => `<div class="lvx-step s${i}"><div class="av">${avArt(f.pod[i].av)}</div><b>${esc(f.pod[i].nick)}</b><span>${f.pod[i].lab || (gm() === 'bp' ? f.pod[i].pts + ' °C' : f.pod[i].pts.toLocaleString('en-GB'))}</span><div class="blk">${i + 1}</div></div>`).join('')}</div>
+          <p class="lvx-sub">${f.players} player${f.players === 1 ? '' : 's'}${gm() === 'las' ? ` · ${f.standing} still standing at the end` : ` · class average ${f.avg}% right${f.hard ? ` · hardest: question ${f.hard.n} (${f.hard.pct}% right)` : ''}`}</p><div class="row" style="justify-content:center"><button class="btn primary" id="lvxEnd">End and Close the Room</button></div></div>`;
       }
       return `<div class="lvx-stage">${top(ctl)}${body}<p class="lvx-keys">Space or Enter: next · F: full screen</p></div>`;
     }
@@ -13066,18 +13235,22 @@ const SKILL_NOTES = [
           <p class="lvx-sub small">You start with hydrogen to neon. Finish games to unlock sodium to argon (2 games), potassium and calcium (5 games), then ions (8 games). See Achievements in Games.</p></div>`;
       } else if (L.phase === 'in') body = `${me}<p class="lvx-wait">You're in! ${L.count ? `${L.count} player${L.count === 1 ? '' : 's'} so far.` : ''} Look at the main screen; the game starts soon.</p>`;
       else if ((L.phase === 'q' || L.phase === 'locked') && L.q) {
-        body = `${me}<div class="lvx-pq"><div class="lvx-qn">Question ${L.q.n} of ${L.q.total} · <span id="lvxLeft">${Math.max(0, Math.ceil((L.q.closes - srvNow()) / 1000))}</span> s</div><div class="lvx-pstem">${L.q.stem}</div>
-          <div class="lvx-popts">${L.q.opts.map((o, i) => `<button type="button" class="lvx-pop c${i}${L.pick === i ? ' picked' : ''}" data-lvxa="${i}" ${L.phase === 'locked' ? 'disabled' : ''}><span class="k">${KEYS[i]}</span><span class="t">${o}</span></button>`).join('')}</div>
-          ${L.phase === 'locked' ? '<p class="lvx-wait">Answer in! Waiting for the others…</p>' : ''}</div>`;
+        const bp = L.meta.game === 'bp', boil = bp && L.q.n === String(L.q.total), x = boil ? 2 : 1, sel = L.pick != null ? L.pick : L.sel;
+        body = `${me}<div class="lvx-pq"><div class="lvx-qn">Question ${L.q.n} of ${L.q.total} · <span id="lvxLeft">${Math.max(0, Math.ceil((L.q.closes - srvNow()) / 1000))}</span> s${bp ? ` · ${L.temp == null ? 20 : L.temp} °C` : ''}</div>${boil ? '<div class="lvx-boil">🔥 Boil Over: bets doubled</div>' : ''}<div class="lvx-pstem">${L.q.stem}</div>
+          <div class="lvx-popts">${L.q.opts.map((o, i) => `<button type="button" class="lvx-pop c${i}${sel === i ? ' picked' : ''}" data-lvxa="${i}" ${L.phase === 'locked' ? 'disabled' : ''}><span class="k">${KEYS[i]}</span><span class="t">${o}</span></button>`).join('')}</div>
+          ${bp && L.phase === 'q' ? `<div class="lvx-bets"><span>${L.sel == null ? 'Choose an answer, then bet:' : 'How sure are you?'}</span>${[1, 2, 3].map(w => `<button type="button" class="btn lvx-bet w${w}" data-lvxw="${w}" ${L.sel == null ? 'disabled' : ''}>${BPN[w]} +${BPW[w] * x} °C</button>`).join('')}</div>` : ''}
+          ${L.phase === 'locked' ? `<p class="lvx-wait">${bp && L.w ? `${BPN[L.w]} bet in!` : 'Answer in!'} Waiting for the others…</p>` : ''}</div>`;
       } else if (L.phase === 'result') {
         const m = L.my;
-        body = `${me}<div class="lvx-res ${m && m.ok ? 'ok' : 'no'}"><b>${m ? (m.ok ? 'Correct!' : m.c < 0 ? 'No answer' : 'Not this time') : 'Next question soon'}</b>${m && m.ok ? `<span>+${m.pts} points${tier(m.k) ? ` · ${tier(m.k)}` : ''}</span>` : ''}${m && m.rank ? `<span>You are ${ordinal(m.rank)}</span>` : ''}${L.rev && L.q ? `<span class="small">Answer: ${KEYS[L.rev.ans]}. ${L.q.opts[L.rev.ans]}</span>` : ''}</div>`;
-      } else if (L.phase === 'board') body = `${me}<p class="lvx-wait">Leaderboard on the main screen…${L.my && L.my.rank ? ` You are ${ordinal(L.my.rank)}.` : ''}</p>`;
+        if (m && m.temp != null) L.temp = m.temp;
+        body = `${me}<div class="lvx-res ${m && m.ok ? 'ok' : 'no'}"><b>${m ? (m.ok ? 'Correct!' : m.c < 0 ? 'No answer' : 'Not this time') : 'Next question soon'}</b>${m && m.temp != null ? `<span>${m.c < 0 ? 'No bet' : `${m.ok ? '+' : '−'}${m.pts} °C`} · now <b>${m.temp} °C</b>${m.temp >= 100 ? ' 💨' : ''}</span>` : m && m.ok ? `<span>+${m.pts} points${tier(m.k) ? ` · ${tier(m.k)}` : ''}</span>` : ''}${m && m.rank ? `<span>You are ${ordinal(m.rank)}</span>` : ''}${L.rev && L.q ? `<span class="small">Answer: ${KEYS[L.rev.ans]}. ${L.q.opts[L.rev.ans]}</span>` : ''}</div>`;
+      } else if (L.phase === 'arena') body = `${me}<p class="lvx-wait">Your run is over. Look at the main screen to see who is still standing…</p>`;
+      else if (L.phase === 'board') body = `${me}<p class="lvx-wait">Leaderboard on the main screen…${L.my && L.my.rank ? ` You are ${ordinal(L.my.rank)}.` : ''}</p>`;
       else if (L.phase === 'over') {
-        const f = L.final || {}, r = (f.ranks || {})[FBX.uid], pts = (f.scores || {})[FBX.uid] || 0;
-        body = `${me}<div class="lvx-res ok"><b>${r ? `You finished ${ordinal(r)}` : 'Game over'}</b><span>${pts.toLocaleString('en-GB')} points</span></div><div class="row" style="justify-content:center"><button class="btn primary" id="lvxLeave">Back to Games</button></div>`;
+        const f = L.final || {}, r = (f.ranks || {})[FBX.uid], pts = (f.scores || {})[FBX.uid] || 0, g = L.meta.game;
+        body = `${me}<div class="lvx-res ok"><b>${r ? `You finished ${ordinal(r)}` : 'Game over'}</b><span>${g === 'las' ? esc((f.labs || {})[FBX.uid] || '') : g === 'bp' ? `${pts} °C${pts >= 100 ? ' · boiling! 💨' : ''}` : `${pts.toLocaleString('en-GB')} points`}</span></div><div class="row" style="justify-content:center"><button class="btn primary" id="lvxLeave">Back to Games</button></div>`;
       }
-      return `<div class="lvx-stage lvx-phone">${top(L.phase === 'over' ? '' : '<button class="btn sm ghost" id="lvxLeave">Leave</button>')}${body}</div>`;
+      return `<div class="lvx-stage lvx-phone">${top(soundBtn() + (L.phase === 'over' ? '' : '<button class="btn sm ghost" id="lvxLeave">Leave</button>'))}${body}</div>`;
     }
     const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
     function qr() { const el = document.getElementById('lvxQR'); if (!el || typeof qrcode !== 'function') { if (el) el.hidden = true; return; } try { const q = qrcode(0, 'M'); q.addData(joinLink()); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { el.hidden = true; } }
@@ -13089,11 +13262,16 @@ const SKILL_NOTES = [
       const L = LV; if (!L) return;
       if (b.dataset.lvxc) { S.settings.liveCat = { ...settings(), count: +b.dataset.lvxc }; save(); draw(); return; }
       if (b.dataset.lvxs) { S.settings.liveCat = { ...settings(), secs: +b.dataset.lvxs }; save(); draw(); return; }
+      if (b.dataset.lvxg) { S.settings.liveCat = { ...settings(), game: b.dataset.lvxg }; save(); draw(); return; }
+      if (b.dataset.lvxt) { S.settings.liveCat = { ...settings(), start: +b.dataset.lvxt }; save(); draw(); return; }
+      if (b.dataset.lvxw) { if (L.sel != null) answer(L.sel, +b.dataset.lvxw); return; }
       if (b.dataset.lvxa !== undefined) { answer(+b.dataset.lvxa); return; }
+      if (b.id === 'lmsSound') { if (SFX.toggle()) SFX.unlock(); draw(); return; }
       switch (b.id) {
         case 'lvxOpen': create(); return;
         case 'lvxBack': LV = null; render(); return;
         case 'lvxNext': next(); return;
+        case 'lvxLasEnd': lasFinish(); return;
         case 'lvxEnd': end(); return;
         case 'lvxFull': full(!document.documentElement.classList.contains('lvx-full')); draw(); return;
         case 'lvxChange': if (L.changes > 0) { L.changes--; L.av = randomAv(L.av); L.nick = nickFor(L.av, L.taken); draw(); } return;
@@ -13105,19 +13283,21 @@ const SKILL_NOTES = [
       if (!LV || currentView() !== 'games' || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
       if (LV.role === 'host' && (e.key === ' ' || e.key === 'Enter') && ['lobby', 'q', 'reveal', 'board'].includes(LV.phase)) { e.preventDefault(); next(); }
       else if (LV.role === 'host' && (e.key === 'f' || e.key === 'F') && LV.phase !== 'setup') { full(!document.documentElement.classList.contains('lvx-full')); draw(); }
-      else if (LV.role === 'player' && LV.phase === 'q') { const i = 'abcd'.indexOf(String(e.key).toLowerCase()); if (i >= 0 && LV.q && i < LV.q.opts.length) answer(i); }
+      else if (LV.role === 'player' && LV.phase === 'q') { const i = 'abcd'.indexOf(String(e.key).toLowerCase()); if (i >= 0 && LV.q && i < LV.q.opts.length) answer(i); else if (LV.meta.game === 'bp' && LV.sel != null && '123'.includes(e.key)) answer(LV.sel, +e.key); }
     });
     function hashJoin() { const m = /^#join=([0-9A-Za-z]{4})$/.exec(location.hash || ''); if (!m) return false; history.replaceState(null, '', location.pathname + location.search + '#games'); join(m[1]).then(() => render()); return true; }
+    const classBar = () => `<section class="classbar"><span class="pill lv-live">● LIVE</span><b>Play with your classmates, live!</b><span class="spacer"></span><input id="lvxCode" class="ans" placeholder="Room code" aria-label="Room code (MYP-L-…)" autocomplete="off" spellcheck="false"><button class="btn sm primary" id="lvxJoin">Join</button><button class="btn sm" id="lvxHost">Host</button></section>`;
     const panel = () => `<section class="unit-games class-games lvx-panel" id="liveGames"><div class="ug-head"><span class="ug-em" aria-hidden="true">🔴</span><div><span class="ug-n">Play with your class</span><h3>Live Games</h3></div></div>
       <div class="lvx-entry"><div class="lvx-cat">${art('O')}<div><b>Catalyst</b><span class="muted small">The live class quiz: same question for everyone, points for speed and streaks.</span></div></div>
       <div class="codeform"><input id="lvxCode" class="ans" placeholder="Room code (MYP-L-…)" aria-label="Room code" autocomplete="off" spellcheck="false"><button class="btn primary sm" id="lvxJoin">Join</button><button class="btn sm" id="lvxHost">Host a Game</button></div></div></section>`;
     document.addEventListener('click', (e) => {
-      const b = e.target.closest('#lvxJoin, #lvxHost'); if (!b) return;
-      if (b.id === 'lvxHost') { hostSetup(); return; }
+      const b = e.target.closest('#lvxJoin, #lvxHost, [data-lvxhost]'); if (!b) return;
+      if (b.dataset.lvxhost) { hostSetup(b.dataset.lvxhost); return; }
+      if (b.id === 'lvxHost') { hostSetup(b.dataset.game); return; }
       const v = ($('#lvxCode') || {}).value || ''; b.disabled = true; join(v).then(() => { b.disabled = false; });
     });
     document.addEventListener('keydown', (e) => { if (e.target && e.target.id === 'lvxCode' && e.key === 'Enter') { e.preventDefault(); const g = document.getElementById('lvxJoin'); if (g) g.click(); } });
-    return { els: { ELS, ELBY, FAM, ION, art, avArt, avSym, avIon, avName, elOwned, ionsOn, mineEls, played }, rail: () => !!LV && LV.role === 'host' && LV.phase === 'setup', active: () => !!LV, render: renderLive, click, join, panel, hashJoin, available: () => !window.__OFFLINE && !!CFG };
+    return { els: { ELS, ELBY, FAM, ION, art, avArt, avSym, avIon, avName, elOwned, ionsOn, mineEls, played }, rail: () => !!LV && LV.role === 'host' && LV.phase === 'setup', active: () => !!LV && !(GA && GA.live), render: renderLive, click, join, panel, classBar, lasPush, yields: () => !!(GA && GA.live), hashJoin, available: () => !window.__OFFLINE && !!CFG };
   })();
 
   /* ======================================================================
@@ -13153,16 +13333,23 @@ const SKILL_NOTES = [
     ['lms-untouch', 'lms', 'g', 'Untouchable', '20 correct without a miss'],
     ['lms-wire', 'lms', 'h', 'Down to the Wire', 'A right answer with under 5 s left on your clock'],
     ['lms-plat', 'lms', 'p', 'Legend of the Arena', 'Unlock every Last Atom Standing trophy'],
-    ['cat-first', 'cat', 'b', 'First Reaction', 'Finish a live game of Catalyst'],
+    ['cat-first', 'cat', 'b', 'First Reaction', 'Finish a game of Catalyst'],
     ['cat-fizz', 'cat', 'b', 'Fizz', 'Reach a Fizz ×3 streak'],
     ['cat-exo', 'cat', 's', 'Exothermic', 'Reach an Exothermic ×4 streak'],
-    ['cat-podium', 'cat', 's', 'On the Podium', 'Finish in the top 3'],
+    ['cat-podium', 'cat', 's', 'On the Podium', 'Finish in the top 3 of a live game'],
     ['cat-flawless', 'cat', 'g', 'Flawless', 'Every question right (10 or more questions)'],
     ['cat-flash', 'cat', 'h', 'Flash Point', 'A right answer in under 2 seconds'],
     ['cat-plat', 'cat', 'p', 'Catalyst Champion', 'Unlock every Catalyst trophy'],
+    ['lv-first', 'live', 'b', 'Live!', 'Finish a live game with your class'],
+    ['lv-three', 'live', 'b', 'Triple Threat', 'Play all three live games'],
+    ['lv-boil', 'live', 's', 'Hottest in the Room', 'Win a live game of Boiling Point'],
+    ['lv-last', 'live', 's', 'The Last Atom', 'Win a live game of Last Atom Standing'],
+    ['lv-win', 'live', 'g', 'Class Champion', 'Win a live game of Catalyst'],
+    ['lv-ten', 'live', 'h', 'Regular', 'Finish 10 live games'],
+    ['lv-plat', 'live', 'p', 'Star of the Show', 'Unlock every Live trophy'],
   ].map(([id, game, tier, name, how]) => ({ id, game, tier, name, how }));
   const TR_BY = Object.fromEntries(TROPHIES.map(t => [t.id, t]));
-  const TR_GAMES = [['climb', '🧗 Periodic Climb'], ['bp', '🌡️ Boiling Point'], ['lms', '⚛️ Last Atom Standing'], ['cat', '🧪 Catalyst (live)']];
+  const TR_GAMES = [['climb', '🧗 Periodic Climb'], ['bp', '🌡️ Boiling Point'], ['lms', '⚛️ Last Atom Standing'], ['cat', '🧪 Catalyst'], ['live', '● Live Games']];
   const TR_TIER = { b: ['🥉', 'Bronze'], s: ['🥈', 'Silver'], g: ['🥇', 'Gold'], h: ['🔮', 'Hidden'], p: ['💎', 'Platinum'] };
   const TROPHY = (() => {
     const st = () => { const t = S.trophies = S.trophies || {}; t.got = t.got || {}; return t; };
@@ -13187,12 +13374,24 @@ const SKILL_NOTES = [
       lmsAnswer(k, leftBefore) { if (k >= 10) give('lms-ten'); if (k >= 20) give('lms-untouch'); if (leftBefore > 0 && leftBefore < 5) give('lms-wire'); },
       lmsTick(G, left) { if (left < 30) G.trLow = true; if (G.trLow && left > 180) give('lms-brink'); if (G.t0 && now() - G.t0 >= 600000) give('lms-still'); },
       lmsOver() { give('lms-arena'); },
-      catAnswer(L) {
-        const m = L.my; L.trSeen = (L.trSeen || 0) + 1; if (m && m.ok) L.trOk = (L.trOk || 0) + 1;
-        if (!m || !m.ok) return; if (m.k >= 3) give('cat-fizz'); if (m.k >= 4) give('cat-exo');
-        if (L.pickAt && L.q && L.q.opens && (L.pickAt - L.q.opens) < 2000) give('cat-flash');
+      /* Catalyst (solo and live): G.k streak, G.fast = answered in under 2 s */
+      cat(k, fast) { if (k >= 3) give('cat-fizz'); if (k >= 4) give('cat-exo'); if (fast) give('cat-flash'); },
+      catEnd(n, right) { give('cat-first'); if (n >= 10 && right === n) give('cat-flawless'); },
+      /* live games: called once per revealed question and once at the end */
+      liveAnswer(L) {
+        const m = L.my, g = L.meta && L.meta.game; L.trSeen = (L.trSeen || 0) + 1; if (m && m.ok) L.trOk = (L.trOk || 0) + 1;
+        if (!m || !m.ok) return;
+        if (g === 'bp') { if (m.k >= 5) give('bp-simmer'); if (L.q && L.q.n === String(L.q.total) && m.w === 3) give('bp-over'); return; }
+        this.cat(m.k, L.pickAt && L.q && L.q.opens && (L.pickAt - L.q.opens) < 2000);
       },
-      catEnd(L) { give('cat-first'); const r = L.my && L.my.rank; if (r && r <= 3) give('cat-podium'); if ((L.trSeen || 0) >= 10 && L.trOk === L.trSeen) give('cat-flawless'); }
+      liveEnd(L, rank, score) {
+        const g = (L.meta && L.meta.game) || 'cat', t = st(), many = ((L.final && L.final.players) || 0) > 1;
+        t.kinds = Object.assign({}, t.kinds, { [g]: 1 }); save();
+        give('lv-first'); if (['cat', 'bp', 'las'].every(k => t.kinds[k])) give('lv-three'); if ((S.liveN || 0) >= 10) give('lv-ten');
+        if (g === 'cat') { this.catEnd(L.trSeen || 0, L.trOk || 0); if (rank && rank <= 3 && many) give('cat-podium'); if (rank === 1 && many) give('lv-win'); }
+        if (g === 'bp') { give('bp-first'); if (score >= 100) give('bp-boil'); if (rank === 1 && many) give('lv-boil'); }
+        if (g === 'las' && rank === 1 && many) give('lv-last');
+      }
     };
   })();
   const myAv = () => ELX.mineEls().includes(S.liveAv) ? S.liveAv : 'el:H';
@@ -13206,9 +13405,10 @@ const SKILL_NOTES = [
     start: (R, old) => ({ phase: 'setup', dur: (old && old.dur) || 5 }),
     clock: (G) => Math.max(0, (G.endAt - now()) / 1000),
     tick(G) { if (G.phase === 'run' && now() >= G.endAt) { climbGame.finish(G); return true; } return false; },
+    sound: true,
     pool: () => Q.filter(q => q.mcqOnly && inPractice(q) && matches(q, { ignoreMissed: true, ignoreFilters: true })),
     next(G) { const want = G.z < 4 ? 2 : G.z < 10 ? 4 : G.z < 16 ? 6 : 8; const q = quickPick(climbGame.pool(), want, G.recent); G.recent.push(q.qid); const inst = buildInst(q, newSeed()); G.cur = { q, seed: inst.seed, inst, picked: null }; },
-    finish(G) { G.phase = 'done'; G.end = now(); G.took = Math.round((G.end - G.t0) / 1000); TROPHY.climbEnd(G); },
+    finish(G) { G.phase = 'done'; G.end = now(); G.took = Math.round((G.end - G.t0) / 1000); TROPHY.climbEnd(G); if (G.z >= 20) SFX.win(); else SFX.over(); },
     ladder(G) { return `<div class="pc-lad" aria-label="${G.z} of 20 protons">${ELX.ELS.map(e => `<span class="${e.Z <= G.z ? 'on' : ''}${e.Z === G.z ? ' now' : ''}" title="${e.nm}">${e.sym}</span>`).join('')}</div>`; },
     render(G) {
       const n = climbGame.pool().length, best = (S.games.climb || {}).best || {};
@@ -13218,7 +13418,7 @@ const SKILL_NOTES = [
         <div class="row" style="margin-top:12px"><button class="btn primary" id="pcStart" ${n ? '' : 'disabled'}>Start Climbing 🧗</button>${n ? '' : '<span class="muted small">Tick at least one subtopic.</span>'}</div>
         ${Object.keys(best).length ? `<p class="small muted">Your bests: ${climbGame.bestText({ best })}</p>` : ''}</section>`;
       if (G.phase === 'run') { const e = G.z ? pcEl(G.z) : null;
-        return `<div class="game-top pc-top"><span class="clock" id="gClock">${fmtClock(climbGame.clock(G))}</span><span class="pc-now">${e ? `${ELX.art(e.sym)}<span><b>${e.nm}</b><small>${G.z} proton${G.z > 1 ? 's' : ''}</small></span>` : '<span><b>Ready</b><small>0 protons</small></span>'}</span>${G.k > 1 ? `<span class="pill good">🔥 Streak ${G.k}</span>` : ''}<span class="spacer"></span><button class="btn sm ghost" id="pcQuit">End Now</button></div>${climbGame.ladder(G)}${quickSheet(G.cur)}`; }
+        return `<div class="game-top pc-top"><span class="clock" id="gClock">${fmtClock(climbGame.clock(G))}</span><span class="pc-now">${e ? `${ELX.art(e.sym)}<span><b>${e.nm}</b><small>${G.z} proton${G.z > 1 ? 's' : ''}</small></span>` : '<span><b>Ready</b><small>0 protons</small></span>'}</span>${G.k > 1 ? `<span class="pill good">🔥 Streak ${G.k}</span>` : ''}<span class="spacer"></span>${soundBtn()}<button class="btn sm ghost" id="pcQuit">End Now</button></div>${climbGame.ladder(G)}${quickSheet(G.cur)}`; }
       const e = G.z ? pcEl(G.z) : null, acc = G.answered ? Math.round(100 * G.right / G.answered) : 0;
       return `<section class="panel game-done pc-done"><div class="pc-hero">${e ? ELX.art(e.sym) : ''}<div><h3>${G.z >= 20 ? `Summit! Calcium in ${fmtClock(G.took)}` : e ? `You reached ${e.nm} (${G.z} protons)` : 'No protons this time'}${G.newBest ? ' · New best!' : ''}</h3>
         <p>${G.answered} answered · ${acc}% correct · longest streak ${G.bestK}.${G.unl.length ? ` <b>Unlocked:</b> ${G.unl.join(', ')}.` : ''} ${G.missed ? `${G.missed} question${G.missed > 1 ? 's were' : ' was'} added to "Only Questions I've Missed" in Practice.` : ''}</p></div></div>${climbGame.ladder(G)}
@@ -13227,7 +13427,7 @@ const SKILL_NOTES = [
     click(G, b) {
       if (G.phase === 'setup') {
         if (b.dataset.pcd) { G.dur = +b.dataset.pcd; return true; }
-        if (b.id === 'pcStart' && climbGame.pool().length) { Object.assign(G, { phase: 'run', t0: now(), endAt: now() + G.dur * 60000, z: 0, k: 0, bestK: 0, right: 0, answered: 0, missed: 0, wrong: 0, recent: [], unl: [] }); climbGame.next(G); return { rail: true }; }
+        if (b.id === 'pcStart' && climbGame.pool().length) { SFX.unlock(); Object.assign(G, { phase: 'run', t0: now(), endAt: now() + G.dur * 60000, z: 0, k: 0, bestK: 0, right: 0, answered: 0, missed: 0, wrong: 0, recent: [], unl: [] }); climbGame.next(G); return { rail: true }; }
         return false;
       }
       if (G.phase === 'run') {
@@ -13238,8 +13438,8 @@ const SKILL_NOTES = [
           if (ok) {
             G.z++; G.right++; G.k++; G.bestK = Math.max(G.bestK, G.k); clearMissed(G.cur.q.qid);
             const e = pcEl(G.z), had = ELX.elOwned(e); if (G.z > (S.climbMax || 0)) { S.climbMax = G.z; if (!had) { G.unl.push(e.nm); toast(`Unlocked: ${e.nm}!`); } }
-            TROPHY.climb(G);
-          } else { G.k = 0; G.wrong++; G.endAt -= 15000; G.missed++; addMissed(G.cur.q.qid); toast('−15 s'); }
+            TROPHY.climb(G); SFX.up(G.z);
+          } else { G.k = 0; G.wrong++; G.endAt -= 15000; G.missed++; addMissed(G.cur.q.qid); toast('−15 s'); SFX.bad(); }
           save();
           if (G.z >= 20) { climbGame.finish(G); return true; }
           clearTimeout(gaNext); gaNext = setTimeout(() => { if (GA === G && G.phase === 'run') { climbGame.next(G); renderGames($('#main')); } }, ok ? 600 : 1500);
@@ -13259,20 +13459,30 @@ const SKILL_NOTES = [
   const bpGame = {
     id: 'bp', y: 0, icon: '🌡️', name: 'Boiling Point',
     desc: 'How sure are you? Answer, then bet Warm (+5 °C), Hot (+10 °C) or Scorching (+20 °C). Right answers heat you up, wrong ones cool you down. Start at 20 °C and reach 100 °C to boil.',
-    start: (R, old) => ({ phase: 'setup', len: (old && old.len) || 10 }),
+    start: (R, old) => ({ phase: 'setup', len: (old && old.len) || 10, mode: (old && old.mode) || 'solo', names: (old && old.names) || ['Player 1', 'Player 2'] }),
+    sound: true,
     pool: () => climbGame.pool(),
-    next(G) { const q = quickPick(bpGame.pool(), G.i < 3 ? 4 : 6, G.recent); G.recent.push(q.qid); const inst = buildInst(q, newSeed()); G.cur = { q, seed: inst.seed, inst, picked: null, sel: null }; G.i++; },
-    thermo(G) { const t = G.temp, pct = Math.min(100, t / 1.2); return `<div class="bp-thermo${t >= 100 ? ' boil' : ''}" role="img" aria-label="${t} degrees Celsius"><div class="bp-fill" style="width:${pct}%"></div><span class="bp-100" style="left:${100 / 1.2}%">100 °C</span><b class="bp-t num">${t} °C</b></div>`; },
+    next(G) { const q = quickPick(bpGame.pool(), G.i < 3 ? 4 : 6, G.recent); G.recent.push(q.qid); const inst = buildInst(q, newSeed()); G.cur = { q, seed: inst.seed, inst, picked: null, sel: null }; G.i++; if (G.h2h) { G.turn = 0; G.pl.forEach(p => { p.sel = null; p.w = 0; }); } },
+    thermo(G, temp, name) { const t = temp == null ? G.temp : temp, pct = Math.min(100, t / 1.2); return `<div class="bp-thermo${t >= 100 ? ' boil' : ''}" role="img" aria-label="${t} degrees Celsius"><div class="bp-fill" style="width:${pct}%"></div><span class="bp-100" style="left:${100 / 1.2}%">100 °C</span>${name ? `<span class="bp-nm">${esc(name)}</span>` : ''}<b class="bp-t num">${t} °C</b></div>`; },
     render(G) {
       const n = bpGame.pool().length, best = (S.games.bp || {}).best || {};
       if (G.phase === 'setup') return `<section class="panel"><div class="pc-hero">${ELX.avArt(myAv())}<div><h3>Bring It to the Boil</h3><ul class="lms-rules"><li>Answer each question, then bet how sure you are: <b>Warm +5 °C</b>, <b>Hot +10 °C</b> or <b>Scorching +20 °C</b>.</li><li>Right: your temperature goes up by your bet. Wrong: it goes down by your bet (never below 0 °C).</li><li>You start at <b>20 °C</b>. Finish at <b>100 °C</b> or more to boil.</li><li>The last question is a <b>Boil Over</b>: every bet is doubled.</li></ul></div></div>
         <p class="small">Questions come from the subtopics ticked in the panel on the left (Year ${Y()}). <b>${n}</b> multiple-choice question type${n === 1 ? '' : 's'} match.</p>
-        <div class="row"><span class="small muted">Questions</span>${BP_LEN.map(d => `<button type="button" class="chip ${G.len === d ? 'on' : ''}" data-bpl="${d}" aria-pressed="${G.len === d}">${d}</button>`).join('')}</div>
-        <div class="row" style="margin-top:12px"><button class="btn primary" id="bpStart" ${n ? '' : 'disabled'}>Start 🌡️</button>${n ? '' : '<span class="muted small">Tick at least one subtopic.</span>'}</div>
+        <div class="row"><span class="small muted">Players</span><button type="button" class="chip ${G.mode === 'solo' ? 'on' : ''}" data-bpm="solo" aria-pressed="${G.mode === 'solo'}">👤 Solo</button><button type="button" class="chip ${G.mode === 'h2h' ? 'on' : ''}" data-bpm="h2h" aria-pressed="${G.mode === 'h2h'}">👥 Head to Head</button>${LIVE.available() ? '<button type="button" class="chip" data-lvxhost="bp">● Live With a Class</button>' : ''}</div>
+        ${G.mode === 'h2h' ? `<p class="small">Two players on one computer. Each turn, Player 1 chooses an answer and a bet while Player 2 looks away, then Player 2 does the same. Both answers are shown together. The hotter player wins.</p><div class="row bp-names"><input class="ans" id="bpN1" maxlength="16" aria-label="Player 1 name" value="${esc(G.names[0])}"><span class="muted">vs</span><input class="ans" id="bpN2" maxlength="16" aria-label="Player 2 name" value="${esc(G.names[1])}"></div>` : ''}
+        <div class="row" style="margin-top:8px"><span class="small muted">Questions</span>${BP_LEN.map(d => `<button type="button" class="chip ${G.len === d ? 'on' : ''}" data-bpl="${d}" aria-pressed="${G.len === d}">${d}</button>`).join('')}</div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="bpStart" ${n ? '' : 'disabled'}>${G.mode === 'h2h' ? 'Start Head to Head 👥' : 'Start 🌡️'}</button>${n ? '' : '<span class="muted small">Tick at least one subtopic.</span>'}</div>
         ${Object.keys(best).length ? `<p class="small muted">Your bests: ${bpGame.bestText({ best })}</p>` : ''}</section>`;
+      if (G.phase === 'run' && G.h2h) return bpGame.renderH2H(G);
+      if (G.phase === 'done' && G.h2h) {
+        const [a, b] = G.pl, win = a.temp === b.temp ? null : a.temp > b.temp ? a : b;
+        return `<section class="panel game-done bp-h2h"><h3>${win ? `🏆 ${esc(win.nm)} wins at ${win.temp} °C!` : `A draw at ${a.temp} °C!`}</h3>${G.pl.map(p => bpGame.thermo(G, p.temp, p.nm)).join('')}
+          <p class="small">${G.pl.map(p => `${esc(p.nm)}: <b>${p.right} of ${G.n}</b> right, longest streak ${p.bestK}`).join(' · ')}</p>
+          <div class="row"><button class="btn primary" id="gAgain">Rematch</button></div></section>`;
+      }
       if (G.phase === 'run') {
         const c = G.cur, last = G.i === G.len, x = last ? 2 : 1, st = { pick: { m: c.picked != null ? c.picked : c.sel }, done: c.picked != null, revealed: false, res: {} };
-        return `<div class="game-top"><span class="gscore">Question ${G.i} of ${G.len}</span>${G.k > 1 ? `<span class="pill good">🔥 Streak ${G.k}</span>` : ''}<span class="spacer"></span><button class="btn sm ghost" id="bpQuit">End Now</button></div>${bpGame.thermo(G)}
+        return `<div class="game-top"><span class="gscore">Question ${G.i} of ${G.len}</span>${G.k > 1 ? `<span class="pill good">🔥 Streak ${G.k}</span>` : ''}<span class="spacer"></span>${soundBtn()}<button class="btn sm ghost" id="bpQuit">End Now</button></div>${bpGame.thermo(G)}
           ${last ? '<p class="bp-over">🔥 <b>Boil Over!</b> Last question: every bet is doubled.</p>' : ''}
           <article class="sheet ${c.flash || ''}" id="sheet"><div class="qmeta">${unitTag(unitById(c.q.uid))}${strandTag(c.q.s)}${levelTag(c.q.b)}</div><div class="qbody">${c.inst.stem}</div>${c.inst.fig ? `<div class="figure">${c.inst.fig}</div>` : ''}${answerUI(c.inst, 'm', st)}
           ${c.picked == null ? `<div class="bp-bets"><span class="small muted">${c.sel == null ? 'Choose an answer, then your bet:' : 'How sure are you?'}</span>${[1, 2, 3].map(w => `<button type="button" class="btn bp-w w${w}" data-bpw="${w}" ${c.sel == null ? 'disabled' : ''}>${BP_NAME[w]} <b>+${BP_W[w] * x} °C</b></button>`).join('')}</div>`
@@ -13283,35 +13493,162 @@ const SKILL_NOTES = [
         <p>${G.right} of ${G.n} right (${acc}%) · longest streak ${G.bestK}.</p><p class="small">${[1, 2, 3].map(w => `${BP_NAME[w]} bets: <b>${G.cal[w][0]} of ${G.cal[w][1]}</b> right`).join(' · ')}. ${G.cal[3][1] && G.cal[3][0] < G.cal[3][1] ? 'Save Scorching for the questions you are sure about.' : G.cal[1][1] && G.cal[1][0] === G.cal[1][1] ? 'You were right every time you bet Warm: trust yourself more!' : ''}</p></div></div>${bpGame.thermo(G)}
         <div class="row"><button class="btn primary" id="gAgain">Play Again</button></div></section>`;
     },
+    renderH2H(G) {
+      const c = G.cur, last = G.i === G.len, x = last ? 2 : 1, me = G.pl[G.turn], rev = c.revealed;
+      const st = { pick: { m: rev ? null : me.sel }, done: !!rev, revealed: false, res: {} };
+      return `<div class="game-top"><span class="gscore">Question ${G.i} of ${G.len}</span><span class="spacer"></span>${soundBtn()}<button class="btn sm ghost" id="bpQuit">End Now</button></div>
+        <div class="bp-duo">${G.pl.map((p, i) => `<div class="${!rev && i === G.turn ? 'now' : ''}">${bpGame.thermo(G, p.temp, p.nm)}</div>`).join('')}</div>
+        ${last ? '<p class="bp-over">🔥 <b>Boil Over!</b> Last question: every bet is doubled.</p>' : ''}
+        ${rev ? '' : `<p class="bp-turn p${G.turn}"><b>${esc(me.nm)}</b>, your turn.${G.turn ? ` ${esc(G.pl[0].nm)} has locked in. No peeking, ${esc(G.pl[0].nm)}!` : ` ${esc(G.pl[1].nm)}, look away!`}</p>`}
+        <article class="sheet" id="sheet"><div class="qmeta">${unitTag(unitById(c.q.uid))}${strandTag(c.q.s)}${levelTag(c.q.b)}</div><div class="qbody">${c.inst.stem}</div>${c.inst.fig ? `<div class="figure">${c.inst.fig}</div>` : ''}${answerUI(c.inst, 'm', st)}
+        ${rev ? `<div class="bp-reveal">${G.pl.map(p => `<p class="bp-res ${p.ok ? 'ok' : 'no'}"><b>${esc(p.nm)}</b>: ${KEYS_ABC[c.inst.order.indexOf(p.sel)]}, ${BP_NAME[p.w]}. ${p.ok ? `✓ +${p.d} °C` : `✗ −${p.d} °C`}</p>`).join('')}<button class="btn primary" id="bpNext">${G.i >= G.len ? 'See Who Won' : 'Next Question'}</button></div>`
+          : `<div class="bp-bets"><span class="small muted">${me.sel == null ? 'Choose an answer, then your bet:' : 'How sure are you?'}</span>${[1, 2, 3].map(w => `<button type="button" class="btn bp-w w${w}" data-bpw="${w}" ${me.sel == null ? 'disabled' : ''}>${BP_NAME[w]} <b>+${BP_W[w] * x} °C</b></button>`).join('')}</div>`}</article>`;
+    },
+    clickH2H(G, b) {
+      const c = G.cur, me = G.pl[G.turn];
+      if (b.id === 'bpNext' && c.revealed) { if (G.i >= G.len) bpGame.finish(G); else bpGame.next(G); return true; }
+      if (c.revealed) return false;
+      if (b.dataset.ci !== undefined) { me.sel = +b.dataset.ci; return true; }
+      if (b.dataset.bpw && me.sel != null) {
+        me.w = +b.dataset.bpw; SFX.tick();
+        if (G.turn === 0) { G.turn = 1; return true; }
+        const d = (w) => BP_W[w] * (G.i === G.len ? 2 : 1); G.n++; c.revealed = true;
+        G.pl.forEach(p => { p.ok = p.sel === c.inst.ans; p.d = d(p.w); if (p.ok) { p.temp += p.d; p.right++; p.k++; p.bestK = Math.max(p.bestK, p.k); } else { p.temp = Math.max(0, p.temp - p.d); p.k = 0; } });
+        if (G.pl.some(p => p.ok)) SFX.up(8); else SFX.bad();
+        return true;
+      }
+      return false;
+    },
     afterRender() {},
-    finish(G) { G.phase = 'done'; G.end = now(); TROPHY.bpEnd(G); },
+    finish(G) { G.phase = 'done'; G.end = now(); if (G.h2h) { SFX.win(); return; } TROPHY.bpEnd(G); if (G.temp >= 100) SFX.win(); else SFX.over(); },
     click(G, b) {
       if (G.phase === 'setup') {
-        if (b.dataset.bpl) { G.len = +b.dataset.bpl; return true; }
-        if (b.id === 'bpStart' && bpGame.pool().length) { Object.assign(G, { phase: 'run', t0: now(), i: 0, n: 0, temp: 20, k: 0, bestK: 0, right: 0, recent: [], cal: [0, [0, 0], [0, 0], [0, 0]] }); bpGame.next(G); return { rail: true }; }
+        const nm = () => { G.names = ['bpN1', 'bpN2'].map((id, i) => ((document.getElementById(id) || {}).value || '').trim().slice(0, 16) || G.names[i] || `Player ${i + 1}`); };
+        if (b.dataset.bpl) { if (G.mode === 'h2h') nm(); G.len = +b.dataset.bpl; return true; }
+        if (b.dataset.bpm) { if (G.mode === 'h2h') nm(); G.mode = b.dataset.bpm; return true; }
+        if (b.id === 'bpStart' && bpGame.pool().length) {
+          if (G.mode === 'h2h') nm(); SFX.unlock();
+          Object.assign(G, { phase: 'run', t0: now(), i: 0, n: 0, temp: 20, k: 0, bestK: 0, right: 0, recent: [], cal: [0, [0, 0], [0, 0], [0, 0]], h2h: G.mode === 'h2h' });
+          if (G.h2h) G.pl = G.names.map(nm => ({ nm, temp: 20, right: 0, k: 0, bestK: 0, sel: null, w: 0 }));
+          bpGame.next(G); return { rail: true };
+        }
         return false;
       }
       if (G.phase !== 'run') return false;
       const c = G.cur;
       if (b.id === 'bpQuit') { bpGame.finish(G); return true; }
+      if (G.h2h) return bpGame.clickH2H(G, b);
       if (b.dataset.ci !== undefined && c.picked == null) { c.sel = +b.dataset.ci; return true; }
       if (b.dataset.bpw && c.sel != null && c.picked == null) {
         const w = +b.dataset.bpw, last = G.i === G.len, d = BP_W[w] * (last ? 2 : 1); c.picked = c.sel; G.w = w; G.n++;
         const ok = c.picked === c.inst.ans; c.ok = ok; c.d = d; G.cal[w][1]++; if (ok) G.cal[w][0]++;
         logAttempt(c.q, ok ? 1 : 0, 0, 'bp');
-        if (ok) { G.temp += d; G.right++; G.k++; G.bestK = Math.max(G.bestK, G.k); clearMissed(c.q.qid); } else { G.temp = Math.max(0, G.temp - d); G.k = 0; addMissed(c.q.qid); }
+        if (ok) { G.temp += d; G.right++; G.k++; G.bestK = Math.max(G.bestK, G.k); clearMissed(c.q.qid); SFX.up(w * 4); } else { G.temp = Math.max(0, G.temp - d); G.k = 0; addMissed(c.q.qid); SFX.bad(); }
         c.flash = ok ? 'flash-ok' : 'flash-no'; TROPHY.bp(G, ok, last); save();
         clearTimeout(gaNext); gaNext = setTimeout(() => { if (GA === G && G.phase === 'run') { if (G.i >= G.len) bpGame.finish(G); else bpGame.next(G); settle(bpGame); renderGames($('#main')); } }, ok ? 1100 : 2200);
         return ok ? true : { wrong: true };
       }
       return false;
     },
-    result(G, prev) { const best = { ...((prev && prev.best) || {}) }; G.newBest = best[G.len] == null || G.temp > best[G.len]; if (G.newBest) best[G.len] = G.temp; return { best }; },
+    result(G, prev) { const best = { ...((prev && prev.best) || {}) }; if (G.h2h) { G.newBest = false; return { best }; } G.newBest = best[G.len] == null || G.temp > best[G.len]; if (G.newBest) best[G.len] = G.temp; return { best }; },
     better: () => true,
     bestText: (best) => BP_LEN.filter(d => best.best && best.best[d] != null).map(d => `${d} questions: ${best.best[d]} °C`).join(' · ') || '–'
   };
+  /* ---------- Catalyst (solo, Beta 1.6): the live quiz show, played on your own against the clock ---------- */
+  const KEYS_ABC = 'ABCD', CA_N = [10, 15, 20], CA_S = [20, 30, 45, 60], CA_T = { 2: 'Spark ×2', 3: 'Fizz ×3', 4: 'Exothermic ×4', 5: 'Explosive ×5' };
+  const caTier = (k) => k >= 2 ? CA_T[Math.min(5, k)] : '';
+  const catGame = {
+    id: 'cat', y: 0, icon: '🧪', name: 'Catalyst',
+    desc: 'The quiz show, on your own. 500 points for a right answer, up to 500 more for speed, and a streak bonus: Spark ×2, Fizz ×3, Exothermic ×4, Explosive ×5.',
+    start: (R, old) => ({ phase: 'setup', len: (old && old.len) || 10, secs: (old && old.secs) || 30 }),
+    sound: true,
+    pool: () => climbGame.pool(),
+    next(G) { const q = quickPick(catGame.pool(), G.i < 4 ? 4 : 6, G.recent); G.recent.push(q.qid); const inst = buildInst(q, newSeed()); G.cur = { q, seed: inst.seed, inst, picked: null, opens: now() }; G.i++; },
+    left: (G) => Math.max(0, G.cur.opens + G.secs * 1000 - now()),
+    tick(G) {
+      if (G.phase !== 'run' || G.cur.picked != null) return false;
+      const l = catGame.left(G), bar = document.getElementById('caBar'), s = document.getElementById('caLeft');
+      if (bar) bar.style.width = (100 * l / (G.secs * 1000)).toFixed(1) + '%'; if (s) s.textContent = Math.ceil(l / 1000);
+      if (l <= 0) { catGame.mark(G, -1); return true; }
+      return false;
+    },
+    mark(G, ci) {
+      const c = G.cur, ok = ci === c.inst.ans, dt = now() - c.opens; c.picked = ci; G.n++;
+      if (ok) {
+        G.k++; G.bestK = Math.max(G.bestK, G.k); G.right++;
+        const sp = Math.max(0, Math.round(500 * (1 - dt / (G.secs * 1000)))), ch = G.k >= 2 ? Math.min(500, 100 * (G.k - 1)) : 0;
+        c.pts = 500 + sp + ch; G.score += c.pts; clearMissed(c.q.qid); if (G.k >= 2) SFX.up(G.k * 3); else SFX.good();
+      } else { G.k = 0; c.pts = 0; addMissed(c.q.qid); SFX.bad(); }
+      c.ok = ok; c.flash = ok ? 'flash-ok' : 'flash-no'; logAttempt(c.q, ok ? 1 : 0, dt / 1000, 'cat');
+      G.log.push({ n: G.i, ok, none: ci < 0, ans: c.inst.choices[c.inst.ans], pts: c.pts });
+      TROPHY.cat(ok ? G.k : 0, ok && dt < 2000); save();
+      clearTimeout(gaNext); gaNext = setTimeout(() => { if (GA === G && G.phase === 'run') { if (G.i >= G.len) catGame.finish(G); else catGame.next(G); settle(catGame); renderGames($('#main')); } }, ok ? 1300 : 2600);
+    },
+    finish(G) { G.phase = 'done'; G.end = now(); TROPHY.catEnd(G.n, G.right); if (G.n && G.right / G.n >= 0.7) SFX.win(); else SFX.over(); },
+    render(G) {
+      const n = catGame.pool().length, best = (S.games.cat || {}).best || {};
+      if (G.phase === 'setup') return `<section class="panel"><div class="pc-hero">${ELX.avArt(myAv())}<div><h3>Start a Reaction</h3><ul class="lms-rules"><li>Each question has a timer. A right answer scores <b>500 points</b>, plus up to <b>500</b> for speed.</li><li>Keep a streak going for a bonus: <b>Spark ×2</b>, <b>Fizz ×3</b>, <b>Exothermic ×4</b>, <b>Explosive ×5</b>.</li><li>A wrong answer, or running out of time, breaks your streak.</li></ul></div></div>
+        <p class="small">Questions come from the subtopics ticked in the panel on the left (Year ${Y()}). <b>${n}</b> multiple-choice question type${n === 1 ? '' : 's'} match.</p>
+        <div class="row"><span class="small muted">Questions</span>${CA_N.map(d => `<button type="button" class="chip ${G.len === d ? 'on' : ''}" data-cal="${d}" aria-pressed="${G.len === d}">${d}</button>`).join('')}</div>
+        <div class="row" style="margin-top:8px"><span class="small muted">Time per question</span>${CA_S.map(d => `<button type="button" class="chip ${G.secs === d ? 'on' : ''}" data-cas="${d}" aria-pressed="${G.secs === d}">${d} s</button>`).join('')}</div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="caStart" ${n ? '' : 'disabled'}>Start 🧪</button>${LIVE.available() ? '<button type="button" class="btn" data-lvxhost="cat">● Host It Live Instead</button>' : ''}${n ? '' : '<span class="muted small">Tick at least one subtopic.</span>'}</div>
+        ${Object.keys(best).length ? `<p class="small muted">Your bests: ${catGame.bestText({ best })}</p>` : ''}</section>`;
+      if (G.phase === 'run') {
+        const c = G.cur, l = c.picked == null ? catGame.left(G) : 0, t = caTier(G.k);
+        return `<div class="game-top ca-top"><span class="gscore num">${G.score.toLocaleString('en-GB')}</span><span class="muted small">Question ${G.i} of ${G.len}</span>${t ? `<span class="pill good ca-tier">⚡ ${t}</span>` : ''}<span class="spacer"></span><span class="ca-left num" id="caLeft">${c.picked == null ? Math.ceil(l / 1000) : ''}</span>${soundBtn()}<button class="btn sm ghost" id="caQuit">End Now</button></div>
+          <div class="ca-bar" aria-hidden="true"><i id="caBar" style="width:${(100 * l / (G.secs * 1000)).toFixed(1)}%"></i></div>
+          ${quickSheet(c, '', c.flash)}${c.picked != null ? `<p class="bp-res ${c.ok ? 'ok' : 'no'}">${c.ok ? `✓ +${c.pts} points${caTier(G.k) ? ` · ${caTier(G.k)}` : ''}` : c.picked < 0 ? '⏱ Out of time' : '✗ Not this time'}</p>` : ''}`;
+      }
+      const acc = G.n ? Math.round(100 * G.right / G.n) : 0;
+      return `<section class="panel game-done"><div class="pc-hero">${ELX.avArt(myAv())}<div><h3>${G.score.toLocaleString('en-GB')} points${G.newBest ? ' · New best!' : ''}</h3>
+        <p>${G.right} of ${G.n} right (${acc}%) · longest streak ${G.bestK}${caTier(G.bestK) ? ` (${caTier(G.bestK)})` : ''}.</p></div></div>
+        ${G.log.length ? `<ol class="ca-review">${G.log.map(r => `<li class="${r.ok ? 'ok' : 'no'}"><span>${r.ok ? '✓' : r.none ? '⏱' : '✗'}</span> ${r.ok ? `+${r.pts}` : `Answer: ${r.ans}`}</li>`).join('')}</ol>` : ''}
+        ${G.n - G.right ? `<p class="small muted">${G.n - G.right} question${G.n - G.right > 1 ? 's were' : ' was'} added to "Only Questions I've Missed" in Practice.</p>` : ''}
+        <div class="row"><button class="btn primary" id="gAgain">Play Again</button></div></section>`;
+    },
+    click(G, b) {
+      if (G.phase === 'setup') {
+        if (b.dataset.cal) { G.len = +b.dataset.cal; return true; }
+        if (b.dataset.cas) { G.secs = +b.dataset.cas; return true; }
+        if (b.id === 'caStart' && catGame.pool().length) { SFX.unlock(); Object.assign(G, { phase: 'run', t0: now(), i: 0, n: 0, k: 0, bestK: 0, right: 0, score: 0, recent: [], log: [] }); catGame.next(G); return { rail: true }; }
+        return false;
+      }
+      if (G.phase !== 'run') return false;
+      if (b.id === 'caQuit') { clearTimeout(gaNext); catGame.finish(G); return true; }
+      if (b.dataset.ci !== undefined && G.cur.picked == null) { catGame.mark(G, +b.dataset.ci); return G.cur.ok ? true : { wrong: true }; }
+      return false;
+    },
+    result(G, prev) { const best = { ...((prev && prev.best) || {}) }; G.newBest = G.n > 0 && (best[G.len] == null || G.score > best[G.len]); if (G.newBest) best[G.len] = G.score; return { best }; },
+    better: () => true,
+    bestText: (best) => CA_N.filter(d => best.best && best.best[d] != null).map(d => `${d} questions: ${best.best[d].toLocaleString('en-GB')}`).join(' · ') || '–'
+  };
+
+  /* ---------- The Games page (Beta 1.6): a live bar, four big themed cards with animated icons, and Achievements ---------- */
+  const GI = {
+    climb: `<span class="gi"><svg viewBox="0 0 120 70" width="112" height="65"><g font-family="ui-monospace,monospace" font-weight="800" font-size="9" text-anchor="middle">${['H', 'He', 'Li', 'Be', 'B'].map((t, i) => `<g class="gi-step" style="animation-delay:${i * 0.4}s"><rect x="${6 + i * 22}" y="${54 - i * 11}" width="20" height="14" rx="3" fill="#0f5c50" stroke="#3ddc97" stroke-width="1.5"/><text x="${16 + i * 22}" y="${64 - i * 11}" fill="#7ff0c0">${t}</text></g>`).join('')}</g><path d="M104 2 V10" stroke="#e6fff4" stroke-width="2"/><path class="gi-flag" d="M104 2 L114 5 L104 8 Z" fill="#ffd166"/><g class="gi-climber"><circle cx="16" cy="45" r="6" fill="#ffd166" stroke="#1b2233" stroke-width="1.5"/><circle cx="14" cy="44" r="1" fill="#1b2233"/><circle cx="18" cy="44" r="1" fill="#1b2233"/></g></svg></span>`,
+    cat: `<span class="gi"><svg viewBox="0 0 120 70" width="112" height="65"><path d="M50 6 H70 M54 6 V26 L36 62 H84 L66 26 V6" stroke="#c9d7f2" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M45 44 L40 60 H80 L75 44 Z" fill="#ff8a3d" opacity=".9"/><g class="gi-bub"><circle cx="52" cy="54" r="3" fill="#ffd166"/><circle cx="62" cy="50" r="2.4" fill="#ffd166" style="animation-delay:.5s"/><circle cx="68" cy="56" r="2" fill="#ffd166" style="animation-delay:1s"/></g><g class="gi-spark" fill="#ffb070"><path d="M90 14 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/></g><g class="gi-spark s2" fill="#5ee0ff"><path d="M24 20 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g></svg></span>`,
+    bp: `<span class="gi"><svg viewBox="0 0 120 70" width="112" height="65"><rect x="38" y="4" width="14" height="46" rx="7" fill="#fff" opacity=".92"/><rect class="gi-merc" x="41.5" y="14" width="7" height="38" rx="3.5" fill="#ff6b3d"/><circle cx="45" cy="56" r="11" fill="#ff6b3d" stroke="#fff" stroke-width="3"/><g stroke="#ffb36b" stroke-width="3" fill="none" stroke-linecap="round"><path class="gi-steam" d="M66 40 c-5 -6 5 -10 0 -16 s5 -10 0 -16"/><path class="gi-steam" style="animation-delay:.6s" d="M78 42 c-5 -6 5 -10 0 -16 s5 -10 0 -16"/><path class="gi-steam" style="animation-delay:1.2s" d="M90 40 c-5 -6 5 -10 0 -16 s5 -10 0 -16"/></g></svg></span>`,
+    lms: `<span class="gi"><svg viewBox="0 0 120 70" width="112" height="65"><g class="gi-ghost"><circle cx="14" cy="35" r="6" fill="#5b1d22"/><circle cx="106" cy="35" r="6" fill="#5b1d22" style="animation-delay:1s"/></g><g fill="none" stroke="#ff8a8f" stroke-width="1.6" opacity=".7"><ellipse cx="60" cy="35" rx="30" ry="11"/><ellipse cx="60" cy="35" rx="30" ry="11" transform="rotate(60 60 35)"/><ellipse cx="60" cy="35" rx="30" ry="11" transform="rotate(-60 60 35)"/></g><g class="gi-nuc"><circle cx="60" cy="35" r="9" fill="#ff4d57"/><circle cx="57" cy="32" r="3" fill="#ffd0d3"/></g><g class="gi-orbit"><circle cx="90" cy="35" r="4" fill="#ffd0d3"/></g><g class="gi-orbit o2"><circle cx="45" cy="9" r="3.5" fill="#ffd0d3"/></g></svg></span>`
+  };
+  const GX = [
+    ['climb', 'PERIODIC CLIMB', 'Every right answer adds a proton. Climb from hydrogen to calcium before the clock runs out.', ['solo'], null],
+    ['cat', 'CATALYST', 'The quiz show: answer fast and build your streak. Spark, Fizz, Exothermic, Explosive!', ['solo', 'live'], 'cat'],
+    ['bp', 'BOILING POINT', 'Answer, then bet how sure you are. Reach 100 °C to boil, with a double-stakes Boil Over at the end.', ['solo', 'h2h', 'live'], 'bp'],
+    ['lms', 'LAST ATOM STANDING', 'Right answers add a minute, wrong ones take one away. Survive!', ['solo', 'live'], 'las']
+  ];
+  const GX_MODE = { solo: '👤 Solo', h2h: '👥 Head to Head', live: '● Live' };
+  function gamesGrid() {
+    const live = LIVE.available(), c = TROPHY.count();
+    const cards = GX.map(([id, title, d, modes, lk]) => {
+      const g = gameById(id), b = S.games[id], best = b ? g.bestText(b) : '';
+      const chips = modes.map(m => m === 'live' ? (live ? `<button type="button" class="gx-m lv" data-lvxhost="${lk}" title="Host a live game for your class">${GX_MODE[m]}</button>` : '') : `<button type="button" class="gx-m" data-game="${id}" data-gmode="${m}">${GX_MODE[m]}</button>`).join('');
+      return `<article class="gx gx-${id}"><div class="gx-modes">${chips}</div><button type="button" class="gx-main" data-game="${id}" aria-label="${g.name}"><span class="gx-ic" aria-hidden="true">${GI[id]}</span><b class="gx-t">${title}</b><span class="gx-d">${d}</span>${best && best !== '–' ? `<span class="gx-best num">🏆 Your best: ${best}</span>` : ''}</button></article>`;
+    }).join('');
+    return `<section class="gx-grid" id="classGames">${cards}<button type="button" class="gx-ach" id="achOpen"><span class="gx-ach-ic" aria-hidden="true">🏆</span><b>ACHIEVEMENTS</b><span class="gx-ach-t">Trophies for every game, and the elements and ions you can play as.</span><span class="gx-ach-n num"><span>🏆 ${c.n} of ${c.of}</span><span>🥇 ${c.g}</span><span>🥈 ${c.s}</span><span>🥉 ${c.b}</span><span>💎 ${c.p}</span><span>⚗️ ${ELX.mineEls().length} characters</span></span></button></section>`;
+  }
+
   Object.assign(GAME_SHORT, { climb: 'Every right answer adds a proton. Climb from hydrogen to calcium before time runs out.', bp: 'Answer, then bet Warm, Hot or Scorching. Reach 100 °C to boil.', lms: 'Right answers add a minute, wrong ones take one away. Class codes for a whole-class battle.' });
-  GAMES.unshift(climbGame, bpGame);
+  GAMES.unshift(climbGame, catGame, bpGame);
 
   /* ---------- Achievements: trophies and the element collection ---------- */
   let ACH = false;
@@ -13330,7 +13667,6 @@ const SKILL_NOTES = [
         <h4>Ions</h4><p class="small muted">Unlocked after 8 finished games or any gold trophy, for each element you have.</p><div class="elc-grid">${ions.map(e => elTile('el:' + e.sym + '+', 'finish 8 games or win a gold trophy')).join('')}</div></section>`
       + TR_GAMES.map(([g, name]) => { const list = TROPHIES.filter(t => t.game === g), got = list.filter(t => TROPHY.has(t.id)).length; return `<section class="panel ach"><div class="ahead"><h3>${name}</h3><span class="spacer"></span><span class="num"><b>${got}</b> of ${list.length}</span></div><div class="tr-grid">${list.map(tile).join('')}</div></section>`; }).join('');
   }
-  const achCard = () => { const c = TROPHY.count(); return `<section class="unit-games class-games" id="achGames"><div class="ug-head"><span class="ug-em" aria-hidden="true">🏆</span><div><span class="ug-n">Trophies and Characters</span><h3>Achievements</h3></div></div><div class="mode-cards"><button type="button" class="mode-card gcard" id="achOpen"><span class="gc-top"><span class="wic" aria-hidden="true">🏆</span><b>Trophies and Elements</b></span><span class="gc-d">Bronze, silver, gold and platinum trophies for every game, and the elements you can play as.</span><span class="muted small num gc-best">${c.n} of ${c.of} trophies · ${ELX.mineEls().length} characters</span></button></div></section>`; };
 
   window.__CODE = { lmsEncode, lmsDecode, lmsMake, lmsSeq, lmsPool, parseCode };
 
@@ -14158,8 +14494,8 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     ['practice', '🎯', 'Practice', 'One question at a time for every Criterion A strand (A i, A ii, A iii) and level from 1–2 to 7–8, with worked solutions and markschemes. Test Mode is at the bottom: enter the MYP-T- code your teacher gives you.'],
     ['skills', '🧰', 'Skills', 'Drills for the skills behind every criterion: command terms, tables and averages, graphing, evaluating, significant figures and APA 7 referencing.'],
     ['recall', '🧠', 'Recall', 'Learn the key terms and command terms that earn marks, with flashcards that come back just before you forget them.'],
-    ['activities', '🔬', 'Activities', 'Quick activities for each unit, from Build-an-Atom to Blood Route, plus interactive sims (coming soon). Then practice the topic.'],
-    ['games', '🕹️', 'Games', 'Class games for all your units: Periodic Climb, Boiling Point, Last Atom Standing and the live class quiz, Catalyst. Win trophies and unlock elements to play as.'],
+    ['activities', '🧩', 'Activities', 'Quick activities for each unit, from Build-an-Atom to Blood Route, plus interactive sims (coming soon). Then practice the topic.'],
+    ['games', '🕹️', 'Games', 'Periodic Climb, Catalyst, Boiling Point and Last Atom Standing: play on your own, head to head, or live with your class. Win trophies and unlock elements to play as.'],
     ['notes', '📓', 'Notes', 'Short notes for every subtopic in lesson order: key ideas, common mistakes and key terms, plus Science Skills advice.'],
     ['stats', '📈', 'Stats', 'Your results by strand, level and subtopic, tests, recall progress, game bests and skills. Back up your progress here too.'],
   ];
@@ -14201,6 +14537,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     { v: '0.3 alpha', d: '5 November 2026', items: ['Games page grouped by unit, with Class Games for every year.', 'New unit games: Build-an-Atom and Periodic Mystery (Y9 Chemistry); Free-Body Builder, Stop in Time and suvat Sprint (Y11 Forces & Motion).', 'Blitz and Last Man Standing with class codes, using multiple-choice questions from the ticked subtopics.', 'Y9 Chemistry: a simplified Periodic Table (elements 1–20, whole-number atomic masses) on every question, in the header and in Notes.', 'Last Man Standing arena: ready screen, 3-2-1 countdown, synthesised music and sound effects, heartbeat in the last 30 seconds, Give Up and Game Over.', 'Code boxes start with their prefix (LMS-) and add capitals and dashes as you type.'] },
     { v: '0.4 alpha', d: '6 November 2026', items: ['New <b>Test</b> mode: a timed Criterion A test like the unit tests, with a section for each strand from level 1–2 to 7–8. Answers stay hidden until the end; the site marks short answers, you tick the markschemes for written answers, and each strand gets a best-fit level. Print your results, or use a TST- class code so everyone gets the same test.', 'New unit: <b>Year 11 Combustible Fuels</b> (8 subtopics, 55 question types): fuels and SDG 7, hydrocarbons, naming and isomers with drawn structural formulas, alcohols, crude oil and boiling point, combustion and balancing, enthalpy profiles and bond enthalpy, moles, energy per gram and emissions.', 'More question types matched to the unit tests: Y9 Disease (vectors, Jenner, Fleming, Ebola, bacterial growth, vaccine boosters), Y9 Chemistry (nuclear notation, particle tables, spotting Bohr-diagram errors, covalent names, evidence of chemical change, ionisation energy trends), Y11 Exchange & Transport (Boyle\'s law, the double circulation, valves, blood pressure, exercise spirometry, maximum heart rate) and Y11 Forces & Motion (crane tension, runway length, skydiver, multi-stage v–t graphs, theory vs real data).', 'Stop in Time: everyday objects in the road instead of people.', 'A <b>Data Booklet</b> button for every year in the header (and on questions that need it): the Periodic Table for Year 9 (elements 1–20), the full Periodic Table for Years 10 and 11, and the physics formula sheet for Year 11. Point at, tap or tab to any element for its details.', '<b>Hints</b> in Practice: up to three per question (a nudge, the method, then the first step). Stats shows how often you answer without hints.', 'New Year 11 Fuels games: <b>Isomer Hunt</b> and <b>Balance It!</b>', 'New Year 9 Chemistry activity: <b>Periodic People</b>. Arrange a family of secret agents into a table, build the missing one, then see the elements they stand for.', '<b>🚩 Report a Problem</b> on every question (including in Test mode), flashcard, note and the Data Booklet, and <b>💬 Send Feedback</b> in the footer: they open your teacher’s Google Form already filled in.', '<b>Pause</b> in Test mode: the timer stops and the questions are hidden until you resume. Pauses are shown with your results.', 'Online tests: show or hide the timer, and sound alerts at 30, 15 and 5 minutes left and when time is up (🔔 can be turned off).', 'Test mode is set up by your teacher: enter the TST- class code they give you. A code gives an online test, a worksheet or a test/exam to print (cover sheet, a section for each strand, the data booklet at the end), with or without the markscheme. Teachers unlock the full set-up with 🔑 Teacher access and can print a Student Copy, the Markscheme or Both.', 'The welcome card takes the colour of your year, and the revision history is grouped into collapsible stages.', 'Fixes: sorting questions always use every category; written-answer markschemes line up properly.'] },
     { v: '0.5 alpha', d: '11 November 2026', items: ['Four new units: <b>Year 9 Unit 3, Evidence of a Changing Climate</b>; <b>Year 10 Unit 1, Population & Conservation</b> and <b>Year 10 Unit 2, Solution Chemistry</b> (games for Solution Chemistry come in 0.6); <b>Year 11 Unit 4, Digestion & Metabolism</b>. Each has questions for every strand and level, notes, recall cards, hints, Test mode and printables.', '<b>Year 9 Chemistry of Industry</b> now matches this year\'s unit: new questions on atomic radius, ionisation energy, group 1 and 17 reactivity, metal properties, relative atomic mass, Rutherford\'s experiment, atoms vs ions vs compounds, identifying elements from their properties, and choosing the correct Lewis or Bohr diagram. Equations and chemical change stay as practice-only <i>good to know</i> extras (not in tests). New games: <b>Bohr ↔ Lewis</b> and <b>Give or Share?</b>', 'New <b>Skills 🧰</b> section for lab and report skills (Criterion C): <b>Tables & Averages</b>, <b>Graphing</b>, <b>Evaluate It</b> and <b>Rounding & Sig Figs</b>, arranged by criterion A to D. Endless questions with new values, pitched at your year, with a running score, streaks and Stats. Also <b>Command Terms</b> (Criterion A) and <b>Referencing (APA 7)</b> (Criterion D). Coming soon: Variables, Hypothesis Builder, Measure It and Lab Safety.', 'New <b>Solar Atom</b> logo, with <b>M</b>, <b>Y</b> and <b>P</b> in the Year 9, 10 and 11 colours.', '<b>Science Skills</b> in Notes: how-to advice for Criteria B, C and D at your year level (variables, hypotheses, methods, measuring, tables, averages, % change/error/difference, rounding and significant figures, graphing, conclusions, evaluating, APA 7 referencing, judging sources and writing about impacts), with links to the matching Skills drills. Turn it on or off in the panel.', 'Games page: every section stays open, with smaller cards and a bar at the top to jump to Class Games or any unit.', 'For now the site shows <b>Units 1 and 2</b> in every year while they are refined; Units 3 and 4 come back in later builds.', 'New games: <b>Weather or Climate?</b> (Y9), <b>Oh Deer!</b> (Y10), <b>Digest It!</b> (Y11), and three Year 9 Chemistry games: <b>Element, Molecule or Compound?</b>, <b>Diagram Detective</b> (Bohr, Lewis and dot-and-cross diagrams) and <b>Ionic Matchmaker</b>.', '<b>Periodic People</b>: elements 1–20, 1, 2 or 3 missing characters, optional hints, and a new caterpillar theme.', 'Timed games: choose 3, 5 or 10 minutes, or your own time. suvat Sprint keeps the chosen equation on screen.', 'Test mode: about a quarter of the questions are kept for tests only, and tests use their own versions of the fact questions, so tests always include questions you have not practised.', 'New questions: fields and pressure (Y11 Forces & Motion); chemical and physical change, and forces between molecules (Y9 Chemistry).', 'Free-body diagrams show the ground when there is a normal force, and labels are never cut off. Speeds are in m s<sup>−1</sup>; km h<sup>−1</sup> appears only in an optional "good to know" question.', 'Notes: <b>More Help</b> links (videos, simulations and readings from the class slides) and <b>Print/PDF</b>; notes now start straight with the subtopics.', 'One <b>Data Booklet & Command Terms</b> button in the header. A clearer <b>All Games</b> button; the Games tab also returns to the list of games.', 'All codes now start with <b>MYP-</b>. Year 10 is blue.', 'Test Mode: <b>Online</b> or <b>Printable</b> codes; teachers choose whether to use test-only questions, results printing, retakes, the cover sheet and answer space; a pace bar with alert lines, Sound on/off and a Pace timer switch.', 'Last Man Standing: the starting time is locked into the code.'] },
+    { v: '1.6 beta', d: '3 December 2026', items: ['<b>A new Games page</b>: four big game cards with moving pictures, a <b>Live</b> bar to join or host a class game, and your trophies on a gold Achievements card.', '<b>Catalyst 🧪 solo</b>: the class quiz show, now on your own too, with a timer, streaks and a review at the end.', '<b>Boiling Point 🌡️ Head to Head</b>: two players on one computer take turns to answer and bet, then see both answers together. Hottest wins.', '<b>Live games</b>: hosts can now run <b>Boiling Point</b> (bets and temperatures for the whole class, with the Boil Over at the end) and <b>Last Atom Standing</b> (everyone plays the same questions on their own clock; the main screen shows who is still standing), as well as Catalyst.', '<b>Live trophies 🏆</b>, and sound effects in every game, with an on/off switch.', 'The Activities tab has a new icon 🧩.'] },
     { v: '1.5 beta', d: '3 December 2026', items: ['<b>New class games.</b> <b>Periodic Climb 🧗</b> (it replaces Blitz): every right answer adds a proton, from hydrogen to calcium, against the clock. <b>Boiling Point 🌡️</b>: answer, then bet Warm, Hot or Scorching; start at 20 °C and reach 100 °C to boil, with a double-stakes Boil Over at the end. <b>Last Atom Standing ⚛️</b> (it was Last Man Standing): the same game and class codes, with your element.', '<b>Achievements 🏆</b> in Games: 7 trophies for every game, from bronze to platinum, with hidden ones to find.', '<b>Play as an element</b> in every game: hydrogen to neon at the start; sodium to argon after 2 finished games; potassium and calcium after 5 (or any silver trophy); ions after 8 (or any gold trophy). Reaching an element in Periodic Climb unlocks it too. Choose yours in Achievements.', 'Every mention of Mike Poirier links to his website.'] },
     { v: '1.4.1 beta', d: '3 December 2026', items: ['New <b>Activities 🔬</b> tab (it replaces Sims): every unit\'s quick activities, from Build-an-Atom to Blood Route, now sit there with the sims that are coming soon, each tagged Activity or Sim. Each unit has a <b>Practice This Topic</b> button. Your best scores come with them.', '<b>Games 🕹️</b> now holds the class games for all your units and the live class quiz, Catalyst.', 'Spelling: <i>practice</i> everywhere.'] },
     { v: '1.4 beta', d: '3 December 2026', items: ['<b>Live games: Catalyst 🔴</b>. Play a quiz together with your class: the host opens a lobby on the big screen, and everyone joins on their own device with the room code (MYP-L-…), the QR code or the link. Everyone gets the same question at once, with points for a right answer, a speed bonus and a streak bonus: Spark ×2, Fizz ×3, Exothermic ×4, Explosive ×5. Answer spread after each question, a leaderboard and a podium at the end.', '<b>Play as an element</b>: in live games you are one of the first 20 elements, each with its own cartoon, and a name like <i>Fearless Fluorine</i>. Hydrogen to neon are open from the start; finish live games to unlock sodium to argon (2 games), then potassium and calcium (5 games).', 'Privacy: live games send only your nickname, element and answers to the game (Google Firebase, Singapore), and they are deleted when the host ends the game.'] },
@@ -14294,7 +14631,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
   /* ======================= ROUTER ======================= */
   const VIEWS = {
     practice: [renderPractice, bindPractice, 'Practice 🎯'], skills: [renderSkills, bindSkills, 'Skills 🧰'], recall: [renderRecall, bindRecall, 'Recall 🧠'],
-    activities: [renderGames, bindGames, 'Activities 🔬'], games: [renderGames, bindGames, 'Games 🕹️'], notes: [renderNotes, bindNotes, 'Notes 📓'],
+    activities: [renderGames, bindGames, 'Activities 🧩'], games: [renderGames, bindGames, 'Games 🕹️'], notes: [renderNotes, bindNotes, 'Notes 📓'],
     test: [renderTest, bindTest, 'Test 📝', true], stats: [renderStats, bindStats, 'Stats 📈'],
     about: [renderAbout, bindAbout, 'About', true], welcome: [renderWelcome, bindWelcome, 'Welcome', true],
   };
@@ -14307,7 +14644,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     lmsTheme();
     if (v !== 'recall' && GM && GM.mode === 'match') stopGM();
     $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + (v === 'test' ? 'practice' : v) ? 'page' : 'false')); // Test Mode lives under Practice
-    const noRail = (v === 'test' && (!TEACH || (TS && TS.phase !== 'setup'))) || v === 'stats' || v === 'skills' || v === 'activities' || v === 'about' || v === 'welcome' || (v === 'games' && !LIVE.rail() && !(GA && ['climb', 'bp', 'lms'].includes(GA.id) && GA.phase === 'setup'));
+    const noRail = (v === 'test' && (!TEACH || (TS && TS.phase !== 'setup'))) || v === 'stats' || v === 'skills' || v === 'activities' || v === 'about' || v === 'welcome' || (v === 'games' && !LIVE.rail() && !(GA && ['climb', 'cat', 'bp', 'lms'].includes(GA.id) && GA.phase === 'setup'));
     $('.shell').classList.toggle('no-rail', noRail);
     if (!noRail) renderRail();
     main.onclick = null; main.onchange = null; main.oninput = null; main.onkeydown = null;
