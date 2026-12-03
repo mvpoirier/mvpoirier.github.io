@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   MYPoirier Science Lab: MYP Science Criterion A revision (Years 9-11, MYP 3-5)
-  Version: 1.4 · Built: 03 December 2026
+  Version: 1.4.1 · Built: 03 December 2026
   Author: Mike Poirier (https://github.com/mvpoirier), developed with Claude by Anthropic
   Terms: © 2026 Mike Poirier. All rights reserved. Free for students and teachers for their own study and classroom teaching; any other copying, hosting, adapting or commercial or tutoring use needs written permission.
   Site: https://mvpoirier.github.io/science-lab/
@@ -1146,7 +1146,7 @@ details.hist-stage > ol.history { margin-top: 12px; }
 @media print {
   .print-only { display: block !important; }
   .doc-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 8pt; color: #555; }
-  @page { @bottom-left { content: "MYPoirier Science Lab · 1.4 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
+  @page { @bottom-left { content: "MYPoirier Science Lab · 1.4.1 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
 }
 #termsInfo, #creditsInfo { scroll-margin-top: 84px; }
 
@@ -1569,13 +1569,18 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 :root.lvx-full .shell { max-width: none; padding: 0; }
 :root.lvx-full .lvx-stage { border-radius: 0; min-height: 100vh; border: 0; }
 @media (max-width: 760px) { .lvx-lobby { grid-template-columns: minmax(0, 1fr); } .lvx-opts { grid-template-columns: minmax(0, 1fr); } .lvx-qhead { flex-direction: column-reverse; align-items: center; } .lvx-ring { width: 84px; height: 84px; } .lvx-ring b { font-size: 28px; } }
+/* Activities (1.4.1): Sim / Activity tags and the Practice This Topic button in each unit head */
+.pill.tag-sim { background: color-mix(in srgb, #22c55e 18%, var(--surface)); }
+.pill.tag-act { background: color-mix(in srgb, #3b82f6 16%, var(--surface)); }
+.ug-head .ug-pt { margin-left: auto; white-space: nowrap; text-decoration: none; }
+@media (max-width: 600px) { .ug-head { flex-wrap: wrap; } .ug-head .ug-pt { margin-left: 0; } }
 
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logoMark" viewBox="0 0 120 120"><rect x="2" y="2" width="116" height="116" rx="28" fill="#141B3D" stroke="#2A3366" stroke-width="2"/><circle cx="22" cy="24" r="1.5" fill="#FFFFFF"/><circle cx="100" cy="26" r="1.5" fill="#AEB6D9"/><circle cx="98" cy="98" r="1.5" fill="#FFFFFF"/><circle cx="60" cy="104" r="1.2" fill="#AEB6D9"/><g fill="none" stroke="#C9D0EE" stroke-width="3"><ellipse cx="60" cy="60" rx="46" ry="17"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="11" fill="#FFD166"/><circle cx="106" cy="60" r="7" fill="#34D399" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="20.2" r="7" fill="#60A5FA" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="99.8" r="7" fill="#C4B5FD" stroke="#141B3D" stroke-width="2"/></symbol></defs></svg>
 <header class="top"><div class="top-inner">
-  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.4">BETA 1.4</span></h1></div>
+  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.4.1">BETA 1.4.1</span></h1></div>
   <nav class="tabs" id="tabs" aria-label="Modes"></nav>
   <div class="hbar">
     <div class="course-seg year-seg" id="yearSeg" role="group" aria-label="Year"></div>
@@ -1590,7 +1595,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 </div>
 <footer class="site-foot"><div class="foot-wrap">
   <div class="foot-inner">
-    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.4</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
+    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.4.1</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
     <nav class="foot-links" aria-label="Site">
       <a href="#about">About</a>
       <a href="#about" data-terms="1">Terms of Use</a>
@@ -11771,7 +11776,7 @@ const SKILL_NOTES = [
    Rail, practice sheet, markscheme ticks, spaced-repetition recall, notes panels, stats tabs and backup code. Organised for MYP: years → units → subtopics, Criterion A strands and level bands. */
 (function () {
   'use strict';
-  const VERSION = '1.4', BUILT = '03 December 2026';
+  const VERSION = '1.4.1', BUILT = '03 December 2026';
   const KEY = 'myp-science-lab.v1';
   const DAY = 864e5;
   const $ = (s, el = document) => el.querySelector(s);
@@ -12255,7 +12260,7 @@ const SKILL_NOTES = [
   function renderPractice(main) {
     if (!yearLive().length) { main.innerHTML = head('Practice 🎯', '') + `<section class="panel empty"><h3>Coming Soon</h3><p class="muted">Units for Year ${Y()} are being written. Choose another year at the top.</p></section>` + testEntry(); return; }
     if (!P.q || !matches(P.q, { ignoreMissed: P.st && P.st.done })) practiceNext();
-    if (!P.q) { main.innerHTML = head('Practice 🎯', 'Questions one at a time, with worked solutions and markschemes.') + emptySel(S.settings.missedOnly ? 'You have no missed questions in this selection. Nice work! Turn off "Only Questions I\'ve Missed" to practise everything.' : '') + testEntry(); return; }
+    if (!P.q) { main.innerHTML = head('Practice 🎯', 'Questions one at a time, with worked solutions and markschemes.') + emptySel(S.settings.missedOnly ? 'You have no missed questions in this selection. Nice work! Turn off "Only Questions I\'ve Missed" to practice everything.' : '') + testEntry(); return; }
     const { q, inst, st } = P;
     let controls;
     if (!st.done) {
@@ -12314,6 +12319,8 @@ const SKILL_NOTES = [
   /* ======================= GAMES ======================= */
   let GA = null, gaTimer = null, gaNext = null;
   const gamesForYear = () => GAMES.filter(g => g.y === Y() || g.y === 0);
+  /* Mike 3 Dec: unit games live in Activities (with the sims); Games keeps the class and live games */
+  const GVIEWS = ['games', 'activities'], gameHome = (id) => { const g = gameById(id); return g && g.y === 0 ? 'games' : 'activities'; };
   function stopGA() { clearInterval(gaTimer); gaTimer = null; clearTimeout(gaNext); gaNext = null; }
   const gameById = (id) => GAMES.find(x => x.id === id);
   // record the result once a game ends
@@ -12326,7 +12333,7 @@ const SKILL_NOTES = [
   function startTimer() {
     stopGA();
     gaTimer = setInterval(() => {
-      if (!GA || GA.end || currentView() !== 'games') return;
+      if (!GA || GA.end || !GVIEWS.includes(currentView())) return;
       const g = gameById(GA.id);
       if (g.tick && g.tick(GA)) { settle(g); renderGames($('#main')); return; }
       const c = $('#gClock'); if (c && GA.t0) c.textContent = fmtClock(g.clock ? g.clock(GA) : (now() - GA.t0) / 1000 + (GA.pen || 0));
@@ -12347,7 +12354,7 @@ const SKILL_NOTES = [
     'y9-outbreak': 'Spread a cold through a class, then stop it.', 'y10-dissolve-or-not': 'Will it dissolve in water? And why?',
     'y11-blood-route': 'Follow blood through the heart, lungs and body.'
   };
-  const gameCard = (g) => { const best = S.games[g.id]; return `<button type="button" class="mode-card gcard" data-game="${g.id}"><span class="gc-top"><span class="wic" aria-hidden="true">${g.icon}</span><b>${g.name}</b></span><span class="gc-d">${GAME_SHORT[g.id] || g.desc}</span>${best ? `<span class="muted small num gc-best">Best: ${g.bestText(best)}</span>` : ''}</button>`; };
+  const gameCard = (g, tag) => { const best = S.games[g.id]; return `<button type="button" class="mode-card gcard" data-game="${g.id}"><span class="gc-top"><span class="wic" aria-hidden="true">${g.icon}</span><b>${g.name}</b>${tag || ''}</span><span class="gc-d">${GAME_SHORT[g.id] || g.desc}</span>${best ? `<span class="muted small num gc-best">Best: ${g.bestText(best)}</span>` : ''}</button>`; };
   const gameCodeBox = () => `<section class="panel gcode"><label class="lbl" for="gcIn"><b>Have a game code?</b> <span class="muted small">Codes start MYP-G-</span></label><div class="codeform">${codeBoxHTML('gcIn', 'G', 'Game code (starts MYP-G-)', '')}<button class="btn primary sm" id="gcUse">Go</button></div></section>`;
   // open a game from a MYP-G- code (typed in the Games box, or forwarded from another box)
   function openGameCode(v) {
@@ -12364,31 +12371,40 @@ const SKILL_NOTES = [
     tryTeacher(v).then(ok => { b.disabled = false; if (ok) { location.hash = '#test'; return; } if (!routeCode(v, 'games')) openGameCode(v); });
   });
   document.addEventListener('keydown', (e) => { if (e.target && e.target.id === 'gcIn' && e.key === 'Enter') { e.preventDefault(); const g = document.getElementById('gcUse'); if (g) g.click(); } });
+  /* Activities: per unit, the sims (coming soon) and the quick unit games, each with a small tag */
+  function activitiesList(list) {
+    const panels = yearUnits().map(u => {
+      const gs = list.filter(g => g.uid === u.id), sims = SIM_CARDS.filter(c => c[4] === u.id), live = u.live && CONTENT[u.id], n = gs.length + sims.length;
+      const hd = `<div class="ug-head"><span class="ug-em" aria-hidden="true">${u.em}</span><div><span class="ug-n">Unit ${u.n} · ${esc(u.subject)}</span><h3>${esc(u.title)}</h3></div>${live ? `<a class="btn sm ug-pt" href="#practice" data-unit-go="${u.id}">Practice This Topic →</a>` : ''}</div>`;
+      if (!live) return `<section class="unit-games empty" id="ug-${u.id}">${hd}<p class="muted small ug-soon">This unit is coming soon.</p></section>`;
+      if (!n) return `<section class="unit-games empty" id="ug-${u.id}">${hd}<p class="muted small ug-soon">Activities for this unit are coming soon. In the meantime, try the class games in Games.</p></section>`;
+      const simCard = ([ic, name, , d]) => `<button type="button" class="mode-card gcard soon" disabled><span class="gc-top"><span class="wic" aria-hidden="true">${ic}</span><b>${name}</b><span class="pill tag-sim">Sim</span></span><span class="gc-d">Coming soon: ${d}</span></button>`;
+      return `<section class="unit-games" id="ug-${u.id}">${hd}<div class="mode-cards">${sims.map(simCard).join('')}${gs.map(g => gameCard(g, '<span class="pill tag-act">Activity</span>')).join('')}</div></section>`;
+    }).join('');
+    const jump = `<nav class="games-jump" aria-label="Jump to a unit">${yearUnits().map(u => `<button type="button" class="chip" data-gjump="ug-${u.id}" title="${esc(u.title)}">${u.em} Unit ${u.n} · ${esc(u.subject)}</button>`).join('')}</nav>`;
+    return head('Activities 🔬', `Quick activities and interactive sims for each Year ${Y()} unit. Then practice the topic.`) + jump + panels;
+  }
   function renderGames(main) {
     if (LIVE.active()) { LIVE.render(main); return; }
     if (PENDING_CODE && (parseCode(PENDING_CODE) || {}).cat === 'G') { const v = PENDING_CODE; PENDING_CODE = null; GA = null; if (openGameCode(v)) return; }
     if (!GA || GA.id !== 'lms') lmsTheme();
     if (!GA) {
       const list = gamesForYear(), cls = yearLive().length ? list.filter(g => g.y === 0) : [];
-      const unitPanels = yearUnits().map(u => {
-        const gs = list.filter(g => g.uid === u.id), live = u.live && CONTENT[u.id];
-        const hd = `<div class="ug-head"><span class="ug-em" aria-hidden="true">${u.em}</span><div><span class="ug-n">Unit ${u.n} · ${esc(u.subject)}</span><h3>${esc(u.title)}</h3></div>${gs.length ? `<span class="pill">${gs.length} game${gs.length > 1 ? 's' : ''}</span>` : ''}</div>`;
-        if (gs.length) return `<section class="unit-games" id="ug-${u.id}">${hd}<div class="mode-cards">${gs.map(gameCard).join('')}</div></section>`;
-        return `<section class="unit-games empty" id="ug-${u.id}">${hd}<p class="muted small ug-soon">${live ? 'Games for this unit are coming soon. In the meantime, try Blitz or Last Man Standing with this unit ticked.' : 'This unit is coming soon.'}</p></section>`;
-      }).join('');
-      const jump = `<nav class="games-jump" aria-label="Jump to a game section">${cls.length ? `<button type="button" class="chip" data-gjump="classGames">🏁 Class Games</button>` : ''}${yearUnits().map(u => `<button type="button" class="chip" data-gjump="ug-${u.id}" title="${esc(u.title)}">${u.em} Unit ${u.n} · ${esc(u.subject)}</button>`).join('')}</nav>`;
-      main.innerHTML = head('Games 🕹️', 'Race the clock, beat your best and challenge your class. Choose a game, or enter a code from your teacher or a friend.') + gameCodeBox() + (LIVE.available() ? LIVE.panel() : '') + jump +
-        (cls.length ? `<section class="unit-games class-games" id="classGames"><div class="ug-head"><span class="ug-em" aria-hidden="true">🏁</span><div><span class="ug-n">All Year ${Y()} units</span><h3>Class Games</h3></div></div><div class="mode-cards">${cls.map(gameCard).join('')}</div></section>` : '') + unitPanels;
+      if (currentView() === 'activities') { main.innerHTML = activitiesList(list); return; }
+      main.innerHTML = head('Games 🕹️', 'Class games for all your units: play on your own, share a code with your class, or join a live game.') + gameCodeBox() + (LIVE.available() ? LIVE.panel() : '') +
+        (cls.length ? `<section class="unit-games class-games" id="classGames"><div class="ug-head"><span class="ug-em" aria-hidden="true">🏁</span><div><span class="ug-n">All Year ${Y()} units</span><h3>Class Games</h3></div></div><div class="mode-cards">${cls.map(g => gameCard(g)).join('')}</div></section>` : '');
       return;
     }
     const g = gameById(GA.id);
     if (g.bare && g.bare(GA)) { main.innerHTML = g.render(GA, { fmtClock, now, esc, best: S.games[g.id] }); if (g.afterRender) g.afterRender(GA); if (!gaTimer) startTimer(); return; }
-    main.innerHTML = `<nav class="mode-back games-back" aria-label="Games"><button type="button" class="btn backbtn" id="gaBack"><span aria-hidden="true">←</span> All Games</button><span class="muted small">Games › ${esc(g.name)}</span></nav>` + head(`${g.icon} ${g.name}`, g.desc) + g.render(GA, { fmtClock, now, esc, best: S.games[g.id] });
+    const home = currentView() === 'activities' ? 'Activities' : 'Games';
+    main.innerHTML = `<nav class="mode-back games-back" aria-label="${home}"><button type="button" class="btn backbtn" id="gaBack"><span aria-hidden="true">←</span> All ${home}</button><span class="muted small">${home} › ${esc(g.name)}</span></nav>` + head(`${g.icon} ${g.name}`, g.desc) + g.render(GA, { fmtClock, now, esc, best: S.games[g.id] });
     if (g.afterRender) g.afterRender(GA);
     if (!gaTimer) startTimer();
   }
   function bindGames(main) {
     main.onclick = (e) => {
+      const ug = e.target.closest('[data-unit-go]'); if (ug) { const ks = CONTENT[ug.dataset.unitGo].subs.map(s => `${ug.dataset.unitGo}:${s.id}`), yk = ALL_SUBS.filter(k => SUB[k].unit.y === Y()); S.settings.sel = [...S.settings.sel.filter(k => !yk.includes(k)), ...ks]; P.q = null; save(); return; }
       const b = e.target.closest('button'); if (!b || b.dataset.pt) return;
       if (LIVE.active()) { LIVE.click(b); return; }
       if (b.dataset.gjump) { const t = document.getElementById(b.dataset.gjump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -13104,7 +13120,7 @@ const SKILL_NOTES = [
   let TS = null, tsTimer = null;
   const TS_MIN = { 2: 1.5, 4: 2.5, 6: 4, 8: 6 }; // minutes allowed per question at each level band
   // where test questions come from: test-only first (topped up from Practice), Practice only, or a random mix
-  const TSRC = [['first', 'Test-Only First', 'Test-only questions first, topped up from Practice'], ['practice', 'Practice Only', 'Only question types students can practise (with fresh values)'], ['mixed', 'Mixed', 'A random mix of test-only and Practice questions']];
+  const TSRC = [['first', 'Test-Only First', 'Test-only questions first, topped up from Practice'], ['practice', 'Practice Only', 'Only question types students can practice (with fresh values)'], ['mixed', 'Mixed', 'A random mix of test-only and Practice questions']];
   const srcOf = (v) => (v === 'practice' || v === 'mixed' ? v : 'first');
   const srcName = (v) => TSRC.find(x => x[0] === srcOf(v))[1];
   const tsPool = (c) => Q.filter(q => inTest(q) && (srcOf(c.src) !== 'practice' || !q.testOnly) && q.y === c.y && c.subs.includes(q.subKey) && c.strands.includes(q.s));
@@ -13688,7 +13704,7 @@ ${docWatermark(variant === 'ms' ? id : '')}${docFooter(msId)}</body></html>`;
     const mode = S.settings.rmode || 'flash';
     const cards = cardPool();
     if (!RC_PICKED) {
-      main.innerHTML = head('Recall 🧠', 'Learn the key terms and command terms that earn marks. Choose your units in the panel, then a way to practise.') + `<div class="mode-cards">${RMODES.map(([id, label, d]) => { const m = label.match(/^(\S+)\s+(.*)$/); return `<button type="button" class="mode-card" data-rmode="${id}"><span class="wic" aria-hidden="true">${m[1]}</span><b>${m[2]}</b><span>${d}</span></button>`; }).join('')}</div>`;
+      main.innerHTML = head('Recall 🧠', 'Learn the key terms and command terms that earn marks. Choose your units in the panel, then a way to practice.') + `<div class="mode-cards">${RMODES.map(([id, label, d]) => { const m = label.match(/^(\S+)\s+(.*)$/); return `<button type="button" class="mode-card" data-rmode="${id}"><span class="wic" aria-hidden="true">${m[1]}</span><b>${m[2]}</b><span>${d}</span></button>`; }).join('')}</div>`;
       return;
     }
     const cur = RMODES.find(m => m[0] === mode);
@@ -13810,7 +13826,7 @@ ${docWatermark(variant === 'ms' ? id : '')}${docFooter(msId)}</body></html>`;
       return `<details class="panel note sknote" data-note="${k}" ${NOTE_OPEN.has(k) ? 'open' : ''}><summary><h3><span class="tid crit-${cr}" data-tip="Criterion ${cr}: ${CRIT_NAME[cr]}">${cr}</span>${esc(n.name)}</h3></summary>
         <div class="cols"><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">How To</h4><ul>${ideas.map(x => `<li>${x}</li>`).join('')}</ul></div>
         <div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">Common Mistakes</h4><ul class="mist">${mist.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
-        ${n.drill ? `<p class="small"><a href="#skills" data-skgo="${n.drill}">Practise this in Skills 🧰 →</a></p>` : ''}
+        ${n.drill ? `<p class="small"><a href="#skills" data-skgo="${n.drill}">Practice this in Skills 🧰 →</a></p>` : ''}
         ${reportBox({ type: 'Problem', id: k, title: n.name, yu: `Year ${Y()} Science Skills`, where: 'Notes' })}</details>`;
     }).join('')).join('');
     main.innerHTML = head('Unit Notes 📓', 'Short notes for each subtopic ticked in the panel, in lesson order: key ideas, common mistakes and key terms. Science Skills advice follows the unit notes.') + cmd + bar + (keys.length ? body : emptySel('Tick at least one subtopic in the panel.')) + skills;
@@ -13921,23 +13937,23 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     ['practice', '🎯', 'Practice', 'One question at a time for every Criterion A strand (A i, A ii, A iii) and level from 1–2 to 7–8, with worked solutions and markschemes. Test Mode is at the bottom: enter the MYP-T- code your teacher gives you.'],
     ['skills', '🧰', 'Skills', 'Drills for the skills behind every criterion: command terms, tables and averages, graphing, evaluating, significant figures and APA 7 referencing.'],
     ['recall', '🧠', 'Recall', 'Learn the key terms and command terms that earn marks, with flashcards that come back just before you forget them.'],
-    ['sims', '🔬', 'Sims', 'Interactive simulations for each unit: change the values, predict, then check. Coming soon.'],
-    ['games', '🕹️', 'Games', 'Quick unit games and class games: Blitz and Last Man Standing.'],
+    ['activities', '🔬', 'Activities', 'Quick activities for each unit, from Build-an-Atom to Blood Route, plus interactive sims (coming soon). Then practice the topic.'],
+    ['games', '🕹️', 'Games', 'Class games for all your units: Blitz, Last Man Standing and the live class quiz, Catalyst.'],
     ['notes', '📓', 'Notes', 'Short notes for every subtopic in lesson order: key ideas, common mistakes and key terms, plus Science Skills advice.'],
     ['stats', '📈', 'Stats', 'Your results by strand, level and subtopic, tests, recall progress, game bests and skills. Back up your progress here too.'],
   ];
   function renderWelcome(main) {
     S.seenWelcome = true; save();
     main.innerHTML = `<section class="welcome-hero"><svg class="logo-hero" viewBox="0 0 120 120" role="img" aria-label="MYPoirier Science Lab logo"><use href="#logoMark"></use></svg><div class="wh-text"><h2>Welcome to <b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab</h2>
-        <p>Criterion A revision for MYP Science, Years 9–11. Practise all three strands (A i knowing, A ii applying, A iii analysing) at every level, unit by unit and subtopic by subtopic. Most questions generate new values each time. Nothing you do leaves your browser.</p>
+        <p>Criterion A revision for MYP Science, Years 9–11. Practice all three strands (A i knowing, A ii applying, A iii analysing) at every level, unit by unit and subtopic by subtopic. Most questions generate new values each time. Nothing you do leaves your browser.</p>
         <p class="muted small">Choose your year at the top right: Y9 (MYP 3), Y10 (MYP 4) or Y11 (MYP 5).</p></div></section>
       <section class="panel"><h3>Year ${Y()} Units</h3><div class="wmodes">${yearUnits().map(u => { const live = !!(u.live && CONTENT[u.id]); return `<a class="wmode${live ? '' : ' soon-unit'}" href="#practice" data-unit-go="${live ? u.id : ''}" ${live ? '' : 'aria-disabled="true" style="opacity:.55"'}><span class="wic" aria-hidden="true">${u.em}</span><b>U${u.n} ${esc(u.title)}</b><span>${live ? `${u.subject} · ${CONTENT[u.id].subs.length} subtopics · ${Q.filter(q => q.uid === u.id).length} question types` : `${u.subject} · coming soon`}</span></a>`;
     { const lh = main.querySelector('.logo-hero'), wt = main.querySelector('.wh-text'); if (lh && wt) { const fit = () => { const h = wt.offsetHeight; if (h) { lh.style.width = lh.style.height = h + 'px'; } }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(wt); } } }).join('')}</div></section>
       <section class="panel"><h3>What’s Here</h3><div class="wmodes">${WMODES.map(([k, ic, name, d]) => `<a class="wmode" href="#${k}"><span class="wic" aria-hidden="true">${ic}</span><b>${name}</b><span>${d}</span></a>`).join('')}</div></section>
       <section class="panel"><h3>How to Use This for Revision</h3><ol class="wsteps">
         <li><b>Every day, 5–10 minutes of Recall.</b> Key terms and command terms first: you cannot explain what you cannot name.</li>
-        <li><b>Practise by subtopic after each lesson.</b> Tick the subtopics you have just studied. Start at level 3–4 and move up when most answers are right.</li>
-        <li><b>Practise all three strands.</b> Your tests mark A i, A ii and A iii separately, so do not skip one.</li>
+        <li><b>Practice by subtopic after each lesson.</b> Tick the subtopics you have just studied. Start at level 3–4 and move up when most answers are right.</li>
+        <li><b>Practice all three strands.</b> Your tests mark A i, A ii and A iii separately, so do not skip one.</li>
         <li><b>Write it out.</b> For describe, explain, analyse and evaluate questions, write your full answer before opening the markscheme, then tick the points honestly.</li>
         <li><b>Go back to your misses.</b> Turn on <b>Only Questions I’ve Missed</b> in the panel and redo them with new values until they stick.</li></ol></section>
       <section class="panel"><h3>Good to Know</h3><ul class="about-list">
@@ -13964,6 +13980,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     { v: '0.3 alpha', d: '5 November 2026', items: ['Games page grouped by unit, with Class Games for every year.', 'New unit games: Build-an-Atom and Periodic Mystery (Y9 Chemistry); Free-Body Builder, Stop in Time and suvat Sprint (Y11 Forces & Motion).', 'Blitz and Last Man Standing with class codes, using multiple-choice questions from the ticked subtopics.', 'Y9 Chemistry: a simplified Periodic Table (elements 1–20, whole-number atomic masses) on every question, in the header and in Notes.', 'Last Man Standing arena: ready screen, 3-2-1 countdown, synthesised music and sound effects, heartbeat in the last 30 seconds, Give Up and Game Over.', 'Code boxes start with their prefix (LMS-) and add capitals and dashes as you type.'] },
     { v: '0.4 alpha', d: '6 November 2026', items: ['New <b>Test</b> mode: a timed Criterion A test like the unit tests, with a section for each strand from level 1–2 to 7–8. Answers stay hidden until the end; the site marks short answers, you tick the markschemes for written answers, and each strand gets a best-fit level. Print your results, or use a TST- class code so everyone gets the same test.', 'New unit: <b>Year 11 Combustible Fuels</b> (8 subtopics, 55 question types): fuels and SDG 7, hydrocarbons, naming and isomers with drawn structural formulas, alcohols, crude oil and boiling point, combustion and balancing, enthalpy profiles and bond enthalpy, moles, energy per gram and emissions.', 'More question types matched to the unit tests: Y9 Disease (vectors, Jenner, Fleming, Ebola, bacterial growth, vaccine boosters), Y9 Chemistry (nuclear notation, particle tables, spotting Bohr-diagram errors, covalent names, evidence of chemical change, ionisation energy trends), Y11 Exchange & Transport (Boyle\'s law, the double circulation, valves, blood pressure, exercise spirometry, maximum heart rate) and Y11 Forces & Motion (crane tension, runway length, skydiver, multi-stage v–t graphs, theory vs real data).', 'Stop in Time: everyday objects in the road instead of people.', 'A <b>Data Booklet</b> button for every year in the header (and on questions that need it): the Periodic Table for Year 9 (elements 1–20), the full Periodic Table for Years 10 and 11, and the physics formula sheet for Year 11. Point at, tap or tab to any element for its details.', '<b>Hints</b> in Practice: up to three per question (a nudge, the method, then the first step). Stats shows how often you answer without hints.', 'New Year 11 Fuels games: <b>Isomer Hunt</b> and <b>Balance It!</b>', 'New Year 9 Chemistry activity: <b>Periodic People</b>. Arrange a family of secret agents into a table, build the missing one, then see the elements they stand for.', '<b>🚩 Report a Problem</b> on every question (including in Test mode), flashcard, note and the Data Booklet, and <b>💬 Send Feedback</b> in the footer: they open your teacher’s Google Form already filled in.', '<b>Pause</b> in Test mode: the timer stops and the questions are hidden until you resume. Pauses are shown with your results.', 'Online tests: show or hide the timer, and sound alerts at 30, 15 and 5 minutes left and when time is up (🔔 can be turned off).', 'Test mode is set up by your teacher: enter the TST- class code they give you. A code gives an online test, a worksheet or a test/exam to print (cover sheet, a section for each strand, the data booklet at the end), with or without the markscheme. Teachers unlock the full set-up with 🔑 Teacher access and can print a Student Copy, the Markscheme or Both.', 'The welcome card takes the colour of your year, and the revision history is grouped into collapsible stages.', 'Fixes: sorting questions always use every category; written-answer markschemes line up properly.'] },
     { v: '0.5 alpha', d: '11 November 2026', items: ['Four new units: <b>Year 9 Unit 3, Evidence of a Changing Climate</b>; <b>Year 10 Unit 1, Population & Conservation</b> and <b>Year 10 Unit 2, Solution Chemistry</b> (games for Solution Chemistry come in 0.6); <b>Year 11 Unit 4, Digestion & Metabolism</b>. Each has questions for every strand and level, notes, recall cards, hints, Test mode and printables.', '<b>Year 9 Chemistry of Industry</b> now matches this year\'s unit: new questions on atomic radius, ionisation energy, group 1 and 17 reactivity, metal properties, relative atomic mass, Rutherford\'s experiment, atoms vs ions vs compounds, identifying elements from their properties, and choosing the correct Lewis or Bohr diagram. Equations and chemical change stay as practice-only <i>good to know</i> extras (not in tests). New games: <b>Bohr ↔ Lewis</b> and <b>Give or Share?</b>', 'New <b>Skills 🧰</b> section for lab and report skills (Criterion C): <b>Tables & Averages</b>, <b>Graphing</b>, <b>Evaluate It</b> and <b>Rounding & Sig Figs</b>, arranged by criterion A to D. Endless questions with new values, pitched at your year, with a running score, streaks and Stats. Also <b>Command Terms</b> (Criterion A) and <b>Referencing (APA 7)</b> (Criterion D). Coming soon: Variables, Hypothesis Builder, Measure It and Lab Safety.', 'New <b>Solar Atom</b> logo, with <b>M</b>, <b>Y</b> and <b>P</b> in the Year 9, 10 and 11 colours.', '<b>Science Skills</b> in Notes: how-to advice for Criteria B, C and D at your year level (variables, hypotheses, methods, measuring, tables, averages, % change/error/difference, rounding and significant figures, graphing, conclusions, evaluating, APA 7 referencing, judging sources and writing about impacts), with links to the matching Skills drills. Turn it on or off in the panel.', 'Games page: every section stays open, with smaller cards and a bar at the top to jump to Class Games or any unit.', 'For now the site shows <b>Units 1 and 2</b> in every year while they are refined; Units 3 and 4 come back in later builds.', 'New games: <b>Weather or Climate?</b> (Y9), <b>Oh Deer!</b> (Y10), <b>Digest It!</b> (Y11), and three Year 9 Chemistry games: <b>Element, Molecule or Compound?</b>, <b>Diagram Detective</b> (Bohr, Lewis and dot-and-cross diagrams) and <b>Ionic Matchmaker</b>.', '<b>Periodic People</b>: elements 1–20, 1, 2 or 3 missing characters, optional hints, and a new caterpillar theme.', 'Timed games: choose 3, 5 or 10 minutes, or your own time. suvat Sprint keeps the chosen equation on screen.', 'Test mode: about a quarter of the questions are kept for tests only, and tests use their own versions of the fact questions, so tests always include questions you have not practised.', 'New questions: fields and pressure (Y11 Forces & Motion); chemical and physical change, and forces between molecules (Y9 Chemistry).', 'Free-body diagrams show the ground when there is a normal force, and labels are never cut off. Speeds are in m s<sup>−1</sup>; km h<sup>−1</sup> appears only in an optional "good to know" question.', 'Notes: <b>More Help</b> links (videos, simulations and readings from the class slides) and <b>Print/PDF</b>; notes now start straight with the subtopics.', 'One <b>Data Booklet & Command Terms</b> button in the header. A clearer <b>All Games</b> button; the Games tab also returns to the list of games.', 'All codes now start with <b>MYP-</b>. Year 10 is blue.', 'Test Mode: <b>Online</b> or <b>Printable</b> codes; teachers choose whether to use test-only questions, results printing, retakes, the cover sheet and answer space; a pace bar with alert lines, Sound on/off and a Pace timer switch.', 'Last Man Standing: the starting time is locked into the code.'] },
+    { v: '1.4.1 beta', d: '3 December 2026', items: ['New <b>Activities 🔬</b> tab (it replaces Sims): every unit\'s quick activities, from Build-an-Atom to Blood Route, now sit there with the sims that are coming soon, each tagged Activity or Sim. Each unit has a <b>Practice This Topic</b> button. Your best scores come with them.', '<b>Games 🕹️</b> now holds the class games for all your units and the live class quiz, Catalyst.', 'Spelling: <i>practice</i> everywhere.'] },
     { v: '1.4 beta', d: '3 December 2026', items: ['<b>Live games: Catalyst 🔴</b>. Play a quiz together with your class: the host opens a lobby on the big screen, and everyone joins on their own device with the room code (MYP-L-…), the QR code or the link. Everyone gets the same question at once, with points for a right answer, a speed bonus and a streak bonus: Spark ×2, Fizz ×3, Exothermic ×4, Explosive ×5. Answer spread after each question, a leaderboard and a podium at the end.', '<b>Play as an element</b>: in live games you are one of the first 20 elements, each with its own cartoon, and a name like <i>Fearless Fluorine</i>. Hydrogen to neon are open from the start; finish live games to unlock sodium to argon (2 games), then potassium and calcium (5 games).', 'Privacy: live games send only your nickname, element and answers to the game (Google Firebase, Singapore), and they are deleted when the host ends the game.'] },
     { v: '1.3.2 beta', d: '20 November 2026', items: ['<b>Draw the free-body diagram.</b> A new Year 11 question: drag each force onto the slot for its direction around the object (or choose it from the slot\'s menu), and the arrow appears from the centre of the object. Leave a slot empty when no force acts that way.', '<b>More diagram flashcards in Recall.</b> Name the pathogen (Year 9 Disease), name the atom or ion from its Bohr diagram (Year 9 Chemistry), give the trophic level of the highlighted organism in a food web (Year 10), and name the force marked 1 on a free-body diagram (Year 11). Multiple-choice options for diagram cards now come from the same subtopic.', '<b>Teacher badge menu.</b> Click the Teacher badge in the footer to set up a test or lock teacher mode.'] },
     { v: '1.3.1 beta', d: '20 November 2026', items: ['<b>Teacher badge.</b> When teacher mode is unlocked on a device, a Teacher badge shows in the footer next to the version, like the Offline badge. Locking teacher mode in Test Mode removes it.', '<b>More diagram fixes.</b> Year 11: the blood pressure graph names the artery, capillary and vein regions (the old point labels were cut off). Year 9: larger Lewis symbols with dots spaced clear of two-letter symbols, and the check-the-Bohr-diagram question now uses the new Bohr style.'] },
@@ -14004,18 +14021,13 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
 
   /* ======================= SIMS 🔬 (coming soon) ======================= */
   const SIM_CARDS = [
-    ['🦠', 'Spread of Disease', 'Y9 U1', 'Watch an infection spread through a class, then add hand-washing, masks or vaccines and see what changes.'],
-    ['⚛️', 'Atom & Ion Builder', 'Y9 U2', 'Add protons, neutrons and electrons; watch the Bohr and Lewis diagrams and the charge update.'],
-    ['🦌', 'Population Lab', 'Y10 U1', 'Grow a population with food, predators and space limits: J-curves, S-curves and carrying capacity.'],
-    ['🧂', 'Dissolving & Solubility', 'Y10 U2', 'Dissolve salts at different temperatures, plot a solubility curve and find the saturated point.'],
-    ['🫁', 'Breathing & Heart Rate', 'Y11 U1', 'Exercise harder and watch breathing rate, tidal volume and heart rate respond.'],
-    ['🚗', 'Motion Track', 'Y11 U2', 'Push a cart with different forces and masses; read distance–time and velocity–time graphs as it moves.']
+    ['🦠', 'Spread of Disease', 'Y9 U1', 'Watch an infection spread through a class, then add hand-washing, masks or vaccines and see what changes.', 'y9-bio'],
+    ['⚛️', 'Atom & Ion Builder', 'Y9 U2', 'Add protons, neutrons and electrons; watch the Bohr and Lewis diagrams and the charge update.', 'y9-che'],
+    ['🦌', 'Population Lab', 'Y10 U1', 'Grow a population with food, predators and space limits: J-curves, S-curves and carrying capacity.', 'y10-ess'],
+    ['🧂', 'Dissolving & Solubility', 'Y10 U2', 'Dissolve salts at different temperatures, plot a solubility curve and find the saturated point.', 'y10-che'],
+    ['🫁', 'Breathing & Heart Rate', 'Y11 U1', 'Exercise harder and watch breathing rate, tidal volume and heart rate respond.', 'y11-sehs'],
+    ['🚗', 'Motion Track', 'Y11 U2', 'Push a cart with different forces and masses; read distance–time and velocity–time graphs as it moves.', 'y11-phy']
   ];
-  function renderSims(main) {
-    main.innerHTML = head('Sims 🔬', 'Interactive simulations: change the values, watch what happens, then predict before you check. Coming soon.')
-      + `<section class="unit-games empty"><div class="ug-head"><span class="ug-em" aria-hidden="true">🔬</span><div><span class="ug-n">Coming soon</span><h3>Year ${Y()} Simulations</h3></div></div><div class="mode-cards">${SIM_CARDS.filter(c => c[2].startsWith(`Y${Y()} `)).map(([ic, name, tag, d]) => `<button type="button" class="mode-card gcard soon" disabled><span class="gc-top"><span class="wic" aria-hidden="true">${ic}</span><b>${name}</b><span class="pill">${tag}</span></span><span class="gc-d">${d}</span></button>`).join('')}</div></section>`;
-  }
-  function bindSims() {}
 
   /* ======================= SKILLS 🧰 ======================= */
   // endless Criterion B/C drills (src/skills.js), scaled by year; stats per card in S.skills[id] = { n, right, best }
@@ -14026,7 +14038,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     if (!SK.mode) {
       const card = (c) => { const st = S.skills[`${c.id}-${Y()}`]; return `<button type="button" class="mode-card gcard${c.soon ? ' soon' : ''}" ${c.soon ? 'disabled' : `data-skmode="${c.id}"`}><span class="gc-top"><span class="wic" aria-hidden="true">${c.icon}</span><b>${c.name}</b>${c.crit ? `<span class="pill crit-${c.crit}" data-tip="${CRIT_TIP[c.crit]}">Crit ${c.crit}</span>` : ''}</span><span class="gc-d">${c.soon ? 'Coming soon: ' : ''}${c.d}</span>${st && st.n ? `<span class="muted small num gc-best">${st.right} / ${st.n} correct · best streak ${st.best}</span>` : ''}</button>`; };
       const SECT = [['A', '🧠', 'Knowing & Understanding'], ['B', '🛠️', 'Inquiring & Designing'], ['C', '🧪', 'Processing & Evaluating'], ['D', '🌍', 'Reflecting on the Impacts of Science']];
-      main.innerHTML = head('Skills 🧰', `Practise the skills behind every criterion, at Year ${Y()} level. Every question has new values.`)
+      main.innerHTML = head('Skills 🧰', `Practice the skills behind every criterion, at Year ${Y()} level. Every question has new values.`)
         + `<nav class="games-jump" aria-label="Jump to a criterion">${SECT.map(([c, em, nm]) => `<button type="button" class="chip" data-gjump="sk-${c}">${em} Criterion ${c}</button>`).join('')}</nav>`
         + SECT.map(([c, em, nm]) => { const cs = SKILLS.CARDS.filter(x => x.crit === c), live = cs.some(x => !x.soon); return `<section class="unit-games${live ? '' : ' empty'}" id="sk-${c}"><div class="ug-head"><span class="ug-em" aria-hidden="true">${em}</span><div><span class="ug-n">Criterion ${c}</span><h3>${nm}</h3></div></div><div class="mode-cards">${cs.map(card).join('')}</div></section>`; }).join('');
       return;
@@ -14060,20 +14072,20 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
   /* ======================= ROUTER ======================= */
   const VIEWS = {
     practice: [renderPractice, bindPractice, 'Practice 🎯'], skills: [renderSkills, bindSkills, 'Skills 🧰'], recall: [renderRecall, bindRecall, 'Recall 🧠'],
-    sims: [renderSims, bindSims, 'Sims 🔬'], games: [renderGames, bindGames, 'Games 🕹️'], notes: [renderNotes, bindNotes, 'Notes 📓'],
+    activities: [renderGames, bindGames, 'Activities 🔬'], games: [renderGames, bindGames, 'Games 🕹️'], notes: [renderNotes, bindNotes, 'Notes 📓'],
     test: [renderTest, bindTest, 'Test 📝', true], stats: [renderStats, bindStats, 'Stats 📈'],
     about: [renderAbout, bindAbout, 'About', true], welcome: [renderWelcome, bindWelcome, 'Welcome', true],
   };
-  function currentView() { const h = (location.hash || '').slice(1); return VIEWS[h] ? h : 'welcome'; }
+  function currentView() { const h = (location.hash || '').slice(1); if (h === 'sims') { history.replaceState(null, '', location.pathname + location.search + '#activities'); return 'activities'; } return VIEWS[h] ? h : 'welcome'; }
   function render() {
     if (LIVE.hashJoin()) return;
     const v = currentView(), main = $('#main');
-    if (v !== 'games') stopGA();
+    if (!GVIEWS.includes(v)) stopGA(); else if (GA && !LIVE.active() && gameHome(GA.id) !== v) { GA = null; stopGA(); }
     if (v !== 'test' && TS && TS.phase === 'run') { toast('Your test is still running: finish it before you leave Test Mode.'); location.hash = '#test'; return; }
     lmsTheme();
     if (v !== 'recall' && GM && GM.mode === 'match') stopGM();
     $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + (v === 'test' ? 'practice' : v) ? 'page' : 'false')); // Test Mode lives under Practice
-    const noRail = (v === 'test' && (!TEACH || (TS && TS.phase !== 'setup'))) || v === 'stats' || v === 'skills' || v === 'sims' || v === 'about' || v === 'welcome' || (v === 'games' && !LIVE.rail() && !(GA && (GA.id === 'blitz' || GA.id === 'lms') && GA.phase === 'setup'));
+    const noRail = (v === 'test' && (!TEACH || (TS && TS.phase !== 'setup'))) || v === 'stats' || v === 'skills' || v === 'activities' || v === 'about' || v === 'welcome' || (v === 'games' && !LIVE.rail() && !(GA && (GA.id === 'blitz' || GA.id === 'lms') && GA.phase === 'setup'));
     $('.shell').classList.toggle('no-rail', noRail);
     if (!noRail) renderRail();
     main.onclick = null; main.onchange = null; main.oninput = null; main.onkeydown = null;
@@ -14144,7 +14156,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
       const a = e.target.closest('a[href^="#"]'); if (!a) return; const v = a.getAttribute('href').slice(1);
       if (v !== currentView()) return;
       e.preventDefault();
-      if (v === 'games') { GA = null; stopGA(); }
+      if (GVIEWS.includes(v)) { GA = null; stopGA(); }
       if (v === 'skills') SK = { mode: null };
       if (v === 'recall' && GM) stopGM();
       render(); window.scrollTo({ top: 0 });
