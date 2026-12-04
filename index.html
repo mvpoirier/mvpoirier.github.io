@@ -20,8 +20,11 @@ description: "Mike Poirier, physics and science teacher in Bangkok. Web apps and
   <section class="block" aria-labelledby="projects-h">
     <div class="wrap">
       <h2 id="projects-h">Current Projects</h2>
-      <div class="projects">
-        {%- for p in site.data.projects %}
+      {%- for g in site.data.project_groups %}
+      {%- assign apps = site.data.projects | where: "group", g.key %}
+      <h3 class="pgroup">{% include icon.html name=g.icon %}{{ g.title }}</h3>
+      <div class="projects{% if apps.size == 3 %} three{% endif %}">
+        {%- for p in apps %}
         <a class="proj" href="{{ p.link }}">
           <img src="{{ p.icon }}" alt="" width="46" height="46">
           <div><h3>{{ p.name | escape }}</h3><p>{{ p.short | escape }}</p></div>
@@ -29,6 +32,7 @@ description: "Mike Poirier, physics and science teacher in Bangkok. Web apps and
         </a>
         {%- endfor %}
       </div>
+      {%- endfor %}
       <p class="more"><a href="/projects/">See all projects →</a></p>
     </div>
   </section>
