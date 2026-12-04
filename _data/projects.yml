@@ -52,3 +52,16 @@
     - "Warnings when triggers clash"
     - "Everything stays on your computer"
   button: "Open Espanso Helper ↗"
+
+- name: "MVP Feedback"
+  link: "/mvp-feedback/"
+  icon: "/images/icons/mvp-feedback.png"
+  short: "Your comment bank in a Chrome side panel"
+  who: "For teachers · Chrome add-on for marking"
+  about: "Your IB comment bank down the side of Chrome, with rubric toggles for MYP and DP. Click a comment and it goes in where you're typing, such as a Google Docs comment, ManageBac or Toddle."
+  features:
+    - "Search and favourites for your comments"
+    - "MYP and DP rubric toggles"
+    - "Inserts into Google Docs, ManageBac and Toddle"
+    - "Everything stays on your computer"
+  button: "Get MVP Feedback ↗"
