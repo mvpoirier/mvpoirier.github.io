@@ -16,8 +16,9 @@ This repository contains three kinds of material, under different terms.
    https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 3. Site theme: MIT
-   The Jekyll theme files (_layouts/, _includes/, _sass/, style.scss) are based on Jekyll Now
-   by Barry Clark (https://github.com/barryclark/jekyll-now), released under the MIT licence.
+   The site first started from the Jekyll Now theme by Barry Clark
+   (https://github.com/barryclark/jekyll-now), released under the MIT licence. Its files have
+   since been replaced by my own design; this credit is kept for any part that remains.
 
 Until 6 November 2026 this file contained the GNU GPL v3; copies obtained under it before then
 keep those terms.
