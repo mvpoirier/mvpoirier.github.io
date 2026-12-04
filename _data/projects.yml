@@ -2,6 +2,7 @@
 # short: the one line on the home page. who, about and features: the Projects page card.
 
 - name: "MVPhysics Lab"
+  group: students
   link: "/physics-lab/"
   icon: "/images/icons/mvphysics-lab.svg"
   short: "Revision for IB DP Physics, SL and HL"
@@ -15,6 +16,7 @@
   button: "Open MVPhysics Lab ↗"
 
 - name: "MYPoirier Science Lab"
+  group: students
   link: "/science-lab/"
   icon: "/images/icons/science-lab.svg"
   short: "MYP Science practice for Years 9 to 11"
@@ -28,10 +30,11 @@
   button: "Open Science Lab ↗"
 
 - name: "MVPlanner"
+  group: teachers
   link: "/mvplanner/"
   icon: "/images/icons/mvplanner.png"
   short: "A ring-binder lesson planner for teachers"
-  who: "For teachers · Lesson planning"
+  who: "Lesson planning"
   about: "A lesson planner that looks and feels like a ring binder, built around rotating school timetables."
   features:
     - "Rotating cycles, such as A to J days"
@@ -41,10 +44,11 @@
   button: "Open MVPlanner ↗"
 
 - name: "Espanso Helper"
+  group: teachers
   link: "/espanso-helper/"
   icon: "/images/icons/espanso-helper.svg"
   short: "Edit Espanso comment banks for feedback"
-  who: "For teachers · Feedback comment banks"
+  who: "Feedback comment banks"
   about: "Organize, search and edit an Espanso comment bank for assessment feedback, then export a clean file without editing YAML by hand."
   features:
     - "Import and export Espanso .yml files"
@@ -54,10 +58,11 @@
   button: "Open Espanso Helper ↗"
 
 - name: "MVP Feedback"
+  group: teachers
   link: "/mvp-feedback/"
   icon: "/images/icons/mvp-feedback.png"
   short: "Your comment bank in a Chrome side panel"
-  who: "For teachers · Chrome add-on for marking"
+  who: "Chrome add-on for marking"
   about: "Your IB comment bank down the side of Chrome, with rubric toggles for MYP and DP. Click a comment and it goes in where you're typing, such as a Google Docs comment, ManageBac or Toddle."
   features:
     - "Search and favourites for your comments"

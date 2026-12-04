@@ -1,0 +1,9 @@
+# The two groups of apps on home, Projects and portfolio, in this order.
+- key: students
+  title: "For Students"
+  icon: cap
+  note: "Revision sites for my IB DP Physics and MYP Science students."
+- key: teachers
+  title: "For Teachers"
+  icon: apple
+  note: "Tools for lesson planning, marking and feedback, free for any teacher."

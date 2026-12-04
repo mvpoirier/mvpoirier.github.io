@@ -6,8 +6,13 @@ nav: projects
 intro: "Tools, software and web apps I'm building for students and teachers. Most run in the browser; a few need installing."
 ---
 {%- comment -%} The app cards come from _data/projects.yml (shared with the home page). {%- endcomment %}
-    <div class="pgrid">
-      {%- for p in site.data.projects %}
+    {%- for g in site.data.project_groups %}
+    {%- assign apps = site.data.projects | where: "group", g.key %}
+    <section class="hub pgsec pg-{{ g.key }}">
+      <h2>{% include icon.html name=g.icon %}{{ g.title }}</h2>
+      <p>{{ g.note }}</p>
+      <div class="pgrid">
+      {%- for p in apps %}
       <article class="pcard">
         <div class="ptop"><img src="{{ p.icon }}" alt="" width="52" height="52"><div><h2>{{ p.name | escape }}</h2><p class="who">{{ p.who | escape }}</p></div></div>
         <p>{{ p.about | escape }}</p>
@@ -15,5 +20,11 @@ intro: "Tools, software and web apps I'm building for students and teachers. Mos
         <div class="pfoot"><a class="btn-open" href="{{ p.link }}">{{ p.button | escape }}</a></div>
       </article>
       {%- endfor %}
-    </div>
-    <a class="sk-banner" href="/sims-sketches/"><span class="sk-ic">{% include icon.html name="wave" %}</span><span><span class="t">Sims &amp; Sketches</span><span class="s">Older simulations, question generators and p5.js sketches, all playable in the browser</span></span><span class="arrow">→</span></a>
+      </div>
+    </section>
+    {%- endfor %}
+    <section class="hub pgsec">
+      <h2>{% include icon.html name="sparkle" %}Other</h2>
+      <p>Simulations, sketches and other extras.</p>
+      <a class="sk-banner" href="/sims-sketches/"><span class="sk-ic">{% include icon.html name="wave" %}</span><span><span class="t">Sims &amp; Sketches</span><span class="s">Older simulations, question generators and p5.js sketches, all playable in the browser</span></span><span class="arrow">→</span></a>
+    </section>

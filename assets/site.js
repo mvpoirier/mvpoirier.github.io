@@ -1,5 +1,24 @@
-/* mvpoirier.github.io: email link, hero wave, Sims & Sketches player */
+/* mvpoirier.github.io: dark mode button, email link, hero wave, Sims & Sketches player */
 (function () {
+  // Dark mode: follows the device until the top-right button is pressed, then remembers the choice
+  var root = document.documentElement, dmq = window.matchMedia('(prefers-color-scheme: dark)');
+  var tb = document.getElementById('theme-btn');
+  var sync = function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : dmq.matches;
+    if (dark) root.setAttribute('data-dark', ''); else root.removeAttribute('data-dark');
+    if (tb) { tb.setAttribute('aria-pressed', dark); tb.title = dark ? 'Switch to light mode' : 'Switch to dark mode'; }
+    return dark;
+  };
+  sync();
+  if (dmq.addEventListener) dmq.addEventListener('change', sync);
+  if (tb) tb.addEventListener('click', function () {
+    var next = sync() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('mvp-theme', next); } catch (e) {}
+    sync();
+    document.dispatchEvent(new Event('mvp-theme'));
+  });
+
   // Email link built at runtime so the address is not in the page text
   var u = 'y02oki9hp', d = 'mozmail.com';
   document.querySelectorAll('a.mail').forEach(function (a) { a.href = 'mailto:' + u + '@' + d; });
@@ -34,6 +53,7 @@
     window.addEventListener('resize', function () { size(); draw(); });
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     if (mq.addEventListener) mq.addEventListener('change', draw);
+    document.addEventListener('mvp-theme', draw);
     // Animate only while the hero is on screen (saves battery when scrolled away)
     if (!reduce) {
       var running = false, visible = true;
