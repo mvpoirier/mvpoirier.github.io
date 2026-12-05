@@ -123,7 +123,7 @@ section.block { padding-block: 56px 0; }
 .proj:hover { border-color: var(--accent); }
 .proj img { flex: none; width: 46px; height: 46px; border-radius: 11px; object-fit: contain; }
 .proj div { min-width: 0; }
-.proj h3 { font-size: 1.12rem; font-weight: 700; }
+.proj h3, .proj h4 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; font-size: 1.12rem; font-weight: 700; }
 .proj p { margin: 2px 0 0; font-size: .93rem; color: var(--muted); line-height: 1.4; }
 .pgroup { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
 .block h2 + .pgroup { margin-top: 0; }
