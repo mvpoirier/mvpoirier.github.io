@@ -27,7 +27,7 @@ description: "Mike Poirier, physics and science teacher in Bangkok. Web apps and
         {%- for p in apps %}
         <a class="proj" href="{{ p.link }}">
           <img src="{{ p.icon }}" alt="" width="46" height="46">
-          <div><h3>{{ p.name | escape }}</h3><p>{{ p.short | escape }}</p></div>
+          <div><h4>{{ p.name | escape }}</h4><p>{{ p.short | escape }}</p></div>
           <span class="go" aria-hidden="true">↗</span>
         </a>
         {%- endfor %}
