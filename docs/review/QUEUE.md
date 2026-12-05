@@ -6,4 +6,4 @@ The builder writes the briefs and adds rows here. Reviewers take the next Open b
 
 | # | Brief | Status | Suggested reviewer | Effort | Run with | Notes |
 |---|---|---|---|---|---|---|
-| 01 | `brief-01-site-check.md`: check the home page and every app still load and link correctly after this week's app releases | In progress (Gemini (Antigravity)) | needs a browser | Low | Neon Low · Sonnet 5.5 Low | Website unchanged; read only |
+| 01 | `brief-01-site-check.md`: check the home page and every app still load and link correctly after this week's app releases | Done (PR #19) | needs a browser | Low | Neon Low · Sonnet 5.5 Low | Website unchanged; read only |
