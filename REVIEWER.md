@@ -6,13 +6,14 @@
 
 - **Never change product code, config or content**, even when the fix looks obvious. Describe the fix instead. Don't edit any page, layout, app folder, `_config.yml` or any other file outside `docs/review/` and `docs/ideas/`.
 - **Write only in `docs/review/`** (reports and the queue row) **and `docs/ideas/`** (ideas and mock-ups).
+- A brief whose Suggested reviewer is **Non-Claude preferred** checks Claude's own work (content it wrote, data it typed from memory, code it wrote). If you are a Claude model, take it only when Mike says so, and write "not independent" at the top of your report.
 - Never read, paste, store or ask for passwords, tokens, keys or access codes.
 
 ## How to Work
 
 1. Do the brief your prompt names. If you are told to continue with the queue, take the next **Open** brief in `docs/review/QUEUE.md` from the top. Skip a brief whose branch already exists on GitHub, because another reviewer has it.
 2. In `QUEUE.md`, change that row's status to **In progress (<your model name>)**. Work on the branch `review/NN-<topic>` (NN is the brief number).
-3. Save your result as the file the brief names (usually `docs/review/report-NN-<name>.md` or `draft-NN-<name>.md`). At the top, record your model name, your effort or thinking level, and exactly what you checked (files, pages, versions, devices).
+3. Save your result as the file the brief names (usually `docs/review/report-NN-<name>.md` or `draft-NN-<name>.md`), starting from `docs/review/TEMPLATE-report.md`. At the top, record your model name, your effort or thinking level, and exactly what you checked (files, pages, versions, devices).
 4. For every finding give:
    - **Evidence**: file and line, page and steps to reproduce, a screenshot description, or a source reference.
    - **Severity**: **Must fix**, **Should fix** or **Idea**.
