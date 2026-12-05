@@ -45,3 +45,13 @@
 ## Questions for the Builder
 
 - Please confirm live in a browser that `/espanso-helper/` and `/mvp-feedback/` return HTTP 200 and that `/AGENTS.md`, `/CLAUDE.md`, `/REVIEWER.md`, and `/docs/review/QUEUE.md` return HTTP 404 on GitHub Pages (since outbound access to `mvpoirier.github.io` is blocked in this VM).
+
+## Builder Check (Claude, 5 Dec 2026)
+
+| # | Finding | Verdict | Reason |
+|---|---|---|---|
+| 1 | App cards use `<h3>` under the `<h3>` group headings | Confirmed (Idea) | `index.html:25` and `:30`; `.proj h3` in `assets/site.css:126`. Making the cards `<h4>` is a small, safe tidy-up for screen readers; no visual change if the CSS selector moves too. |
+| Q | Live 200/404 checks | Needs Mike | Cloud sessions can't reach github.io either. Quick browser check: `/espanso-helper/` and `/mvp-feedback/` open, and `/AGENTS.md` shows "not found". `_config.yml` does exclude the agent docs. |
+| Note | MVPlanner has no link back to the site | Not for this repo | Belongs to the mvplanner project if Mike wants it. |
+
+Everything else passed. Fix plan for Mike's "go": the `<h4>` change only (Website, quick check).
