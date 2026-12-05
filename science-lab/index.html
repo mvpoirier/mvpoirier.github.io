@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   MYPoirier Science Lab: MYP Science Criterion A revision (Years 9-11, MYP 3-5)
-  Version: 1.6.1 · Built: 04 December 2026
+  Version: 1.6.2 · Built: 05 December 2026
   Author: Mike Poirier (https://mvpoirier.github.io/), developed with Claude by Anthropic
   Terms: © 2026 Mike Poirier. All rights reserved. Free for students and teachers for their own study and classroom teaching; any other copying, hosting, adapting or commercial or tutoring use needs written permission.
   Site: https://mvpoirier.github.io/science-lab/
@@ -1146,7 +1146,7 @@ details.hist-stage > ol.history { margin-top: 12px; }
 @media print {
   .print-only { display: block !important; }
   .doc-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 8pt; color: #555; }
-  @page { @bottom-left { content: "MYPoirier Science Lab · 1.6.1 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
+  @page { @bottom-left { content: "MYPoirier Science Lab · 1.6.2 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
 }
 #termsInfo, #creditsInfo { scroll-margin-top: 84px; }
 
@@ -1721,7 +1721,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logoMark" viewBox="0 0 120 120"><rect x="2" y="2" width="116" height="116" rx="28" fill="#141B3D" stroke="#2A3366" stroke-width="2"/><circle cx="22" cy="24" r="1.5" fill="#FFFFFF"/><circle cx="100" cy="26" r="1.5" fill="#AEB6D9"/><circle cx="98" cy="98" r="1.5" fill="#FFFFFF"/><circle cx="60" cy="104" r="1.2" fill="#AEB6D9"/><g fill="none" stroke="#C9D0EE" stroke-width="3"><ellipse cx="60" cy="60" rx="46" ry="17"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="11" fill="#FFD166"/><circle cx="106" cy="60" r="7" fill="#34D399" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="20.2" r="7" fill="#60A5FA" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="99.8" r="7" fill="#C4B5FD" stroke="#141B3D" stroke-width="2"/></symbol></defs></svg>
 <header class="top"><div class="top-inner">
-  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.6.1">BETA 1.6.1</span></h1></div>
+  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.6.2">BETA 1.6.2</span></h1></div>
   <nav class="tabs" id="tabs" aria-label="Modes"></nav>
   <div class="hbar">
     <div class="course-seg year-seg" id="yearSeg" role="group" aria-label="Year"></div>
@@ -1736,7 +1736,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 </div>
 <footer class="site-foot"><div class="foot-wrap">
   <div class="foot-inner">
-    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.6.1</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
+    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.6.2</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
     <nav class="foot-links" aria-label="Site">
       <a href="#about">About</a>
       <a href="#about" data-terms="1">Terms of Use</a>
@@ -1745,7 +1745,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
   </div>
   <div class="foot-meta">
     <span>© 2026 <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a>. All rights reserved: free for students and teachers; see the Terms of Use on the About page.</span>
-    <span class="foot-ver">Updated 04 December 2026</span>
+    <span class="foot-ver">Updated 05 December 2026</span>
   </div>
 </div></footer>
 <dialog id="termsDlg" class="terms-dlg" aria-labelledby="termsTitle"><div class="panel" style="margin:0;border:0"><div class="row"><h3 id="termsTitle" style="margin:0">Command Terms</h3><span class="spacer"></span><button class="btn sm" id="termsClose">Close</button></div><div id="termsBody"></div></div></dialog>
@@ -4340,8 +4340,10 @@ const SVG = (() => {
   function fmtTick(v) { return Math.abs(v) < 1e-9 ? '0' : (+v.toFixed(3)).toString(); }
   // Bohr diagram for an atom or ion: shells 2, 8, 8, 2 (elements 1–20)
   function bohr(sym, Z, N, charge = 0, opts = {}) {
-    const e = Z - charge, shells = [], cap = [2, 8, 8, 8]; let left = e;
-    for (let i = 0; i < 4 && left > 0; i++) { const k = Math.min(cap[i], left); shells.push(k); left -= k; }
+    const e = Z - charge, cap = [2, 8, 8, 8]; let shells = [], left = e;
+    if (opts.shells) { /* Beta 1.6.2 (review 09): draw the shells a student built, exactly as set (empty outer shells left off) */
+      shells = opts.shells.slice(); while (shells.length && !shells[shells.length - 1]) shells.pop();
+    } else for (let i = 0; i < 4 && left > 0; i++) { const k = Math.min(cap[i], left); shells.push(k); left -= k; }
     // ions get square brackets with the charge at the top right, so leave room for them
     const n = shells.length, R0 = 30, step = 26, br = charge ? 22 : 0, S0 = 2 * (R0 + step * n) + 30, c = S0 / 2 + br, S = S0 + 2 * br;
     let g = circle(c, c, R0 - 6, 'nuc') + (opts.hideNucleus ? text(c, c + 5, '?', 'tx') : text(c, c - 2, `${Z}p`, 'tx sm') + text(c, c + 12, `${N}n`, 'tx sm'));
@@ -4350,8 +4352,8 @@ const SVG = (() => {
       g += circle(c, c, r, out ? 'shell shell-out' : 'shell');
       for (let j = 0; j < k; j++) {
         // pairs at 12, 3, 6 and 9 o'clock; a lone electron sits centred in its slot
-        const lone = i > 0 && j % 2 === 0 && j === k - 1;
-        const ang = -Math.PI / 2 + (i === 0 ? j * Math.PI : (Math.floor(j / 2) * Math.PI / 2 + (lone ? 0 : j % 2 ? 0.28 : -0.28)));
+        const lone = (i > 0 || k > 2) && j % 2 === 0 && j === k - 1;
+        const ang = -Math.PI / 2 + (i === 0 && k <= 2 ? j * Math.PI : (Math.floor(j / 2) * Math.PI / 2 + (lone ? 0 : j % 2 ? 0.28 : -0.28)));
         g += circle(c + r * Math.cos(ang), c + r * Math.sin(ang), 4.2, out ? 'el el-out' : 'el');
       }
     });
@@ -10818,7 +10820,7 @@ const GAMES = (() => {
       if (r.kind === 'build') {
         const shells = r.shells.map((n, i) => `<div class="dd-shell"><span class="small muted">Shell ${i + 1}</span><div class="bi-step"><button type="button" class="btn sm" data-dds="${i}" data-d="1" aria-label="More electrons in shell ${i + 1}" ${r.done ? 'disabled' : ''}>▲</button><b class="num">${n}</b><button type="button" class="btn sm" data-dds="${i}" data-d="-1" aria-label="Fewer electrons in shell ${i + 1}" ${r.done ? 'disabled' : ''}>▼</button></div></div>`).join('');
         const shown = r.shells.reduce((a, n) => a + n, 0);
-        return top + `<div class="scenario">${r.q}</div><div class="dd-build"><div class="figure">${SVG.bohr(r.e.sym, r.e.Z, r.e.A - r.e.Z, r.e.Z - shown)}</div><div><div class="dd-shells">${shells}</div><p class="small muted">Electrons placed: ${shown} of ${r.e.Z}</p>${r.done ? verdict : '<button class="btn primary" id="ddCheck">Check</button>'}</div></div>`;
+        return top + `<div class="scenario">${r.q}</div><div class="dd-build"><div class="figure">${SVG.bohr(r.e.sym, r.e.Z, r.e.A - r.e.Z, 0, { shells: r.shells })}</div><div><div class="dd-shells">${shells}</div><p class="small muted">Electrons placed: ${shown} of ${r.e.Z}</p>${r.done ? verdict : '<button class="btn primary" id="ddCheck">Check</button>'}</div></div>`;
       }
       if (r.kind === 'dc') {
         return top + `<div class="scenario">${r.q} <span class="muted small">(dots and crosses show electrons from different atoms)</span></div><div class="figure">${r.fig}</div>
@@ -10943,7 +10945,7 @@ const GAMES = (() => {
       const shown = r.shells.reduce((a, b) => a + b, 0);
       const steppers = r.shells.map((n, i) => `<div class="dd-shell"><span class="small muted">Shell ${i + 1}</span><div class="bi-step"><button type="button" class="btn sm" data-bld="${i}" data-d="1" aria-label="More electrons in shell ${i + 1}" ${r.done ? 'disabled' : ''}>▲</button><b class="num">${n}</b><button type="button" class="btn sm" data-bld="${i}" data-d="-1" aria-label="Fewer electrons in shell ${i + 1}" ${r.done ? 'disabled' : ''}>▼</button></div></div>`).join('');
       return top + `<div class="scenario">This is the Lewis diagram of an element in <b>period ${e.per}</b>. Build its <b>Bohr diagram</b>: set the number of electrons in each shell.</div>
-        <div class="bl-pair"><div class="bl-build">${lewisSides(e.sym, blSpread(ddValence(e)), false)}</div><div class="bl-arrow" aria-hidden="true">→</div><div class="figure">${SVG.bohr(e.sym, e.Z, e.A - e.Z, e.Z - shown)}</div></div>
+        <div class="bl-pair"><div class="bl-build">${lewisSides(e.sym, blSpread(ddValence(e)), false)}</div><div class="bl-arrow" aria-hidden="true">→</div><div class="figure">${SVG.bohr(e.sym, e.Z, e.A - e.Z, 0, { shells: r.shells, hideNucleus: !r.done })}</div></div>
         <div class="dd-shells">${steppers}</div><p class="small muted">Electrons placed: ${shown}. Use the Periodic Table if you need to.</p>
         ${r.done ? verdict : `<div class="row"><button class="btn primary" id="blCheck" ${shown ? '' : 'disabled'}>Check</button></div>`}`;
     },
@@ -11668,10 +11670,11 @@ const SKILLS = (() => {
         why: `Start counting at the first non-zero digit, keep ${n} digits, then round. Big numbers keep their size with zeros (e.g. 45678 → 46000 to 2 s.f.); small numbers keep any zero that is significant (0.01204 → 0.0120 to 3 s.f.).` });
     }
     // calculation: answer to the fewest s.f. in the data
-    const a = +(R.int(10, 99) / 10).toFixed(1), b = +(R.int(100, 999) / 100).toFixed(2), r = a * b;
-    return out({ stem: `<p>A student calculates ${a} × ${b} (from measured data). To how many significant figures should the answer be given, and what is it?</p>`,
+    /* Beta 1.6.2 (review 09): keep trailing zeros (4.0, 3.50), which are significant */
+    const as = (R.int(10, 99) / 10).toFixed(1), bs = (R.int(100, 999) / 100).toFixed(2), a = +as, b = +bs, r = a * b;
+    return out({ stem: `<p>A student calculates ${as} × ${bs} (from measured data). To how many significant figures should the answer be given, and what is it?</p>`,
       ...mc(R, `2 s.f.: ${sfStr(r, 2)}`, [`3 s.f.: ${sfStr(r, 3)}`, `${String(+r.toFixed(4))} (all the digits)`, `1 s.f.: ${sfStr(r, 1)}`]),
-      why: `For × and ÷, give the answer to the fewest significant figures in the data: ${a} has 2 s.f. and ${b} has 3, so 2 s.f.` });
+      why: `For × and ÷, give the answer to the fewest significant figures in the data: ${as} has 2 s.f. and ${bs} has 3, so 2 s.f.` });
   }
 
 
@@ -11917,7 +11920,7 @@ const SKILL_NOTES = [
    Rail, practice sheet, markscheme ticks, spaced-repetition recall, notes panels, stats tabs and backup code. Organised for MYP: years → units → subtopics, Criterion A strands and level bands. */
 (function () {
   'use strict';
-  const VERSION = '1.6.1', BUILT = '04 December 2026';
+  const VERSION = '1.6.2', BUILT = '05 December 2026';
   const KEY = 'myp-science-lab.v1';
   const DAY = 864e5;
   const $ = (s, el = document) => el.querySelector(s);
@@ -11929,7 +11932,7 @@ const SKILL_NOTES = [
   const shuffle = (a) => { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = rnd(i + 1); [x[i], x[j]] = [x[j], x[i]]; } return x; };
   const newSeed = () => 1 + rnd(2e9);
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const LETTERS = 'ABCDEF';
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const { sf } = NUM;
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
@@ -13153,7 +13156,7 @@ const SKILL_NOTES = [
       listen(room('meta'), (m) => { if (!m) { gone('The host closed the game.'); return; } L.meta = m; pstate(); });
       listen(room('kicked/' + FBX.uid), (v) => { if (v) gone('The host removed you from the game.'); });
       listen(room('players'), (v) => { L.count = Object.keys(v || {}).length; dedupe(v || {}); if (L.phase === 'in') draw(); });
-      listen(room('q'), (q) => { if (q && (!L.q || L.q.n !== q.n)) { L.q = q; L.pick = null; L.sel = null; } else if (q) L.q = q; pstate(); });
+      listen(room('q'), (q) => { if (q && (!L.q || L.q.n !== q.n)) { L.q = q; L.pick = null; L.sel = null; if (!L.qSeen) { L.qSeen = true; mine(q.n); } } else if (q) L.q = q; pstate(); });
       listen(room('reveal'), (r) => { L.rev = r; if (r && r.res) L.my = r.res[FBX.uid] || null; if (r && L.q && r.n === L.q.n && L.trN !== r.n) { L.trN = r.n; if (L.my && L.my.c >= 0) { if (L.my.ok) SFX.up(L.my.k * 3); else SFX.bad(); } if (typeof TROPHY === 'object') TROPHY.liveAnswer(L); } pstate(); });
       listen(room('board'), (b) => { L.board = b || []; });
       listen(room('final'), (f) => { L.final = f; pstate(); });
@@ -13179,12 +13182,16 @@ const SKILL_NOTES = [
       else if (st === 'lobby') L.phase = 'in';
       draw();
     }
+    /* Beta 1.6.2 (review 05): after a refresh mid-question, find this phone's answer (players may read their own) so it shows as locked in */
+    async function mine(n) {
+      const L = LV; try { const a = (await FBX.F.get(R(room('answers/' + n + '/' + FBX.uid)))).val(); if (a && LV === L && L.q && L.q.n === n && L.pick == null) { L.pick = a.c; L.w = a.w || 0; pstate(); } } catch (e) { /* older rules: carry on */ }
+    }
     async function answer(i, w) {
       const L = LV; if (!L || L.phase !== 'q' || L.pick != null) return;
       if (L.meta.game === 'bp' && !w) { L.sel = i; draw(); return; } /* Boiling Point: choose an answer, then a bet */
       L.pick = i; L.w = w || 0; L.pickAt = srvNow(); L.phase = 'locked'; draw(); if (typeof SFX === 'object') SFX.unlock();
       try { await FBX.F.set(R(room('answers/' + L.q.n + '/' + FBX.uid)), { c: i, at: FBX.F.serverTimestamp(), ...(w ? { w } : {}) }); }
-      catch (e) { L.pick = null; L.phase = 'q'; toast(srvNow() > L.q.closes ? 'Too late: time was up.' : 'Your answer did not reach the game. Try again.'); draw(); }
+      catch (e) { const n = L.q.n; let had = null; try { had = (await FBX.F.get(R(room('answers/' + n + '/' + FBX.uid)))).val(); } catch (x) { /* ignore */ } if (had) { L.pick = had.c; L.w = had.w || 0; toast('Answer already locked in.'); draw(); return; } L.pick = null; L.phase = 'q'; toast(srvNow() > L.q.closes ? 'Too late: time was up.' : 'Your answer did not reach the game. Try again.'); draw(); }
     }
 
     /* ---------- screens ---------- */
@@ -14542,6 +14549,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     { v: '0.3 alpha', d: '5 November 2026', items: ['Games page grouped by unit, with Class Games for every year.', 'New unit games: Build-an-Atom and Periodic Mystery (Y9 Chemistry); Free-Body Builder, Stop in Time and suvat Sprint (Y11 Forces & Motion).', 'Blitz and Last Man Standing with class codes, using multiple-choice questions from the ticked subtopics.', 'Y9 Chemistry: a simplified Periodic Table (elements 1–20, whole-number atomic masses) on every question, in the header and in Notes.', 'Last Man Standing arena: ready screen, 3-2-1 countdown, synthesised music and sound effects, heartbeat in the last 30 seconds, Give Up and Game Over.', 'Code boxes start with their prefix (LMS-) and add capitals and dashes as you type.'] },
     { v: '0.4 alpha', d: '6 November 2026', items: ['New <b>Test</b> mode: a timed Criterion A test like the unit tests, with a section for each strand from level 1–2 to 7–8. Answers stay hidden until the end; the site marks short answers, you tick the markschemes for written answers, and each strand gets a best-fit level. Print your results, or use a TST- class code so everyone gets the same test.', 'New unit: <b>Year 11 Combustible Fuels</b> (8 subtopics, 55 question types): fuels and SDG 7, hydrocarbons, naming and isomers with drawn structural formulas, alcohols, crude oil and boiling point, combustion and balancing, enthalpy profiles and bond enthalpy, moles, energy per gram and emissions.', 'More question types matched to the unit tests: Y9 Disease (vectors, Jenner, Fleming, Ebola, bacterial growth, vaccine boosters), Y9 Chemistry (nuclear notation, particle tables, spotting Bohr-diagram errors, covalent names, evidence of chemical change, ionisation energy trends), Y11 Exchange & Transport (Boyle\'s law, the double circulation, valves, blood pressure, exercise spirometry, maximum heart rate) and Y11 Forces & Motion (crane tension, runway length, skydiver, multi-stage v–t graphs, theory vs real data).', 'Stop in Time: everyday objects in the road instead of people.', 'A <b>Data Booklet</b> button for every year in the header (and on questions that need it): the Periodic Table for Year 9 (elements 1–20), the full Periodic Table for Years 10 and 11, and the physics formula sheet for Year 11. Point at, tap or tab to any element for its details.', '<b>Hints</b> in Practice: up to three per question (a nudge, the method, then the first step). Stats shows how often you answer without hints.', 'New Year 11 Fuels games: <b>Isomer Hunt</b> and <b>Balance It!</b>', 'New Year 9 Chemistry activity: <b>Periodic People</b>. Arrange a family of secret agents into a table, build the missing one, then see the elements they stand for.', '<b>🚩 Report a Problem</b> on every question (including in Test mode), flashcard, note and the Data Booklet, and <b>💬 Send Feedback</b> in the footer: they open your teacher’s Google Form already filled in.', '<b>Pause</b> in Test mode: the timer stops and the questions are hidden until you resume. Pauses are shown with your results.', 'Online tests: show or hide the timer, and sound alerts at 30, 15 and 5 minutes left and when time is up (🔔 can be turned off).', 'Test mode is set up by your teacher: enter the TST- class code they give you. A code gives an online test, a worksheet or a test/exam to print (cover sheet, a section for each strand, the data booklet at the end), with or without the markscheme. Teachers unlock the full set-up with 🔑 Teacher access and can print a Student Copy, the Markscheme or Both.', 'The welcome card takes the colour of your year, and the revision history is grouped into collapsible stages.', 'Fixes: sorting questions always use every category; written-answer markschemes line up properly.'] },
     { v: '0.5 alpha', d: '11 November 2026', items: ['Four new units: <b>Year 9 Unit 3, Evidence of a Changing Climate</b>; <b>Year 10 Unit 1, Population & Conservation</b> and <b>Year 10 Unit 2, Solution Chemistry</b> (games for Solution Chemistry come in 0.6); <b>Year 11 Unit 4, Digestion & Metabolism</b>. Each has questions for every strand and level, notes, recall cards, hints, Test mode and printables.', '<b>Year 9 Chemistry of Industry</b> now matches this year\'s unit: new questions on atomic radius, ionisation energy, group 1 and 17 reactivity, metal properties, relative atomic mass, Rutherford\'s experiment, atoms vs ions vs compounds, identifying elements from their properties, and choosing the correct Lewis or Bohr diagram. Equations and chemical change stay as practice-only <i>good to know</i> extras (not in tests). New games: <b>Bohr ↔ Lewis</b> and <b>Give or Share?</b>', 'New <b>Skills 🧰</b> section for lab and report skills (Criterion C): <b>Tables & Averages</b>, <b>Graphing</b>, <b>Evaluate It</b> and <b>Rounding & Sig Figs</b>, arranged by criterion A to D. Endless questions with new values, pitched at your year, with a running score, streaks and Stats. Also <b>Command Terms</b> (Criterion A) and <b>Referencing (APA 7)</b> (Criterion D). Coming soon: Variables, Hypothesis Builder, Measure It and Lab Safety.', 'New <b>Solar Atom</b> logo, with <b>M</b>, <b>Y</b> and <b>P</b> in the Year 9, 10 and 11 colours.', '<b>Science Skills</b> in Notes: how-to advice for Criteria B, C and D at your year level (variables, hypotheses, methods, measuring, tables, averages, % change/error/difference, rounding and significant figures, graphing, conclusions, evaluating, APA 7 referencing, judging sources and writing about impacts), with links to the matching Skills drills. Turn it on or off in the panel.', 'Games page: every section stays open, with smaller cards and a bar at the top to jump to Class Games or any unit.', 'For now the site shows <b>Units 1 and 2</b> in every year while they are refined; Units 3 and 4 come back in later builds.', 'New games: <b>Weather or Climate?</b> (Y9), <b>Oh Deer!</b> (Y10), <b>Digest It!</b> (Y11), and three Year 9 Chemistry games: <b>Element, Molecule or Compound?</b>, <b>Diagram Detective</b> (Bohr, Lewis and dot-and-cross diagrams) and <b>Ionic Matchmaker</b>.', '<b>Periodic People</b>: elements 1–20, 1, 2 or 3 missing characters, optional hints, and a new caterpillar theme.', 'Timed games: choose 3, 5 or 10 minutes, or your own time. suvat Sprint keeps the chosen equation on screen.', 'Test mode: about a quarter of the questions are kept for tests only, and tests use their own versions of the fact questions, so tests always include questions you have not practised.', 'New questions: fields and pressure (Y11 Forces & Motion); chemical and physical change, and forces between molecules (Y9 Chemistry).', 'Free-body diagrams show the ground when there is a normal force, and labels are never cut off. Speeds are in m s<sup>−1</sup>; km h<sup>−1</sup> appears only in an optional "good to know" question.', 'Notes: <b>More Help</b> links (videos, simulations and readings from the class slides) and <b>Print/PDF</b>; notes now start straight with the subtopics.', 'One <b>Data Booklet & Command Terms</b> button in the header. A clearer <b>All Games</b> button; the Games tab also returns to the list of games.', 'All codes now start with <b>MYP-</b>. Year 10 is blue.', 'Test Mode: <b>Online</b> or <b>Printable</b> codes; teachers choose whether to use test-only questions, results printing, retakes, the cover sheet and answer space; a pace bar with alert lines, Sound on/off and a Pace timer switch.', 'Last Man Standing: the starting time is locked into the code.'] },
+    { v: '1.6.2 beta', d: '5 December 2026', items: ['<b>Fixes from the games reviews</b>: the Bohr building games now draw the shells exactly as you fill them, and Bohr ↔ Lewis hides the nucleus until you check.', 'Significant figures questions keep trailing zeros (4.0 has 2 s.f.).', 'Questions with more than six choices now letter them all.', 'Live games: a phone that reloads during a question keeps its answer.'] },
     { v: '1.6.1 beta', d: '4 December 2026', items: ['<b>Fixes from the content reviews</b>: corrected answers, hints and choices in Year 9, 10 and 11 questions (for example peak flow, snowshoes, planets, transmission routes, isotopes and percentage error).', 'Coughs and sneezes at close range now count as <b>direct</b> transmission everywhere in Year 9 Disease.', 'Percentage error is always positive: |estimate − actual| ÷ actual × 100.', 'Hints no longer give away the answer, and a blank free-body diagram scores 0.', 'Answers in scientific notation such as 3.2e5 are now read correctly.', 'Your progress is kept when the site is open in two tabs.'] },
     { v: '1.6 beta', d: '3 December 2026', items: ['<b>A new Games page</b>: four big game cards with moving pictures, a <b>Live</b> bar to join or host a class game, and your trophies on a gold Achievements card.', '<b>Catalyst 🧪 solo</b>: the class quiz show, now on your own too, with a timer, streaks and a review at the end.', '<b>Boiling Point 🌡️ Head to Head</b>: two players on one computer take turns to answer and bet, then see both answers together. Hottest wins.', '<b>Live games</b>: hosts can now run <b>Boiling Point</b> (bets and temperatures for the whole class, with the Boil Over at the end) and <b>Last Atom Standing</b> (everyone plays the same questions on their own clock; the main screen shows who is still standing), as well as Catalyst.', '<b>Live trophies 🏆</b>, and sound effects in every game, with an on/off switch.', 'The Activities tab has a new icon 🧩.'] },
     { v: '1.5 beta', d: '3 December 2026', items: ['<b>New class games.</b> <b>Periodic Climb 🧗</b> (it replaces Blitz): every right answer adds a proton, from hydrogen to calcium, against the clock. <b>Boiling Point 🌡️</b>: answer, then bet Warm, Hot or Scorching; start at 20 °C and reach 100 °C to boil, with a double-stakes Boil Over at the end. <b>Last Atom Standing ⚛️</b> (it was Last Man Standing): the same game and class codes, with your element.', '<b>Achievements 🏆</b> in Games: 7 trophies for every game, from bronze to platinum, with hidden ones to find.', '<b>Play as an element</b> in every game: hydrogen to neon at the start; sodium to argon after 2 finished games; potassium and calcium after 5 (or any silver trophy); ions after 8 (or any gold trophy). Reaching an element in Periodic Climb unlocks it too. Choose yours in Achievements.', 'Every mention of Mike Poirier links to his website.'] },
