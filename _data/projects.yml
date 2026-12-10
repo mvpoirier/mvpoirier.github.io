@@ -15,6 +15,20 @@
     - "Simulations and games"
   button: "Open MVPhysics Lab ↗"
 
+- name: "MVPlot"
+  group: students
+  link: "/mvplot/"
+  icon: "/images/icons/mvplot.svg"
+  short: "Graphs and data analysis for IB Physics"
+  who: "IB Physics · Graphs and data analysis"
+  about: "A free graphing and analysis app for IB Physics labs and IAs. Your data stays on your computer."
+  features:
+    - "Data tables with uncertainties"
+    - "Calculated columns with IB uncertainty rules"
+    - "Graphs with error bars"
+    - "Best-fit, steepest and shallowest lines"
+  button: "Open MVPlot ↗"
+
 - name: "MYPoirier Science Lab"
   group: students
   link: "/science-lab/"
