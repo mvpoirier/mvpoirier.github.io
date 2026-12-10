@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MVPlot</title>
+<meta name="claude:search" content="MVPlot is a graphing and data analysis app for IB Physics lab work. Students type or paste data into a table with uncertainties, add calculated columns, and plot graphs with error bars, best-fit, steepest and shallowest lines. A free alternative to lab graphing software for the Internal Assessment.">
 <meta name="description" content="MVPlot: a free graphing and analysis app for IB Physics. Data tables with uncertainties, calculated columns, graphs with error bars and linear fits.">
 <meta name="theme-color" content="#2563EB">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><rect x='1' y='1' width='24' height='24' rx='6' fill='%232563EB'/><path d='M6 19 L11 12 L15 15 L20 7' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -213,6 +214,7 @@ div.wide { margin-bottom: 8px; }
     <button id="btn-open" title="Open an .mvplot or CSV file (Ctrl/⌘ O)">Open</button>
     <button id="btn-save" title="Save an .mvplot file (Ctrl/⌘ S)">Save</button>
     <button id="btn-export" class="primary" data-menu>Export ▾</button>
+    <button id="btn-install" hidden title="Install MVPlot as an app on this computer">Install App</button>
     <button id="btn-about" class="ghost" title="About MVPlot" aria-label="About MVPlot">?</button>
   </div>
   <input type="file" id="file-in" accept=".mvplot,.json,.csv,.tsv,.txt" hidden>
@@ -1080,11 +1082,28 @@ const Files = (() => {
 
   const safeName = (t) => (String(t || 'Untitled').replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Untitled').slice(0, 80);
 
-  function download(name, blob) {
+  // Inside a Claude artifact the page may not start downloads itself: it asks the artifact's
+  // "downloads" capability instead (which allows .json, not .mvplot). Everywhere else: a normal download.
+  let capVal, capP = null;
+  function cap() {
+    if (!capP) capP = window.claude && typeof window.claude.use === 'function'
+      ? window.claude.use('downloads').then(v => { capVal = v || null; }, () => { capVal = null; })
+      : Promise.resolve().then(() => { capVal = null; });
+    return capP;
+  }
+  // true when the file was handed over, false when the student said no
+  async function download(name, blob) {
+    cap();
+    if (capVal === undefined) await Promise.race([capP, new Promise(r => setTimeout(r, 3000))]);
+    if (capVal) {
+      try { await capVal.save({ filename: /\.mvplot$/.test(name) ? `${name}.json` : name, data: blob }); return true; }
+      catch (e) { if (e && e.code === 'declined') return false; throw new Error('The file could not be saved here. Try MVPlot from mvpoirier.github.io/mvplot/ instead.'); }
+    }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return true;
   }
 
   // ---------- CSV ----------
@@ -1189,7 +1208,7 @@ const Files = (() => {
   function autosave(doc, name) { try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({ doc, name, t: Date.now() })); return true; } catch (e) { return false; } }
   function restore() { try { const s = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || 'null'); return s && s.doc ? { doc: Model.normalise(s.doc), name: s.name || '' } : null; } catch (e) { return null; } }
 
-  return { toJSON, fromJSON, toCSV, fromCSV, splitRows, parseHead, isNumCell, download, safeName, svgText, png, autosave, restore };
+  return { cap, toJSON, fromJSON, toCSV, fromCSV, splitRows, parseHead, isNumCell, download, safeName, svgText, png, autosave, restore };
 })();
 
 // ===== 70-app.js =====
@@ -1543,8 +1562,8 @@ const App = (() => {
         return saved(fileHandle.name);
       } catch (e) { if (e && e.name === 'AbortError') return; fileHandle = null; }
     }
-    Files.download(name, new Blob([text], { type: 'application/json' }));
-    saved(name);
+    try { if (await Files.download(name, new Blob([text], { type: 'application/json' }))) saved(name); }
+    catch (e) { toast(e.message, true); }
   }
   function saved(name) { fileName = name; dirty = false; status = `${name} · saved`; Files.autosave(doc, fileName); renderHeader(); toast(`Saved ${name}.`); }
 
@@ -1565,8 +1584,10 @@ const App = (() => {
   async function exportGraph(kind) {
     const g = G(), an = Graph.analyse(doc, C, g), out = Graph.svg(doc, an, g, doc.active, { layout: 1, print: true });
     const name = `${Files.safeName(doc.title)} - ${graphTitle(g, doc.active).replace(/^Graph \d+: /, '')}`;
-    if (kind === 'svg') return Files.download(`${Files.safeName(name)}.svg`, new Blob([Files.svgText(out.svg)], { type: 'image/svg+xml' }));
-    try { const b = await Files.png(out.svg, out.W, out.H, 3); Files.download(`${Files.safeName(name)}.png`, b); } catch (e) { toast(e.message, true); }
+    try {
+      if (kind === 'svg') return await Files.download(`${Files.safeName(name)}.svg`, new Blob([Files.svgText(out.svg)], { type: 'image/svg+xml' }));
+      const b = await Files.png(out.svg, out.W, out.H, 3); await Files.download(`${Files.safeName(name)}.png`, b);
+    } catch (e) { toast(e.message, true); }
   }
 
   async function newDoc(example) {
@@ -1640,11 +1661,12 @@ const App = (() => {
         case 'btn-open': return $('#file-in').click();
         case 'btn-save': return save();
         case 'btn-export': return menu(b, [
-          { label: 'Data as CSV (for spreadsheets)', act: () => Files.download(`${Files.safeName(doc.title)}.csv`, new Blob([Files.toCSV(doc, C)], { type: 'text/csv' })) },
+          { label: 'Data as CSV (for spreadsheets)', act: () => Files.download(`${Files.safeName(doc.title)}.csv`, new Blob([Files.toCSV(doc, C)], { type: 'text/csv' })).catch(e => toast(e.message, true)) },
           { label: 'Graph as PNG picture', act: () => exportGraph('png') },
           { label: 'Graph as SVG picture', act: () => exportGraph('svg') }]);
         case 'load-example': return newDoc(true);
         case 'btn-about': $('#about').hidden = false; return;
+        case 'btn-install': if (desktopCap) desktopCap.install.request().catch(() => toast('MVPlot could not be installed here.', true)); return;
         case 'about-close': $('#about').hidden = true; return;
       }
     });
@@ -1703,7 +1725,18 @@ const App = (() => {
     window.addEventListener('beforeunload', () => { Files.autosave(doc, fileName); });
   }
 
+  // inside a Claude artifact: offer to install MVPlot as a desktop app, where the Claude app allows it
+  let desktopCap = null;
+  function checkInstall() {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    window.claude.use('desktop').then(async d => {
+      if (!d || !d.install) return;
+      try { if (await d.install.state() === 'available') { desktopCap = d; $('#btn-install').hidden = false; } } catch (e) { /* not offered here */ }
+    }, () => {});
+  }
+
   function start() {
+    Files.cap(); checkInstall();
     const r = Files.restore();
     wire();
     if (r) { load(r.doc, r.name, null); status = r.name ? `${r.name} · restored from this browser` : (hasData() ? 'Restored from this browser' : ''); renderHeader(); }
