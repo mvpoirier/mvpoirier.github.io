@@ -11,6 +11,7 @@ Every AI agent working in this repo reads this file first, whatever model or too
 | `physics-lab/`, `mvphysics/` (redirect) | MVPhysics Lab (private repo `mvphysics-lab`) |
 | `science-lab/` | MYPoirier Science Lab (private repo `science-lab`) |
 | `mvplanner/` | MVPlanner (`mvplanner` repo) |
+| `mvplot/` | MVPlot (private repo `mvplot`) |
 | Everything else: `_config.yml`, `_layouts/`, `_includes/`, `_data/`, `_posts/`, `assets/`, root pages, `images/`, `media/`, `404.md`, `CNAME`, `Gemfile` | The website itself |
 
 A top-level folder not in this table: ask Mike who owns it before touching it.
