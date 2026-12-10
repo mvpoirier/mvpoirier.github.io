@@ -6,6 +6,7 @@ My website at <https://mvpoirier.github.io/>: physics and coding resources for s
 - **Home:** a short intro, my current projects and links to everything else.
 - **Projects** (`/projects/`): my apps and tools, each released from its own repo:
   - [MVPhysics Lab](https://mvpoirier.github.io/physics-lab/): IB DP Physics revision.
+  - [MVPlot](https://mvpoirier.github.io/mvplot/): graphs and data analysis for IB Physics labs and IAs.
   - [MYPoirier Science Lab](https://mvpoirier.github.io/science-lab/): MYP Science Criterion A revision.
   - [MVPlanner](https://mvpoirier.github.io/mvplanner/): a timetable and lesson planner for teachers.
   - [Espanso Helper](https://mvpoirier.github.io/espanso-helper/): organise and edit Espanso comment banks.
@@ -24,7 +25,7 @@ Plain HTML, CSS and a little JavaScript with my own design (no theme), put toget
   - `_data/projects.yml`: the apps on the home page and /projects/.
 - **Shared pieces** in `_includes/`: `icon.html` (line icons by name), `social.html` (GitHub, YouTube, LinkedIn, Email), `page-head.html` and `prose.html`.
 - **Blog posts** are Markdown files in `_posts/`. Maths works on a post with `math: true` (MathJax 3).
-- **Apps** (`physics-lab/`, `science-lab/`, `mvplanner/`) are built elsewhere and only copied here; Jekyll leaves them untouched. See [AGENTS.md](AGENTS.md).
+- **Apps** (`physics-lab/`, `science-lab/`, `mvplanner/`, `mvplot/`) are built elsewhere and only copied here; Jekyll leaves them untouched. See [AGENTS.md](AGENTS.md).
 
 To preview locally: `bundle install`, then `bundle exec jekyll serve` and open <http://localhost:4000>.
 
