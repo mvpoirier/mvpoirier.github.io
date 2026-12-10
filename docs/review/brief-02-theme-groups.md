@@ -21,7 +21,7 @@ On 4 Dec 2026 the site got a dark mode toggle (top right of every page) and the 
 2. **Remembering:** the choice should survive a reload and moving to another page, with no flash of the wrong theme while loading. With nothing saved (clear local storage), the site should follow the device setting; try both device settings.
 3. **Keyboard and screen readers:** reach the toggle with Tab, press it with Enter and Space, and check the focus ring is visible in both themes. Note what a screen reader would announce (from the button's name and state).
 4. **Contrast:** check text, links, buttons and card text meet WCAG AA contrast in both themes (a browser contrast checker or dev tools is fine). List any that fail, with the colours.
-5. **Groups:** on Home and Projects, check the For Students apps (MVPhysics Lab, MYPoirier Science Lab), the For Teachers apps (MVPlanner, Espanso Helper, MVP Feedback) and the Other section (Sims & Sketches) show correctly at all three sizes, with working links, matching icons and a sensible reading order (headings in order, no empty groups).
+5. **Groups:** on Home and Projects, check the For Students apps (MVPlot, MVPhysics Lab, MYPoirier Science Lab; MVPlot was added on 10 Dec 2026), the For Teachers apps (MVPlanner, Espanso Helper, MVP Feedback) and the Other section (Sims & Sketches) show correctly at all three sizes, with working links, matching icons and a sensible reading order (headings in order, no empty groups).
 6. Check the browser console on each page for errors.
 
 ## Out of Scope
