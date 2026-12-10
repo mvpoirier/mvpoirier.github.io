@@ -9,3 +9,4 @@ One line per finished Claude thread or session in this repo, newest at the botto
 | Date | Thread | Model | Effort | Cost (USD) | Weekly limit |
 |---|---|---|---|---|---|
 | 2026-12-08 | Check the website review queue | Claude Opus 5.5 | Low | not shown to the session | ok |
+| 2026-12-10 | Add MVPlot to Projects page | Claude Opus 5.5 | Low | not shown to the session | ok |
