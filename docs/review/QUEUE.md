@@ -8,4 +8,4 @@ The builder writes the briefs and adds rows here. Reviewers take the next Open b
 |---|---|---|---|---|---|---|
 | 01 | `brief-01-site-check.md`: check the home page and every app still load and link correctly after this week's app releases | Checked (PR #19) | needs a browser | Low | Neon Low · Sonnet 5.5 Low | Gemini. All pages and apps pass; 1 Idea (card heading level). Live 404 check needs Mike. |
 | 02 | `brief-02-theme-groups.md`: check the dark mode toggle (all pages, both themes, keyboard, contrast) and the For Students / For Teachers groups on Home and Projects | Open | needs a browser | Medium | Neon Medium · Sonnet 5.5 Medium | |
-| 03 | `brief-03-proofread.md`: proofread public pages and blog posts (spelling, Title Case, out-of-date app descriptions) | In progress (Gemini) | any | Medium | Neon Medium · Sonnet 5.5 Medium | |
+| 03 | `brief-03-proofread.md`: proofread public pages and blog posts (spelling, Title Case, out-of-date app descriptions) | Done (PR #33) | any | Medium | Neon Medium · Sonnet 5.5 Medium | |
