@@ -2,7 +2,7 @@
 # Each section: title, icon (a name from _includes/icon.html), optional flag, and cards.
 # Each card: title, note (the small grey line), link, and either icon (a name) or badge (1 to 3 letters).
 
-- title: "My resources"
+- title: "My Resources"
   icon: star
   cards:
     - title: "DP Physics Archive"
@@ -25,12 +25,12 @@
       note: "Quizlet flashcards"
       link: "https://quizlet.com/kr/308164418/dp-command-terms-flash-cards/"
       icon: cards
-    - title: "DP Physics vocabulary (FE2016)"
+    - title: "DP Physics Vocabulary (FE2016)"
       note: "Quizlet sets"
       link: "https://quizlet.com/mvpoirier/folders/dp-physics/sets"
       icon: cards
 
-- title: "Favourite websites"
+- title: "Favourite Websites"
   icon: globe
   cards:
     - title: "Surendranath HTML5 Applets"
@@ -70,10 +70,10 @@
       link: "https://apod.nasa.gov/apod/astropix.html"
       badge: "A"
 
-- title: "YouTube channels"
+- title: "YouTube Channels"
   icon: play
   cards:
-    - title: "Chris Donner"
+    - title: "Chris Doner"
       note: "DP Physics FE2025"
       link: "https://www.youtube.com/@donerphysics/playlists"
       badge: "C"
@@ -129,7 +129,7 @@
       note: "Digital whiteboard"
       link: "https://www.goodnotes.com/"
       badge: "G"
-    - title: "My old physics bookmarks"
+    - title: "My Old Physics Bookmarks"
       note: "Archive from April 2020"
       link: "/media/physics_bookmarks.html"
       icon: bookmark
