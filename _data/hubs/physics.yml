@@ -21,6 +21,10 @@
       note: "Revision for DP Physics"
       link: "/physics-lab/"
       icon: atom
+    - title: "MVPlot"
+      note: "Graphs and data analysis for IB labs"
+      link: "/mvplot/"
+      icon: wave
     - title: "DP Command Terms"
       note: "Quizlet flashcards"
       link: "https://quizlet.com/kr/308164418/dp-command-terms-flash-cards/"
