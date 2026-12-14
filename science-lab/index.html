@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   MYPoirier Science Lab: MYP Science Criterion A revision (Years 9-11, MYP 3-5)
-  Version: 1.6.9 · Built: 09 December 2026
+  Version: 1.6.10 · Built: 14 December 2026
   Author: Mike Poirier (https://mvpoirier.github.io/), developed with Claude by Anthropic
   Terms: © 2026 Mike Poirier. All rights reserved. Free for students and teachers for their own study and classroom teaching; any other copying, hosting, adapting or commercial or tutoring use needs written permission.
   Site: https://mvpoirier.github.io/science-lab/
@@ -1146,7 +1146,7 @@ details.hist-stage > ol.history { margin-top: 12px; }
 @media print {
   .print-only { display: block !important; }
   .doc-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 8pt; color: #555; }
-  @page { @bottom-left { content: "MYPoirier Science Lab · 1.6.9 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
+  @page { @bottom-left { content: "MYPoirier Science Lab · 1.6.10 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
 }
 #termsInfo, #creditsInfo { scroll-margin-top: 84px; }
 
@@ -1733,7 +1733,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logoMark" viewBox="0 0 120 120"><rect x="2" y="2" width="116" height="116" rx="28" fill="#141B3D" stroke="#2A3366" stroke-width="2"/><circle cx="22" cy="24" r="1.5" fill="#FFFFFF"/><circle cx="100" cy="26" r="1.5" fill="#AEB6D9"/><circle cx="98" cy="98" r="1.5" fill="#FFFFFF"/><circle cx="60" cy="104" r="1.2" fill="#AEB6D9"/><g fill="none" stroke="#C9D0EE" stroke-width="3"><ellipse cx="60" cy="60" rx="46" ry="17"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="11" fill="#FFD166"/><circle cx="106" cy="60" r="7" fill="#34D399" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="20.2" r="7" fill="#60A5FA" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="99.8" r="7" fill="#C4B5FD" stroke="#141B3D" stroke-width="2"/></symbol></defs></svg>
 <header class="top"><div class="top-inner">
-  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.6.9">BETA 1.6.9</span></h1></div>
+  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.6.10">BETA 1.6.10</span></h1></div>
   <nav class="tabs" id="tabs" aria-label="Modes"></nav>
   <div class="hbar">
     <div class="course-seg year-seg" id="yearSeg" role="group" aria-label="Year"></div>
@@ -1748,7 +1748,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 </div>
 <footer class="site-foot"><div class="foot-wrap">
   <div class="foot-inner">
-    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.6.9</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
+    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.6.10</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
     <nav class="foot-links" aria-label="Site">
       <a href="#about">About</a>
       <a href="#about" data-terms="1">Terms of Use</a>
@@ -1757,7 +1757,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
   </div>
   <div class="foot-meta">
     <span>© 2026 <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a>. All rights reserved: free for students and teachers; see the Terms of Use on the About page.</span>
-    <span class="foot-ver">Updated 09 December 2026</span>
+    <span class="foot-ver">Updated 14 December 2026</span>
   </div>
 </div></footer>
 <dialog id="termsDlg" class="terms-dlg" aria-labelledby="termsTitle"><div class="panel" style="margin:0;border:0"><div class="row"><h3 id="termsTitle" style="margin:0">Command Terms</h3><span class="spacer"></span><button class="btn sm" id="termsClose">Close</button></div><div id="termsBody"></div></div></dialog>
@@ -11949,7 +11949,7 @@ const SKILL_NOTES = [
    Rail, practice sheet, markscheme ticks, spaced-repetition recall, notes panels, stats tabs and backup code. Organised for MYP: years → units → subtopics, Criterion A strands and level bands. */
 (function () {
   'use strict';
-  const VERSION = '1.6.9', BUILT = '09 December 2026';
+  const VERSION = '1.6.10', BUILT = '14 December 2026';
   const KEY = 'myp-science-lab.v1';
   const DAY = 864e5;
   const $ = (s, el = document) => el.querySelector(s);
@@ -12937,7 +12937,7 @@ const SKILL_NOTES = [
     const COUNTS = [10, 15, 20], SECS = [20, 30, 45, 60], LAS_START = [3, 5, 8, 10];
     const GNAME = { cat: 'Catalyst', bp: 'Boiling Point', las: 'Last Atom Standing' }, GLOGO = { cat: 'CATALYST', bp: 'BOILING POINT', las: 'LAST ATOM STANDING' };
     const BPW = [0, 5, 10, 20], BPN = ['', 'Warm', 'Hot', 'Scorching'];
-    const gm = () => (LV && ((LV.set && LV.set.game) || (LV.meta && LV.meta.game))) || 'cat';
+    const gm = () => { const g = LV && ((LV.set && LV.set.game) || (LV.meta && LV.meta.game)); return typeof g === 'string' && Object.prototype.hasOwnProperty.call(GNAME, g) ? g : 'cat'; };
     let LV = null, FBX = null, timer = null;
     const rnd = (n) => Math.floor(Math.random() * n);
     const srvNow = () => now() + (FBX ? FBX.off : 0);
@@ -12946,11 +12946,19 @@ const SKILL_NOTES = [
        Question text and options keep only the formatting and diagram tags the question bank uses; numbers are forced to numbers. */
     const SAFE_TAGS = new Set('b i em strong u small sub sup br p div span figure figcaption ul ol li table thead tbody tr th td svg g path circle ellipse rect line polyline polygon text tspan'.split(' '));
     const SAFE_ATTR = new Set('class role aria-label aria-hidden colspan rowspan viewbox width height xmlns x y x1 x2 y1 y2 dx dy cx cy r rx ry d points transform text-anchor dominant-baseline font-size font-weight fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity preserveaspectratio style'.split(' '));
+    /* Beta 1.6.10 (review 14): inline style is not filtered by pattern any more; only a short list of harmless drawing and text
+       properties survives, with plain values (words, numbers, units, colours, var(--name)). No url(), image-set(), escapes or position. */
+    const SAFE_CSS = new Set('fill stroke stroke-width stroke-dasharray stroke-linejoin stroke-linecap opacity font-size font-weight text-align margin'.split(' '));
+    function safeStyle(v) {
+      return String(v).split(';').map(d => { const i = d.indexOf(':'); if (i < 0) return '';
+        const k = d.slice(0, i).trim().toLowerCase(), val = d.slice(i + 1).trim();
+        return SAFE_CSS.has(k) && /^[\w\s.,%#+-]*$/.test(val.replace(/var\(--[\w-]+\)/g, 'x')) ? `${k}:${val}` : ''; }).filter(Boolean).join(';');
+    }
     function safeHTML(h) {
       const t = document.createElement('template'); t.innerHTML = String(h == null ? '' : h);
       const walk = (el) => { [...el.children].forEach(c => {
         if (!SAFE_TAGS.has(c.localName)) { c.remove(); return; }
-        [...c.attributes].forEach(a => { const n = a.name.toLowerCase(); if (!SAFE_ATTR.has(n) || /url\s*\(|expression|javascript:|@import/i.test(a.value)) c.removeAttribute(a.name); });
+        [...c.attributes].forEach(a => { const n = a.name.toLowerCase(); if (!SAFE_ATTR.has(n) || /url\s*\(|expression|javascript:|@import/i.test(a.value)) c.removeAttribute(a.name); else if (n === 'style') { const st = safeStyle(a.value); if (st) c.setAttribute('style', st); else c.removeAttribute('style'); } });
         walk(c); }); };
       walk(t.content); return t.innerHTML;
     }
@@ -13284,6 +13292,7 @@ const SKILL_NOTES = [
         const m = (await FBX.F.get(R('rooms/' + code + '/meta'))).val();
         if (!m || m.expires < srvNow()) { toast('No live game with that code. Check the code on the screen.'); return false; }
         if (m.state === 'over') { toast('That game has finished.'); return false; }
+        if (typeof m.game !== 'string' || !Object.prototype.hasOwnProperty.call(GNAME, m.game)) { toast('That room is not a Science Lab game.'); return false; }
         if ((await FBX.F.get(R('rooms/' + code + '/kicked/' + FBX.uid))).val()) { toast('You were removed from that game by the host.'); return false; }
         const players = (await FBX.F.get(R('rooms/' + code + '/players'))).val() || {}, me = players[FBX.uid];
         const av = me ? me.av : (mineEls().includes(S.liveAv) ? S.liveAv : randomAv());
