@@ -26,7 +26,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0b1220; --surface: #121b2d; --ink: #e7edf6; --muted: #98a6bd; --line: #26324b;
     --grid: #162036; --accent: #93b4ff; --accent-ink: #0b1220; --spark: #f2b84b; --spark-ink: #f2b84b;
-    --g-phys: #2b5bb0; --g-skill: #178a73; --g-fun: #b8513a;
+    --g-phys: #2b5bb0; --g-skill: #127662; --g-fun: #b8513a;
     --code-str: #6fd6b8; --code-num: #f4a38f;
     color-scheme: dark;
   }
@@ -34,7 +34,7 @@
 :root[data-theme="dark"] {
     --bg: #0b1220; --surface: #121b2d; --ink: #e7edf6; --muted: #98a6bd; --line: #26324b;
   --grid: #162036; --accent: #93b4ff; --accent-ink: #0b1220; --spark: #f2b84b; --spark-ink: #f2b84b;
-  --g-phys: #2b5bb0; --g-skill: #178a73; --g-fun: #b8513a;
+  --g-phys: #2b5bb0; --g-skill: #127662; --g-fun: #b8513a;
   --code-str: #6fd6b8; --code-num: #f4a38f;
   color-scheme: dark;
 }
@@ -46,7 +46,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--spark-ink); outline-offset: 3px; border-radius: 6px; }
+a:focus-visible, button:focus-visible, pre[tabindex]:focus-visible { outline: 3px solid var(--spark-ink); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
 .wrap {
   max-width: 980px; margin-inline: auto;
@@ -169,7 +169,7 @@ section.block { padding-block: 56px 0; }
 @media (prefers-reduced-motion: reduce) { .tile:hover .cover { transform: none; } }
 .cover.skill { --g: var(--g-skill); } .cover.fun { --g: var(--g-fun); }
 .cover svg { width: 44%; height: 56%; opacity: .95; }
-.cover .code { position: absolute; left: 10px; top: 8px; font-family: var(--mono); font-size: .78rem; font-weight: 600; opacity: .9; }
+.cover .code { position: absolute; left: 10px; top: 8px; font-family: var(--mono); font-size: .78rem; font-weight: 600; }
 .cover .play {
   position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%;
   background: rgba(255,255,255,.92); color: #0f1b2d; display: grid; place-items: center; font-size: .8rem;
