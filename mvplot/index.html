@@ -199,6 +199,9 @@ div.wide { margin-bottom: 8px; }
   body { background: #fff; }
 }
 
+.eq-ctl { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
+.eq-ctl[hidden] { display: none; }
+
 </style>
 </head>
 <body>
@@ -252,6 +255,8 @@ div.wide { margin-bottom: 8px; }
         <button class="fit-btn" data-fit="none">Off</button><button class="fit-btn" data-fit="auto">Automatic</button><button class="fit-btn" data-fit="hand">By Hand</button>
       </div>
       <div id="line-btns" class="seg lines" role="group" aria-label="Lines to show"></div>
+      <span id="eq-ctl" class="eq-ctl"><span class="lbl">Equations</span>
+        <div class="seg" role="group" aria-label="Show equations"><button class="eq-btn" data-eq="hidden">Hidden</button><button class="eq-btn" data-eq="labels">Labels Only</button><button class="eq-btn" data-eq="graph">In Graph</button><button class="eq-btn" data-eq="caption">Caption</button></div></span>
       <button id="draw-lines" title="Put the three lines back where the computer would draw them">Reset Lines</button>
       <select id="fit-run" aria-label="Run to fit"></select>
       <span class="sep"></span>
@@ -265,7 +270,7 @@ div.wide { margin-bottom: 8px; }
   </section>
 </main>
 
-<footer class="foot">MVPlot Beta 1.0 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
+<footer class="foot">MVPlot Beta 1.1 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -283,7 +288,7 @@ div.wide { margin-bottom: 8px; }
     <li><b>Graphs:</b> click an axis label to choose a column, drag across the graph to fit only part of the data, and strike out points that don't belong.</li>
     <li><b>Saving:</b> Save makes an <code>.mvplot</code> file you can open again. Your work is also kept in this browser in case the tab closes.</li>
   </ul>
-  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.0.</p>
+  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.1.</p>
   <div class="btn-row end"><button id="about-close" class="primary">Close</button></div>
 </div></div>
 
@@ -566,7 +571,7 @@ const Formula = (() => {
 
 // ===== 20-model.js =====
 // ---------- the document: columns, runs, graphs; and working out every value with its uncertainty ----------
-// run colours stay clear of the line colours (orange best fit, purple steepest, teal shallowest)
+// run colours stay clear of the line colours (orange LOBF, purple Max, teal Min)
 const RUN_COLORS = ['#2563EB', '#DB2777', '#059669', '#CA8A04', '#4B5563', '#1E3A8A', '#BE123C', '#65A30D'];
 const FILE_VERSION = 1;
 
@@ -576,7 +581,7 @@ const Model = (() => {
   }
   function newRun(i) { return { id: uid(), name: `Run ${i + 1}`, note: '', color: RUN_COLORS[i % RUN_COLORS.length], rows: [] }; }
   function newGraph(x, y) {
-    return { id: uid(), x: x || null, y: y || null, fit: 'auto', hand: null, show: { best: true, max: true, min: true }, handLine: 'best', fitRun: null, range: null, view: null, origin: true, quantity: { name: '', expr: '', unit: '' } };
+    return { id: uid(), x: x || null, y: y || null, fit: 'auto', eq: 'labels', eqPos: null, hand: null, show: { best: true, max: true, min: true }, handLine: 'best', fitRun: null, range: null, view: null, origin: true, quantity: { name: '', expr: '', unit: '' } };
   }
   function newDoc() {
     const x = newColumn('x', ''), y = newColumn('y', '');
@@ -591,7 +596,7 @@ const Model = (() => {
     doc.runs = d.runs.map((r, i) => Object.assign(newRun(i), r, { rows: (r.rows || []).map(row => ({ v: Object.assign({}, row.v || {}), s: Object.assign({}, row.s || {}), off: !!row.off })) }));
     if (!doc.runs.length) doc.runs = [newRun(0)];
     doc.graphs = (d.graphs && d.graphs.length ? d.graphs : [newGraph(doc.columns[0] && doc.columns[0].id, doc.columns[1] && doc.columns[1].id)])
-      .map(g => Object.assign(newGraph(), g, { quantity: Object.assign({ name: '', expr: '', unit: '' }, g.quantity || {}), show: Object.assign({ best: true, max: true, min: true }, g.show || {}), handLine: ['best', 'max', 'min'].includes(g.handLine) ? g.handLine : 'best' }));
+      .map(g => Object.assign(newGraph(), g, { quantity: Object.assign({ name: '', expr: '', unit: '' }, g.quantity || {}), show: Object.assign({ best: true, max: true, min: true }, g.show || {}), handLine: ['best', 'max', 'min'].includes(g.handLine) ? g.handLine : 'best', eq: ['hidden', 'labels', 'graph', 'caption'].includes(g.eq) ? g.eq : 'labels', eqPos: g.eqPos && isFinite(g.eqPos.fx) && isFinite(g.eqPos.fy) ? { fx: +g.eqPos.fx, fy: +g.eqPos.fy } : null }));
     while (doc.graphs.length < 4) doc.graphs.push(newGraph(doc.graphs[0].x, doc.graphs[0].y));
     doc.layout = [1, 2, 4].includes(doc.layout) ? doc.layout : 1;
     doc.active = Math.min(Math.max(0, doc.active | 0), doc.layout - 1);
@@ -800,11 +805,11 @@ const Fit = (() => {
 
 // ===== 40-graph.js =====
 // ---------- graphs: SVG drawing, scales, and the fit results for one graph ----------
-// the three straight lines and their colours (purple and teal stand apart from orange for colour-blind students)
+// the three straight lines (line of best fit, maximum and minimum gradient) and their colours (purple and teal stand apart from orange for colour-blind students)
 const LINES = [
-  { k: 'best', name: 'Best fit', short: 'Best Fit', color: '#C2410C', dash: '', width: 2.5 },
-  { k: 'max', name: 'Steepest', short: 'Steepest', color: '#7C3AED', dash: '7 5', width: 2 },
-  { k: 'min', name: 'Shallowest', short: 'Shallowest', color: '#0891B2', dash: '3 4', width: 2 },
+  { k: 'best', name: 'LOBF', short: 'LOBF', color: '#C2410C', dash: '', width: 2.5 },
+  { k: 'max', name: 'Max', short: 'Max', color: '#7C3AED', dash: '7 5', width: 2 },
+  { k: 'min', name: 'Min', short: 'Min', color: '#0891B2', dash: '3 4', width: 2 },
 ];
 const LINE = Object.fromEntries(LINES.map(l => [l.k, l]));
 
@@ -854,6 +859,25 @@ const Graph = (() => {
     return { xc, yc, series, all, fitRun, FP, A, L, msg, S: scale(all, g) };
   }
 
+  // the equations of the three lines as text: y = (m ± Δm) x + (c ± Δc) for the line of best fit, and plain values for Max and Min
+  function equations(an, g) {
+    const { L, xc, yc } = an; if (!L || !L.best) return null;
+    const F = Fit.facts(L), par = (t) => /^\(/.test(t) ? t : `(${t})`;
+    const dpm = uncDp(F.dm), dpc = uncDp(F.dc);
+    const num = (v, dp) => dp === null ? fmt(Math.abs(v)) : fixedDp(Math.abs(v), dp);
+    const out = {};
+    for (const k of ['best', 'max', 'min']) {
+      if (!L[k]) continue;
+      const l = Fit.lineOf(L[k]), sign = l.c < 0 ? '−' : '+';
+      if (k === 'best' && isFinite(F.dm) && isFinite(F.dc) && F.dm > 0 && F.dc > 0) out[k] = `y = ${par(pm(l.m, F.dm))} x ${sign} ${par(pm(Math.abs(l.c), F.dc))}`;
+      else out[k] = `y = ${(l.m < 0 ? '−' : '') + num(l.m, dpm)} x ${sign} ${num(l.c, dpc)}`;
+    }
+    const gu = yc && xc ? umul(yc.unit, upow(xc.unit, -1)) : '', cu = yc ? yc.unit : '';
+    out.notes = [`y is ${axisTitle(yc)}, x is ${axisTitle(xc)}.`];
+    if (gu || cu) out.notes.push(`Gradient in ${gu || '(no unit)'}, intercept in ${cu || '(no unit)'}.`);
+    return out;
+  }
+
   // the SVG for graph g; o: { layout, print }
   function svg(doc, an, g, gi, o = {}) {
     const [W, H] = SIZES[o.layout || 1], { xc, yc, series, all, S, L, A } = an, print = !!o.print;
@@ -862,7 +886,7 @@ const Graph = (() => {
     const col = { ink: '#17202B', muted: '#5B6675', grid: '#EEF1F5', grid2: '#E2E6EC', axis: '#8A94A3', band: '#2563EB' };
     const lab = (c, E) => !c ? 'Choose a column' : E ? `${c.sym} / 10${sup(E)}${c.unit ? ' ' + c.unit : ''}` : axisTitle(c);
     const title = `Graph of ${yc ? axisTitle(yc) : '?'} against ${xc ? axisTitle(xc) : '?'}`;
-    let s = `<svg class="graph-svg" data-g="${gi}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}" font-family="Inter, system-ui, sans-serif" font-size="12">`;
+    let s = `<svg class="graph-svg" data-g="${gi}" viewBox="0 0 ${W} @@HT@@" width="${W}" height="@@HT@@" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}" font-family="Inter, system-ui, sans-serif" font-size="12">`;
     s += `<rect class="plot-bg" x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}" fill="#fff"/>`;
     const eps = 1e-6;
     for (let x = Math.ceil(S.x0 / (S.xs / 5) - eps) * (S.xs / 5); x <= S.x1 + S.xs * eps; x += S.xs / 5) s += `<line x1="${X(x)}" y1="${Y(S.y0)}" x2="${X(x)}" y2="${Y(S.y1)}" stroke="${col.grid}" stroke-width="0.7"/>`;
@@ -908,24 +932,58 @@ const Graph = (() => {
         for (const h of ['1', '2']) s += `<circle class="handle${on ? ' on' : ''}" data-g="${gi}" data-line="${k}" data-h="${h}" cx="${X(l['x' + h])}" cy="${Y(l['y' + h])}" r="${on ? 8 : 5}" fill="${LINE[k].color}" fill-opacity="${on ? 0.95 : 0.6}" stroke="#fff" stroke-width="2"/>`;
       }
     }
-    // legend
+    // legend (names only, "Labels Only"), equation box ("In Graph") or equation caption ("Caption")
+    const mode = g.eq || 'labels', eq = L ? equations(an, g) : null, plotW = W - M.l - M.r;
     const items = [];
-    if (L) for (const ln of LINES) {
+    if (L && mode === 'labels') for (const ln of LINES) {
       if (!L[ln.k] || (print && !show[ln.k])) continue;
-      const off = !show[ln.k];
-      items.push([ln.k === 'best' ? 84 : ln.k === 'max' ? 92 : 104, `<g class="legend-line" data-g="${gi}" data-line="${ln.k}"${off ? ' opacity="0.4"' : ''}><rect x="-4" y="-14" width="${ln.k === 'best' ? 80 : ln.k === 'max' ? 88 : 100}" height="18" fill="transparent"/><line x1="0" y1="-4" x2="22" y2="-4" stroke="${ln.color}" stroke-width="${ln.width}"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="28" y="0"${off ? ' text-decoration="line-through"' : ''}>${ln.name}</text></g>`]);
+      const off = !show[ln.k], iw = 22 + 9 + ln.name.length * 7.5 + 8;
+      items.push([iw, `<g class="legend-line" data-g="${gi}" data-line="${ln.k}"${off ? ' opacity="0.4"' : ''}><rect x="-4" y="-14" width="${iw - 4}" height="18" fill="transparent"/><line x1="0" y1="-4" x2="22" y2="-4" stroke="${ln.color}" stroke-width="${ln.width}"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="28" y="0"${off ? ' text-decoration="line-through"' : ''}>${ln.name}</text></g>`]);
     }
     const shown = series.filter(x => x.P.length);
     if (shown.length > 1) for (const { run } of shown) items.push([24 + 7 * run.name.length, `<circle cx="6" cy="-4" r="4.5" fill="${run.color}"/><text x="16" y="0">${esc(run.name)}</text>`]);
+    let legendBottom = M.t + 6;
     if (items.length) {
       const x0 = M.l + 10, maxX = W - M.r - 10, pos = [];
       let lx = x0, ly = M.t + 20, w = 0;
       for (const [iw] of items) { if (lx > x0 && lx + iw > maxX) { lx = x0; ly += 18; } pos.push([lx, ly]); lx += iw; w = Math.max(w, lx - x0); }
       s += `<rect x="${x0 - 6}" y="${M.t + 6}" width="${w + 4}" height="${ly - M.t + 4}" rx="4" fill="#fff" fill-opacity="0.85"/>`;
       items.forEach(([, it], i) => { s += `<g transform="translate(${pos[i][0]} ${pos[i][1]})" fill="${col.ink}">${it}</g>`; });
+      legendBottom = ly + 8;
+    }
+    let capH = 0;
+    const fs = W < 500 ? 11 : 12.5, cw = fs * 0.54;
+    const rows = eq ? LINES.filter(ln => L[ln.k] && (!print || show[ln.k]) && (mode !== 'caption' || show[ln.k])) : [];
+    if (eq && rows.length && mode === 'graph') {
+      // a box inside the graph that can be dragged, with a tick for each line
+      const pad = 10, nameW = 8 * 5 + 6, eqX = print ? 62 : 90, eqW = Math.max(...rows.map(ln => eq[ln.k].length)) * cw;
+      const noteW = Math.max(...eq.notes.map(t => t.length)) * 5.8;
+      const bw = Math.min(plotW - 12, Math.max(eqX + nameW - 36 + eqW + pad, noteW + 2 * pad, 140)), bh = (print ? 12 : 30) + rows.length * 24 + eq.notes.length * 14 + 8;
+      const pos = g.eqPos && isFinite(g.eqPos.fx) ? g.eqPos : null;
+      const bx = Math.max(M.l + 2, Math.min(W - M.r - bw - 2, pos ? M.l + pos.fx * plotW : M.l + 10)), by = Math.max(M.t + 2, Math.min(H - M.b - bh - 2, pos ? M.t + pos.fy * (H - M.t - M.b) : Math.max(M.t + 10, legendBottom + 2)));
+      s += `<g class="eqbox" data-g="${gi}" data-x="${bx}" data-y="${by}" data-w="${bw}" data-h="${bh}" transform="translate(${bx} ${by})" font-size="${fs}"${print ? '' : ' style="cursor:move"'}><rect width="${bw}" height="${bh}" rx="6" fill="#fff" fill-opacity="0.94" stroke="#CBD2DB"/>`;
+      if (!print) s += `<text x="10" y="18" fill="#5B6675" font-weight="700" font-size="11">LINEAR FIT</text><text x="${bw - 8}" y="18" fill="#2563EB" font-size="11" text-anchor="end">Drag to move</text>`;
+      rows.forEach((ln, i) => {
+        const y = (print ? 20 : 44) + i * 24, on = !!show[ln.k], x = print ? 10 : 30;
+        s += `<g class="legend-line" data-g="${gi}" data-line="${ln.k}"${on ? '' : ' opacity="0.45"'}>${print ? '' : `<rect x="4" y="${y - 12}" width="${bw - 8}" height="22" fill="transparent"/><rect x="10" y="${y - 6}" width="13" height="13" rx="3" fill="${on ? ln.color : '#fff'}" stroke="${ln.color}" stroke-width="1.5"/>${on ? `<path d="M13 ${y} l3 3.5 5 -7" stroke="#fff" stroke-width="1.8" fill="none"/>` : ''}`}<line x1="${x}" y1="${y - 1}" x2="${x + 22}" y2="${y - 1}" stroke="${ln.color}" stroke-width="${ln.width}"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="${x + 28}" y="${y + 4}" fill="${ln.color}" font-weight="700"${on ? '' : ' text-decoration="line-through"'}>${ln.name}</text><text x="${eqX + nameW - 36}" y="${y + 4}" fill="${col.ink}" font-weight="${ln.k === 'best' ? 600 : 500}">${esc(eq[ln.k])}</text></g>`;
+      });
+      const ny0 = (print ? 20 : 44) + rows.length * 24 - 8;
+      eq.notes.forEach((t, i) => { s += `<text x="10" y="${ny0 + 4 + i * 14}" fill="${col.muted}" font-size="10.5">${esc(t)}</text>`; });
+      s += '</g>';
+    } else if (eq && rows.length && mode === 'caption') {
+      // a strip under the graph, so it prints and exports with it
+      capH = 14 + rows.length * 20 + eq.notes.length * 14 + 6;
+      const cy = H + 4;
+      s += `<g class="eqcap"><rect x="${M.l}" y="${cy}" width="${plotW}" height="${capH - 4}" rx="6" fill="#F5F8FF" stroke="#C9D8FB"/>`;
+      rows.forEach((ln, i) => {
+        const y = cy + 20 + i * 20;
+        s += `<line x1="${M.l + 10}" y1="${y - 4}" x2="${M.l + 34}" y2="${y - 4}" stroke="${ln.color}" stroke-width="${ln.width}"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="${M.l + 42}" y="${y}" font-size="${fs}" fill="${ln.color}" font-weight="700">${ln.name}</text><text x="${M.l + 42 + 44}" y="${y}" font-size="${fs}" fill="${col.ink}" font-weight="${ln.k === 'best' ? 600 : 500}">${esc(eq[ln.k])}</text>`;
+      });
+      eq.notes.forEach((t, i) => { s += `<text x="${M.l + 10}" y="${cy + 20 + rows.length * 20 + i * 14}" fill="${col.muted}" font-size="10.5">${esc(t)}</text>`; });
+      s += '</g>';
     }
     if (!all.length && !print) s += `<text x="${(M.l + W - M.r) / 2}" y="${(M.t + H - M.b) / 2}" text-anchor="middle" fill="${col.muted}" font-size="14">${xc && yc ? 'Type or paste data into the table to plot it.' : 'Click an axis label to choose what to plot.'}</text>`;
-    return { svg: s + '</svg>', X, Y, S, W, H, M };
+    return { svg: s.replace(/@@HT@@/g, H + capH) + '</svg>', X, Y, S, W, H, M, totalH: H + capH };
   }
 
   // the gradient and intercept cards (HTML)
@@ -939,7 +997,7 @@ const Graph = (() => {
     const rangeNote = g.range ? ' · selected range' : '';
     const miss = g.fit === 'hand' ? ['best', 'max', 'min'].map(k => Fit.misses(L[k], FP)) : [0, 0, 0];
     const noBars = A && A.noBars;
-    let why = noBars ? 'No error bars, so no steepest and shallowest lines' : '± from steepest and shallowest lines';
+    let why = noBars ? 'No error bars, so no Max and Min lines' : '± from the Max and Min lines';
     if (A && !noBars && A.throughAll === false && g.fit === 'auto') why = 'No line passes through every bar: ± from the end points';
     if (g.fit === 'hand' && miss.some(Boolean)) why = `Lines miss ${Math.max(...miss)} error bar${Math.max(...miss) > 1 ? 's' : ''}: check them`;
     const gtxt = isFinite(F.dm) ? pm(F.b.m, F.dm) : fmt(F.b.m), ctxt = isFinite(F.dc) ? pm(F.b.c, F.dc) : fmt(F.b.c);
@@ -951,7 +1009,7 @@ const Graph = (() => {
       catch (e) { q = `<span class="bad">${esc(e.message)}</span>`; }
     }
     return `<div class="cards">
-      <div class="card"><div class="k">Gradient (best fit)${runNote}${rangeNote}</div><div class="v grad">${gtxt} <span class="unit">${esc(gu)}</span></div>${F.mx && F.mn ? `<div class="k lines-k"><span style="color:${LINE.max.color}">steepest ${fmt(F.mx.m)}</span> · <span style="color:${LINE.min.color}">shallowest ${fmt(F.mn.m)}</span></div>` : ''}<div class="k">${esc(why)}</div></div>
+      <div class="card"><div class="k">Gradient (LOBF)${runNote}${rangeNote}</div><div class="v grad">${gtxt} <span class="unit">${esc(gu)}</span></div>${F.mx && F.mn ? `<div class="k lines-k"><span style="color:${LINE.max.color}">Max ${fmt(F.mx.m)}</span> · <span style="color:${LINE.min.color}">Min ${fmt(F.mn.m)}</span></div>` : ''}<div class="k">${esc(why)}</div></div>
       <div class="card"><div class="k">Intercept</div><div class="v">${ctxt} <span class="unit">${esc(cu)}</span></div><div class="k">${esc(origin)}</div></div>
       <div class="card q" data-g="${doc.graphs.indexOf(g)}"><div class="k">Quantity from gradient</div>
         <div class="q-edit"><input class="q-name" placeholder="g" value="${esc(Q.name)}" aria-label="Quantity symbol"> = <input class="q-expr" placeholder="4π²/m" value="${esc(Q.expr)}" aria-label="Formula using m (gradient) and c (intercept)"> <input class="q-unit" placeholder="m s⁻²" value="${esc(Q.unit)}" aria-label="Unit"></div>
@@ -1303,11 +1361,13 @@ const App = (() => {
     $$('.layout-btn').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
     $$('.fit-btn').forEach(b => b.classList.toggle('on', b.dataset.fit === g.fit));
     $('#draw-lines').hidden = g.fit !== 'hand';
+    $('#eq-ctl').hidden = g.fit === 'none';
+    $$('.eq-btn').forEach(b => b.classList.toggle('on', b.dataset.eq === (g.eq || 'labels')));
     const lb = $('#line-btns');
     lb.hidden = g.fit === 'none';
     lb.innerHTML = Graph.LINES.map(l => {
       const on = g.show[l.k], act = g.fit === 'hand' && g.handLine === l.k && on;
-      const tip = g.fit === 'hand' ? (act ? `Moving the ${l.name.toLowerCase()} line: click to hide it` : on ? `Click to move the ${l.name.toLowerCase()} line` : `Show the ${l.name.toLowerCase()} line and move it`) : `${on ? 'Hide' : 'Show'} the ${l.name.toLowerCase()} line`;
+      const tip = g.fit === 'hand' ? (act ? `Moving the ${l.name} line: click to hide it` : on ? `Click to move the ${l.name} line` : `Show the ${l.name} line and move it`) : `${on ? 'Hide' : 'Show'} the ${l.name} line`;
       return `<button class="line-btn${on ? ' shown' : ''}${act ? ' active' : ''}" data-line="${l.k}" aria-pressed="${on}" title="${tip}" style="--lc:${l.color}"><svg width="22" height="8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="${l.color}" stroke-width="${l.width}"${l.dash ? ` stroke-dasharray="${l.dash}"` : ''}/></svg>${l.short}</button>`;
     }).join('');
     $('#strike').classList.toggle('on', strike);
@@ -1507,6 +1567,12 @@ const App = (() => {
       if (doc.graphs[gi].handLine !== t.dataset.line) { doc.graphs[gi].handLine = t.dataset.line; renderGraphs(); }
       return;
     }
+    const eb = t.closest('.eqbox');
+    if (eb) {
+      ev.preventDefault();
+      drag = { kind: 'eq', gi, el: eb, sx0: p.sx, sy0: p.sy, bx: +eb.dataset.x, by: +eb.dataset.y, moved: false };
+      return;
+    }
     const pt = t.closest('.pt');
     if (pt) {
       const ri = doc.runs.findIndex(r => r.id === pt.dataset.run), row = +pt.dataset.row;
@@ -1521,7 +1587,12 @@ const App = (() => {
     if (!drag) return;
     const p = svgPoint(drag.gi, ev); if (!p) return;
     const g = doc.graphs[drag.gi];
-    if (drag.kind === 'handle') {
+    if (drag.kind === 'eq') {
+      const o = geo[drag.gi], el = drag.el, w = +el.dataset.w, h = +el.dataset.h;
+      const nx = Math.max(o.M.l + 2, Math.min(o.W - o.M.r - w - 2, drag.bx + p.sx - drag.sx0)), ny = Math.max(o.M.t + 2, Math.min(o.H - o.M.b - h - 2, drag.by + p.sy - drag.sy0));
+      if (Math.abs(p.sx - drag.sx0) + Math.abs(p.sy - drag.sy0) > 3) drag.moved = true;
+      drag.nx = nx; drag.ny = ny; el.setAttribute('transform', `translate(${nx} ${ny})`);
+    } else if (drag.kind === 'handle') {
       g.hand[drag.line]['x' + drag.h] = p.x; g.hand[drag.line]['y' + drag.h] = p.y;
       renderGraphs();
     } else if (drag.kind === 'range') {
@@ -1537,7 +1608,11 @@ const App = (() => {
     if (!drag) return;
     const d = drag; drag = null;
     const g = doc.graphs[d.gi];
-    if (d.kind === 'handle') {
+    if (d.kind === 'eq') {
+      const o = geo[d.gi];
+      if (d.moved && d.nx !== undefined) change(() => { g.eqPos = { fx: (d.nx - o.M.l) / (o.W - o.M.l - o.M.r), fy: (d.ny - o.M.t) / (o.H - o.M.t - o.M.b) }; });
+      else renderGraphs();
+    } else if (d.kind === 'handle') {
       undoStack.push(d.before); redoStack = []; changed();
     } else if (d.kind === 'range') {
       const p = svgPoint(d.gi, ev);
@@ -1586,7 +1661,7 @@ const App = (() => {
     const name = `${Files.safeName(doc.title)} - ${graphTitle(g, doc.active).replace(/^Graph \d+: /, '')}`;
     try {
       if (kind === 'svg') return await Files.download(`${Files.safeName(name)}.svg`, new Blob([Files.svgText(out.svg)], { type: 'image/svg+xml' }));
-      const b = await Files.png(out.svg, out.W, out.H, 3); await Files.download(`${Files.safeName(name)}.png`, b);
+      const b = await Files.png(out.svg, out.W, out.totalH, 3); await Files.download(`${Files.safeName(name)}.png`, b);
     } catch (e) { toast(e.message, true); }
   }
 
@@ -1633,6 +1708,7 @@ const App = (() => {
           else g.show[k] = false;
         });
       }
+      if (b.classList.contains('eq-btn')) { const g = G(); return change(() => { g.eq = b.dataset.eq; }); }
       if (b.classList.contains('fit-btn')) {
         const f = b.dataset.fit, g = G();
         return change(() => { g.fit = f; if (f === 'hand' && !g.hand) g.hand = initHand(g); });
