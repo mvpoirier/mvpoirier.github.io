@@ -1,6 +1,6 @@
 # Idea: Show Course Labels on Home Project Cards
 
-Status: Proposed
+Status: Checked
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Home
 
@@ -18,7 +18,7 @@ Lets students and teachers match their course or job at a glance without adding 
 
 ## Claude's check
 
-(added by the builder)
+Home cards already carry the course in `short` ("Revision for IB DP Physics, SL and HL", "MYP Science practice for Years 9 to 11"), so a label would repeat it. Touches `index.html` and `projects.yml`. Suggestion: Not doing.
 
 ## Decision
 

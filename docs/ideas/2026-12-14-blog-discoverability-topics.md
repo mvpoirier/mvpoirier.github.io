@@ -1,6 +1,6 @@
 # Idea: Link the Blog in the Footer and Group Posts by Topic
 
-Status: Proposed
+Status: Checked
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Blog
 
@@ -19,7 +19,7 @@ Makes existing IA, LaTeX, and tutorial posts reachable from every page and helps
 
 ## Claude's check
 
-(added by the builder)
+Part 1 (a Blog link in the footer) is tiny, touches the shared layout `_layouts/mvp.html` (Mike's OK needed, no script). Part 2 (topic pills) needs a `topic:` field on 14 posts: more work for a rarely updated blog. Suggestion: Accept part 1 only if Mike wants the blog found; skip part 2.
 
 ## Decision
 

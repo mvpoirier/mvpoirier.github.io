@@ -1,6 +1,6 @@
 # Idea: Show Internal vs External Arrows on Hub Cards and Note Archive Dates
 
-Status: Proposed
+Status: Checked
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Physics pages
 
@@ -19,7 +19,7 @@ Prevents surprises when clicking cards into Google Drive or external sites and r
 
 ## Claude's check
 
-(added by the builder)
+Part 1 (arrows) is a small change in `_layouts/hub.html` and matches Home. Part 2 (current vs archive notes) needs Mike's facts about each Drive folder. Risk: low. Suggestion: Accept part 1, Later for part 2.
 
 ## Decision
 

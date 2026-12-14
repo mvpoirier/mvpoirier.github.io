@@ -1,6 +1,6 @@
 # Idea: Tighten the For Students Group Blurb
 
-Status: Proposed
+Status: Checked
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Home
 
@@ -22,7 +22,7 @@ Accurately covers MVPhysics Lab (practice + simulations), MVPlot (lab graphing &
 
 ## Claude's check
 
-(added by the builder)
+Fits the rules (plain, no AI/model names). Tiny: one line in `_data/project_groups.yml`. The current blurb (from #37) already names MVPlot, so the gain is small. Risk: none. Suggestion: Later, or Accept option 1 if Mike prefers it.
 
 ## Decision
 

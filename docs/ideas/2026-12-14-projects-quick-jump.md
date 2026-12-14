@@ -1,6 +1,6 @@
 # Idea: Add Quick-Jump Links on the Projects Page
 
-Status: Proposed
+Status: Checked
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Portfolio and projects
 
@@ -18,7 +18,7 @@ Saves teachers and returning visitors from scrolling past student apps on narrow
 
 ## Claude's check
 
-(added by the builder)
+Fits. Small: a row of anchor links in `projects.html` plus ids on the group headings; no scripts. Risk: low, mild clutter with only three sections. Suggestion: Later (more useful once there are more apps).
 
 ## Decision
 
