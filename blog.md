@@ -10,7 +10,7 @@ intro: "My rarely updated blog: things on education, physics, coding projects an
   <li>
     <a href="{{ post.url }}">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
-      <span class="t">{{ post.title }}</span>
+      <span class="t">{{ post.title | escape }}</span>
       <span class="s">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 150 }}</span>
     </a>
   </li>

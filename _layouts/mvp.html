@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}Mike Poirier</title>
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Mike Poirier</title>
   {%- if page.description -%}{%- assign desc = page.description -%}{%- elsif page.excerpt -%}{%- assign desc = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}{%- else -%}{%- assign desc = site.description -%}{%- endif %}
   <meta name="description" content="{{ desc | escape }}">
   {%- if page.noindex %}

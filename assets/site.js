@@ -72,6 +72,11 @@
     var frame = document.getElementById('player-frame');
     var title = document.getElementById('player-title');
     var full = document.getElementById('player-full');
+    var lastTile = null;
+    function closePlayer() {
+      player.hidden = true; frame.src = 'about:blank';
+      if (lastTile) lastTile.focus();
+    }
     document.querySelectorAll('a.tile').forEach(function (a) {
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -81,12 +86,16 @@
         frame.title = name;
         frame.src = a.getAttribute('href');
         full.href = a.getAttribute('href');
+        lastTile = a;
         player.hidden = false;
-        player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        player.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        document.getElementById('player-close').focus({ preventScroll: true });
       });
     });
-    document.getElementById('player-close').addEventListener('click', function () {
-      player.hidden = true; frame.src = 'about:blank';
+    document.getElementById('player-close').addEventListener('click', closePlayer);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !player.hidden) closePlayer();
     });
   }
 })();
