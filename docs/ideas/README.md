@@ -48,5 +48,9 @@ Evidence or reasoning.
 
 | Idea | Area | From · Date | Status |
 |---|---|---|---|
-| *(none yet)* | | | |
+| [Tighten the For Students Group Blurb](2026-12-14-students-group-blurb.md) | Home | Gemini (Antigravity) · 2026-12-14 | Proposed |
+| [Show Course Labels on Home Project Cards](2026-12-14-home-course-labels.md) | Home | Gemini (Antigravity) · 2026-12-14 | Proposed |
+| [Add Quick-Jump Links on the Projects Page](2026-12-14-projects-quick-jump.md) | Portfolio and projects | Gemini (Antigravity) · 2026-12-14 | Proposed |
+| [Link the Blog in the Footer and Group Posts by Topic](2026-12-14-blog-discoverability-topics.md) | Blog | Gemini (Antigravity) · 2026-12-14 | Proposed |
+| [Show Internal vs External Arrows on Hub Cards and Note Archive Dates](2026-12-14-hub-link-arrows-and-freshness.md) | Physics pages | Gemini (Antigravity) · 2026-12-14 | Proposed |
 
