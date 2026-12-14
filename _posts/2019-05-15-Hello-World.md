@@ -12,7 +12,7 @@ The purpose of this website is to share information with students and colleagues
 ## How This Site Works:
 This is my first blog post using [Jekyll](https://github.com/barryclark/jekyll-now), running on [GitHub Pages](https://mvpoirier.github.io/).
 
-The code is hosted on my personal GitHub repository @ <http://github.com/mvpoirier/>, and edited using [prose.io](https://prose.io).
+The code is hosted on my personal GitHub repository @ <https://github.com/mvpoirier/>, and edited using [prose.io](https://prose.io).
 
 ## Reminder to Myself:
 To add more posts: go into /_posts/ and update the Hello World markdown file. For more instructions, check out the [Jekyll Now](https://github.com/barryclark/jekyll-now) GitHub repository.

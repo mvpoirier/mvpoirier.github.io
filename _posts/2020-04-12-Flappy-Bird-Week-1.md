@@ -8,7 +8,7 @@ layout: post
 - My daily progress can be found at [github.com/mvpoirier](https://github.com/mvpoirier/Javascript/tree/master/flappyBirdClones).
 
 **Key Changes**
-- Set up `bird.js` and `sketch.js` and html wrapper for development using my [p5.js template](https://github.com/mvpoirier/Javascript/tree/master/p5-js-template) (2026 note: that folder is now called `TEMPLATE` in the same repository).
+- Set up `bird.js` and `sketch.js` and html wrapper for development using my [p5.js template](https://github.com/mvpoirier/Javascript/tree/master/TEMPLATE) (2026 note: that folder is now called `TEMPLATE` in the same repository).
 
 - Modified the Bird object's gravity and lift values (tweaking to continue):
 ```javascript

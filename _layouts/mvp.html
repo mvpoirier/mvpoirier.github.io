@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Mike Poirier</title>
-  {%- if page.description -%}{%- assign desc = page.description -%}{%- elsif page.excerpt -%}{%- assign desc = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}{%- else -%}{%- assign desc = site.description -%}{%- endif %}
+  {%- if page.description -%}{%- assign desc = page.description -%}{%- elsif page.intro -%}{%- assign desc = page.intro | strip_html | normalize_whitespace | truncate: 160 -%}{%- elsif page.excerpt -%}{%- assign desc = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}{%- else -%}{%- assign desc = site.description -%}{%- endif %}
   <meta name="description" content="{{ desc | escape }}">
   {%- if page.noindex %}
   <meta name="robots" content="noindex">
@@ -51,7 +51,7 @@
 <footer class="site">
   <div class="wrap">
     <nav class="fnav" aria-label="Footer">
-      <a href="/">Home</a><a href="/projects/">Projects</a><a href="/physics/">Physics</a><a href="/coding/">Coding</a>
+      <a href="/">Home</a><a href="/projects/">Projects</a><a href="/physics/">Physics</a><a href="/coding/">Coding</a><a href="/blog/">Blog</a>
     </nav>
     <div class="fsocial">
 {% include social.html %}
