@@ -4,11 +4,11 @@ title: Flappy Bird Clone > Week 1 Progress
 layout: post
 ---
 **Overview**
-- Based on Daniel Shiffman's [Coding Train YouTube Channel](https://www.youtube.com/user/shiffman/featured), I've been following his [Coding Challenge 31 - Flappy Bird](https://www.youtube.com/watch?v=cXgA1d_E-jY) video tutorial and [CC 31 Github Repository](https://github.com/CodingTrain/Flappy-Bird-Clone) to develop my own Flappy Bird Clone.
+- Based on Daniel Shiffman's [Coding Train YouTube Channel](https://www.youtube.com/user/shiffman/featured), I've been following his [Coding Challenge 31 - Flappy Bird](https://www.youtube.com/watch?v=cXgA1d_E-jY) video tutorial and [CC 31 GitHub Repository](https://github.com/CodingTrain/Flappy-Bird-Clone) to develop my own Flappy Bird Clone.
 - My daily progress can be found at [github.com/mvpoirier](https://github.com/mvpoirier/Javascript/tree/master/flappyBirdClones).
 
 **Key Changes**
-- Setup `bird.js` and `sketch.js` and html wrapper for development using my [p5.js template](https://github.com/mvpoirier/Javascript/tree/master/p5-js-template).
+- Set up `bird.js` and `sketch.js` and html wrapper for development using my [p5.js template](https://github.com/mvpoirier/Javascript/tree/master/p5-js-template) (2026 note: that folder is now called `TEMPLATE` in the same repository).
 
 - Modified the Bird object's gravity and lift values (tweaking to continue):
 ```javascript
@@ -25,7 +25,7 @@ if (!(this.y < 0 + this.height / 2) && !(this.y > height - this.height / 2)) {
 }
 ```
 
-- Disabled the user ability to use the spacebar to scroll the browser, *[source](https://stackoverflow.com/questions/8916620/disable-arrow-key-scrolling-in-users-browser)*:
+- Disabled the user's ability to use the spacebar to scroll the browser, *[source](https://stackoverflow.com/questions/8916620/disable-arrow-key-scrolling-in-users-browser)*:
 ```javascript
 window.addEventListener("keydown", function (e) {
     // spacebar = 32

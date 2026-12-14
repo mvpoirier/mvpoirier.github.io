@@ -1,11 +1,11 @@
 ---
 layout: post
-title: Gearing up for the DP Physics FE2025 IA
+title: Gearing Up for the DP Physics FE2025 IA
 ---
 With the [newest revision to the IB DP Physics curriculum](https://www.ibo.org/university-admission/latest-curriculum-updates/physics-updates/) now well underway (First Exams 2025), we're beginning to introduce the new Internal Assessment (IA) to our students. Below are a few resources I've developed to support the new DP Physics FE2025 IA, and hopefully can help support your classes too.
 
 ## DP Physics: Skills in the Study of Physics (SSP)
-With the removal of [Topic 1: Measurement and Uncertainties](https://drive.google.com/file/d/1XcXfXtDnE3UuL7zyR2QwfJJZTI3B6i8D/view?usp=sharing), its a new challenge for teachers to prepare students with the knowledge, concepts, and skills required to be successful on their IA. This is my attempt to fill the gap with some resources to support teaching the required *Skills in the Study of Physics* (SSP):
+With the removal of [Topic 1: Measurement and Uncertainties](https://drive.google.com/file/d/1XcXfXtDnE3UuL7zyR2QwfJJZTI3B6i8D/view?usp=sharing), it's a new challenge for teachers to prepare students with the knowledge, concepts, and skills required to be successful on their IA. This is my attempt to fill the gap with some resources to support teaching the required *Skills in the Study of Physics* (SSP):
 <iframe loading="lazy" title="Google Drive file" src="https://drive.google.com/file/d/1qACHas-aAYSp2OEeWZwuVMe_3krDs17m/preview" frameBorder="0" width="100%" height="100%" style="min-height:500px"></iframe>
 
 ## DP Physics IA: Assessment Rubric
@@ -21,11 +21,11 @@ A brief guide for students to remember the major headings/sections of the IA lab
 <iframe loading="lazy" title="Google Drive file" src="https://drive.google.com/file/d/1mqT_ftU4sTFLfd83iTjJQBedEozsoFfk/preview" frameBorder="0" width="100%" height="100%" style="min-height:400px"></iframe>
 
 ## DP Physics IA: Topic Approval Form
-My approach for students to begin brainstorming their IA ideas, usually ocurring around the 1st week of April in DP Year 1. Their topics will need to be finalized and approved before summer break.
+My approach for students to begin brainstorming their IA ideas, usually occurring around the 1st week of April in DP Year 1. Their topics will need to be finalized and approved before summer break.
 <iframe loading="lazy" title="Google Drive file" src="https://drive.google.com/file/d/1MP6TvycGrDEkD_h73gCz5FA-yRZcJPPn/preview" frameBorder="0" width="100%" height="100%" style="min-height:400px"></iframe>
 
 ## DP Physics IA: Topic/RQ Student Archive from 2016 to 2024
-A summary of successful IA submissions from former students I've taught in the past, shared to help others generate meaningful topic/RQ ideas. Its important that for my students, once they find an idea, they must convince me how their investigation will be unique & different from others.
+A summary of successful IA submissions from former students I've taught in the past, shared to help others generate meaningful topic/RQ ideas. It's important that for my students, once they find an idea, they must convince me how their investigation will be unique & different from others.
 <iframe loading="lazy" title="Google Drive file" src="https://drive.google.com/file/d/1js0pRRLGBPc40pxsKffXMl7eH1SNkehW/preview" frameBorder="0" width="100%" height="100%" style="min-height:400px"></iframe>
 
 ## Where Are We Now?

@@ -53,5 +53,5 @@ This is some standard code `System.out.println("Test");` written in-line. The CS
 
 ### What's Next?
 - Begin adding sections for education, physics, and computer science  
-- Consider the best way to host resources (Google Drive, Dropbox, Github, Wix)  
+- Consider the best way to host resources (Google Drive, Dropbox, GitHub, Wix)  
 - Provide a better layout (more width) for readability

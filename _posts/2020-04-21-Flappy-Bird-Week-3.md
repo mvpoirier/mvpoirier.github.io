@@ -6,13 +6,13 @@ layout: post
 ## Key Changes
 - Back to one player game
 - Introductory splash screen
-- Sound effects: Annoying on pupose! :-)
+- Sound effects: Annoying on purpose! :-)
 - Keeps track of current and highscore (with indicators)
 - Tweaked visual cues and transitions
 
 ## Current State
 - Play it in the browser (p5.js): [WEEK 3 Flappy Bird Clone](https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK3/index.html)
-- Source Code: [Github Repository](https://github.com/mvpoirier/Javascript/tree/master/flappyBirdClones)
+- Source Code: [GitHub Repository](https://github.com/mvpoirier/Javascript/tree/master/flappyBirdClones)
 
 <!--Added additional pixels to width and height to remove iframe scrolling -->
 <iframe loading="lazy" title="Embedded sketch" 
