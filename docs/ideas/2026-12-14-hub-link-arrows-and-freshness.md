@@ -1,6 +1,6 @@
 # Idea: Show Internal vs External Arrows on Hub Cards and Note Archive Dates
 
-Status: Checked
+Status: Accepted
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Physics pages
 
@@ -23,4 +23,4 @@ Part 1 (arrows) is a small change in `_layouts/hub.html` and matches Home. Part 
 
 ## Decision
 
-(added by Mike, via the builder)
+Accepted by Mike, 2026-12-15 (all five accepted on a card). Built only after his "go"; the footer Blog link is already live (#49).
