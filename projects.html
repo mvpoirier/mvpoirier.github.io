@@ -6,9 +6,10 @@ nav: projects
 intro: "Tools, software and web apps I'm building for students and teachers. Most run in the browser; MVP Feedback installs in Chrome."
 ---
 {%- comment -%} The app cards come from _data/projects.yml (shared with the home page). {%- endcomment %}
+    <p class="jump">Jump to: {% for g in site.data.project_groups %}<a href="#{{ g.key }}">{{ g.title }}</a> · {% endfor %}<a href="#other">Sims &amp; Sketches</a></p>
     {%- for g in site.data.project_groups %}
     {%- assign apps = site.data.projects | where: "group", g.key %}
-    <section class="hub pgsec pg-{{ g.key }}">
+    <section class="hub pgsec pg-{{ g.key }}" id="{{ g.key }}">
       <h2>{% include icon.html name=g.icon %}{{ g.title }}</h2>
       <p>{{ g.note }}</p>
       <div class="pgrid">
@@ -23,7 +24,7 @@ intro: "Tools, software and web apps I'm building for students and teachers. Mos
       </div>
     </section>
     {%- endfor %}
-    <section class="hub pgsec">
+    <section class="hub pgsec" id="other">
       <h2>{% include icon.html name="sparkle" %}Other</h2>
       <p>Simulations, sketches and other extras.</p>
       <a class="sk-banner" href="/sims-sketches/"><span class="sk-ic">{% include icon.html name="wave" %}</span><span><span class="t">Sims &amp; Sketches</span><span class="s">Older simulations, question generators and p5.js sketches, all playable in the browser</span></span><span class="arrow">→</span></a>

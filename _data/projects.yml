@@ -2,6 +2,7 @@
 # short: the one line on the home page. who, about and features: the Projects page card.
 
 - name: "MVPhysics Lab"
+  tag: "DP Physics"
   group: students
   link: "/physics-lab/"
   icon: "/images/icons/mvphysics-lab.svg"
@@ -16,6 +17,7 @@
   button: "Open MVPhysics Lab ↗"
 
 - name: "MVPlot"
+  tag: "DP Labs and IA"
   group: students
   link: "/mvplot/"
   icon: "/images/icons/mvplot.svg"
@@ -30,6 +32,7 @@
   button: "Open MVPlot ↗"
 
 - name: "MYPoirier Science Lab"
+  tag: "MYP Science"
   group: students
   link: "/science-lab/"
   icon: "/images/icons/science-lab.svg"
@@ -44,6 +47,7 @@
   button: "Open Science Lab ↗"
 
 - name: "MVPlanner"
+  tag: "Planning"
   group: teachers
   link: "/mvplanner/"
   icon: "/images/icons/mvplanner.png"
@@ -58,6 +62,7 @@
   button: "Open MVPlanner ↗"
 
 - name: "Espanso Helper"
+  tag: "Comment Banks"
   group: teachers
   link: "/espanso-helper/"
   icon: "/images/icons/espanso-helper.svg"
@@ -72,6 +77,7 @@
   button: "Open Espanso Helper ↗"
 
 - name: "MVP Feedback"
+  tag: "Chrome Marking"
   group: teachers
   link: "/mvp-feedback/"
   icon: "/images/icons/mvp-feedback.png"
