@@ -1,6 +1,6 @@
 # Idea: Show Internal vs External Arrows on Hub Cards and Note Archive Dates
 
-Status: Accepted
+Status: Accepted (part built: footer Blog link and hub arrows; archive notes and topic pills wait for Mike)
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Physics pages
 

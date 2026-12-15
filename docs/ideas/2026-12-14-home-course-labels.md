@@ -1,6 +1,6 @@
 # Idea: Show Course Labels on Home Project Cards
 
-Status: Accepted
+Status: Built (2026-12-15)
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Home
 
