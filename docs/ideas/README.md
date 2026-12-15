@@ -15,7 +15,7 @@ The builder keeps the index current whenever an idea's status changes.
 
 ```
 # Idea: <Title Case Name>
-Status: Proposed | Checked | Accepted (target version) | Built (version) | Later | Not doing
+Status: Proposed | Accepted | Accepted (target version) | Built (version) | Later | Not doing
 From: Mike | <reviewer model> | Claude · Date: YYYY-MM-DD
 Area: Home | Physics pages | Coding pages | Blog | Portfolio and projects | Layout and theme
 
@@ -48,9 +48,9 @@ Evidence or reasoning.
 
 | Idea | Area | From · Date | Status |
 |---|---|---|---|
-| [Tighten the For Students Group Blurb](2026-12-14-students-group-blurb.md) | Home | Gemini (Antigravity) · 2026-12-14 | Checked |
-| [Show Course Labels on Home Project Cards](2026-12-14-home-course-labels.md) | Home | Gemini (Antigravity) · 2026-12-14 | Checked |
-| [Add Quick-Jump Links on the Projects Page](2026-12-14-projects-quick-jump.md) | Portfolio and projects | Gemini (Antigravity) · 2026-12-14 | Checked |
-| [Link the Blog in the Footer and Group Posts by Topic](2026-12-14-blog-discoverability-topics.md) | Blog | Gemini (Antigravity) · 2026-12-14 | Checked |
-| [Show Internal vs External Arrows on Hub Cards and Note Archive Dates](2026-12-14-hub-link-arrows-and-freshness.md) | Physics pages | Gemini (Antigravity) · 2026-12-14 | Checked |
+| [Tighten the For Students Group Blurb](2026-12-14-students-group-blurb.md) | Home | Gemini (Antigravity) · 2026-12-14 | Accepted |
+| [Show Course Labels on Home Project Cards](2026-12-14-home-course-labels.md) | Home | Gemini (Antigravity) · 2026-12-14 | Accepted |
+| [Add Quick-Jump Links on the Projects Page](2026-12-14-projects-quick-jump.md) | Portfolio and projects | Gemini (Antigravity) · 2026-12-14 | Accepted |
+| [Link the Blog in the Footer and Group Posts by Topic](2026-12-14-blog-discoverability-topics.md) | Blog | Gemini (Antigravity) · 2026-12-14 | Accepted |
+| [Show Internal vs External Arrows on Hub Cards and Note Archive Dates](2026-12-14-hub-link-arrows-and-freshness.md) | Physics pages | Gemini (Antigravity) · 2026-12-14 | Accepted |
 
