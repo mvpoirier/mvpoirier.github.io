@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   MYPoirier Science Lab: MYP Science Criterion A revision (Years 9-11, MYP 3-5)
-  Version: 1.6.13 · Built: 14 December 2026
+  Version: 1.6.14 · Built: 14 December 2026
   Author: Mike Poirier (https://mvpoirier.github.io/), developed with Claude by Anthropic
   Terms: © 2026 Mike Poirier. All rights reserved. Free for students and teachers for their own study and classroom teaching; any other copying, hosting, adapting or commercial or tutoring use needs written permission.
   Site: https://mvpoirier.github.io/science-lab/
@@ -447,6 +447,8 @@ details.note[open] > summary::before { transform: rotate(90deg); }
 details.note > summary h3 { margin: 0; }
 details.note:not([open]) { padding-block: 14px; }
 .notes-ctl { margin: 4px 0 -4px; }
+@media (max-height: 500px) { .top { position: static; } .instrument { top: env(safe-area-inset-top, 0px); } } /* Beta 1.6.14 (review 18): a landscape phone gets all its height */
+@media (pointer: coarse) { .btn.sm, #yearSeg button { min-height: 36px; } } /* bigger tap targets on touch screens */
 @media (max-width: 520px) {
   .top { position: static; }
   .instrument { top: env(safe-area-inset-top, 0px); }
@@ -1146,7 +1148,7 @@ details.hist-stage > ol.history { margin-top: 12px; }
 @media print {
   .print-only { display: block !important; }
   .doc-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 8pt; color: #555; }
-  @page { @bottom-left { content: "MYPoirier Science Lab · 1.6.13 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
+  @page { @bottom-left { content: "MYPoirier Science Lab · 1.6.14 · © 2026 Mike Poirier · All rights reserved · Not for commercial or tutoring use · mvpoirier.github.io/science-lab"; font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt "IBM Plex Sans", Arial, sans-serif; color: #888; } }
 }
 #termsInfo, #creditsInfo { scroll-margin-top: 84px; }
 
@@ -1636,6 +1638,8 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 .gx-best { font-size: 13px; font-weight: 700; margin-top: auto; }
 .gx-modes { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; z-index: 1; max-width: 60%; }
 .gx-m { font: 700 11px var(--f-body, inherit); border-radius: 999px; padding: 3px 9px; background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .9); border: 1px solid rgba(255, 255, 255, .25); white-space: nowrap; cursor: pointer; }
+.gx-m { min-height: 24px; }
+@media (pointer: coarse) { .gx-m { padding: 7px 12px; font-size: 12.5px; } }
 .gx-m:hover { background: rgba(255, 255, 255, .24); }
 .gx-m:focus-visible, .gx-ach:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
 .gx-m.lv { background: rgba(224, 49, 49, .9); border-color: transparent; color: #fff; }
@@ -1733,7 +1737,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logoMark" viewBox="0 0 120 120"><rect x="2" y="2" width="116" height="116" rx="28" fill="#141B3D" stroke="#2A3366" stroke-width="2"/><circle cx="22" cy="24" r="1.5" fill="#FFFFFF"/><circle cx="100" cy="26" r="1.5" fill="#AEB6D9"/><circle cx="98" cy="98" r="1.5" fill="#FFFFFF"/><circle cx="60" cy="104" r="1.2" fill="#AEB6D9"/><g fill="none" stroke="#C9D0EE" stroke-width="3"><ellipse cx="60" cy="60" rx="46" ry="17"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="11" fill="#FFD166"/><circle cx="106" cy="60" r="7" fill="#34D399" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="20.2" r="7" fill="#60A5FA" stroke="#141B3D" stroke-width="2"/><circle cx="37" cy="99.8" r="7" fill="#C4B5FD" stroke="#141B3D" stroke-width="2"/></symbol></defs></svg>
 <header class="top"><div class="top-inner">
-  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.6.13">BETA 1.6.13</span></h1></div>
+  <div class="brand"><h1><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag" title="Beta build for testing: version 1.6.14">BETA 1.6.14</span></h1></div>
   <nav class="tabs" id="tabs" aria-label="Modes"></nav>
   <div class="hbar">
     <div class="course-seg year-seg" id="yearSeg" role="group" aria-label="Year"></div>
@@ -1748,7 +1752,7 @@ svg .lewis-sym { font-size: 34px; font-weight: 700; fill: var(--dg-ink); }
 </div>
 <footer class="site-foot"><div class="foot-wrap">
   <div class="foot-inner">
-    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.6.13</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
+    <div class="foot-brand"><div class="foot-name"><svg class="logo-mark" aria-hidden="true"><use href="#logoMark"></use></svg><b class="mvp"><span class="y9c">M</span><span class="y10c">Y</span><span class="y11c">P</span></b>oirier Science Lab <span class="beta-tag">BETA 1.6.14</span><span class="teach-wrap"><button type="button" class="offline-tag teach-tag" id="teachTag" hidden aria-haspopup="menu" aria-expanded="false" aria-controls="teachMenu" title="Teacher mode is on for this device">Teacher ▾</button><span class="teach-menu" id="teachMenu" role="menu" hidden><span class="teach-menu-note">Teacher mode is on for this device.</span><a role="menuitem" href="#test" id="teachSetup">Set Up a Test</a><button type="button" role="menuitem" id="teachLockM">Lock teacher mode</button></span></span></div></div>
     <nav class="foot-links" aria-label="Site">
       <a href="#about">About</a>
       <a href="#about" data-terms="1">Terms of Use</a>
@@ -11951,7 +11955,7 @@ const SKILL_NOTES = [
    Rail, practice sheet, markscheme ticks, spaced-repetition recall, notes panels, stats tabs and backup code. Organised for MYP: years → units → subtopics, Criterion A strands and level bands. */
 (function () {
   'use strict';
-  const VERSION = '1.6.13', BUILT = '14 December 2026';
+  const VERSION = '1.6.14', BUILT = '14 December 2026';
   const KEY = 'myp-science-lab.v1';
   const DAY = 864e5;
   const $ = (s, el = document) => el.querySelector(s);
@@ -12861,7 +12865,7 @@ const SKILL_NOTES = [
           <div class="row"><button class="btn primary" id="lmsGo">Play ⚛️</button></div></section>`;
       }
       if (G.phase === 'ready') return soundBtn() + `<section class="lms-stage"><div class="lms-skull lms-el" aria-hidden="true">${ELX.avArt(myAv())}</div><h2 class="lms-title">LAST ATOM STANDING</h2>${G.solo ? `<div class="small muted">Playing on your own</div>` : `<div class="code-str num">${G.code.str}</div>`}
-        <p class="lms-sub">Wait until everyone is in the arena.${SFX.isOn() ? ' Sound is on 🔊' : ''}</p><button class="btn primary lms-go" id="lmsReady">Everyone's Ready</button><button class="btn ghost sm" id="lmsLeave">Leave</button></section>`;
+        <p class="lms-sub">${G.solo ? 'Ready when you are.' : 'Wait until everyone is in the arena.'}${SFX.isOn() ? ' Sound is on 🔊' : ''}</p><button class="btn primary lms-go" id="lmsReady">${G.solo ? 'Start' : 'Everyone\'s Ready'}</button><button class="btn ghost sm" id="lmsLeave">Leave</button></section>`;
       if (G.phase === 'count') return soundBtn() + `<section class="lms-stage"><div class="lms-count" id="lmsCount" aria-live="assertive">${G.lastCount || ''}</div></section>`;
       if (G.phase === 'run') {
         const left = lmsGame.clock(G);
@@ -14545,7 +14549,7 @@ ${docWatermark(variant === 'ms' ? id : '')}${docFooter(msId)}</body></html>`;
     const bar = keys.length ? `<div class="row notes-ctl"><span class="muted small">${keys.length} subtopic${keys.length > 1 ? 's' : ''}</span><span class="spacer"></span><button class="btn sm" data-nall="1">Expand All</button><button class="btn sm" data-nall="0">Collapse All</button><button class="btn sm primary" id="notesPrint" data-tip="Every ticked subtopic, fully expanded, ready to print or save as a PDF">🖨️ Print/PDF</button></div><p class="small muted" id="notesStatus" aria-live="polite"></p>` : '';
     const cmd = S.settings.incCmd ? `<details class="panel note cmdnote" data-note="cmd-terms" ${NOTE_OPEN.has('cmd-terms') ? 'open' : ''}><summary><h3><span class="tid">CT</span>Command Terms</h3></summary>
       <p class="small">Every test question starts with a command term. It tells you what kind of answer earns the marks: a short answer for <b>State</b>, every step for <b>Calculate</b>, reasons for <b>Explain</b>.</p>
-      <table class="cmdtbl"><tbody>${COMMAND_TERMS.map(([t, d]) => `<tr><th>${t}</th><td>${d}</td></tr>`).join('')}</tbody></table></details>` : '';
+      <div class="tbl-wrap"><table class="cmdtbl"><tbody>${COMMAND_TERMS.map(([t, d]) => `<tr><th>${t}</th><td>${d}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     const body = units.map(u => {
       const ks = keys.filter(k => SUB[k].uid === u.id); if (!ks.length) return '';
       const C = CONTENT[u.id];
@@ -14556,7 +14560,7 @@ ${docWatermark(variant === 'ms' ? id : '')}${docFooter(msId)}</body></html>`;
           <div class="cols"><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">Key Ideas</h4><ul>${n.ideas.map(x => `<li>${x}</li>`).join('')}</ul></div>
           <div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">Common Mistakes</h4><ul class="mist">${(n.mistakes || []).map(x => `<li>${x}</li>`).join('')}</ul></div></div>
           ${n.fig ? `<div class="figure subnote-fig">${n.fig}</div>` : ''}
-          ${terms.length ? `<h4 class="note-sec">Key Terms</h4><table class="cmdtbl"><tbody>${terms.map(c => `<tr><th>${c[0]}</th><td>${c[1]}</td></tr>`).join('')}</tbody></table>` : ''}
+          ${terms.length ? `<h4 class="note-sec">Key Terms</h4><div class="tbl-wrap"><table class="cmdtbl"><tbody>${terms.map(c => `<tr><th>${c[0]}</th><td>${c[1]}</td></tr>`).join('')}</tbody></table></div>` : ''}
           ${moreHelp(u.id, s.id)}
           ${reportBox({ type: 'Problem', id: k, title: s.name, yu: unitLabel(u), where: 'Notes' })}</details>`;
       }).join('');
@@ -14644,7 +14648,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
       ${tab !== 'practice' ? '' : `<section class="panel"><h3>By Strand and Level</h3><p class="muted small">Average score in Practice. Tests mark each strand separately, so aim to be secure in all three.</p><div class="tbl-wrap"><table class="stats"><tbody>${grid}</tbody></table></div></section>
       <section class="panel"><h3>By Subtopic</h3>${subRows ? `<div class="tbl-wrap"><table class="stats"><thead><tr><th>Subtopic</th><th>Tries</th><th>Average</th><th>By strand</th><th></th></tr></thead><tbody>${subRows}</tbody></table></div>` : '<p class="muted">Answer a few questions in Practice to see your results here.</p>'}</section>`}
       ${tab !== 'skills' ? '' : (() => { const rows = SKILLS.CARDS.filter(c => !c.soon).map(c => { const st = S.skills[`${c.id}-${Y()}`]; return st && st.n ? `<tr><td>${c.icon} ${c.name}</td><td class="num">${st.n}</td><td style="min-width:140px">${accBar(st.right / st.n)}</td><td class="num">${st.best}</td></tr>` : ''; }).join(''); return `<section class="panel"><h3>Skills (Year ${Y()})</h3>${rows ? `<div class="tbl-wrap"><table class="stats"><thead><tr><th>Skill</th><th>Questions</th><th>Correct</th><th>Best streak</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="muted">Try a Skills drill to see your progress here.</p>'}</section>`; })()}
-      ${tab !== 'games' ? '' : `<section class="panel"><h3>Achievements</h3><p>🏆 <b class="num">${TROPHY.count().n}</b> of ${TROPHY.count().of} trophies · ⚗️ <b class="num">${ELX.mineEls().length}</b> characters unlocked · ${ELX.played()} games finished. See <a href="#games">Games › Achievements</a>.</p></section><section class="panel"><h3>Personal Bests</h3>${games ? `<table class="stats"><thead><tr><th>Game</th><th>Best</th><th>Plays</th></tr></thead><tbody>${games}</tbody></table>` : '<p class="muted">Play a game to see your scores here.</p>'}</section>`}
+      ${tab !== 'games' ? '' : `<section class="panel"><h3>Achievements</h3><p>🏆 <b class="num">${TROPHY.count().n}</b> of ${TROPHY.count().of} trophies · ⚗️ <b class="num">${ELX.mineEls().length}</b> characters unlocked · ${ELX.played()} games finished. See <a href="#games">Games › Achievements</a>.</p></section><section class="panel"><h3>Personal Bests</h3>${games ? `<div class="tbl-wrap"><table class="stats"><thead><tr><th>Game</th><th>Best</th><th>Plays</th></tr></thead><tbody>${games}</tbody></table></div>` : '<p class="muted">Play a game to see your scores here.</p>'}</section>`}
       ${tab !== 'recall' ? '' : `<section class="panel"><h3>Recall Health</h3><p class="small">${cards.length} of ${CARDS.length} cards started · ${mature} in long-term memory (21+ days) · ${dueNow} due now${flagged ? ` · <span class="flag">${flagged} confident error${flagged > 1 ? 's' : ''}</span>` : ''}</p></section>
       <section class="panel"><h3>Unit Mastery</h3><p class="muted small">A card counts as mastered once it is scheduled 21 or more days ahead.</p><div class="tbl-wrap"><table class="stats"><tbody>${mastery}</tbody></table></div></section>`}
       <section class="panel backup-box"><h3>Move or Back Up Your Progress</h3><p class="muted small">Progress lives in this browser only. Copy the backup code and paste it into the box on another device to continue there.</p>
@@ -14841,7 +14845,7 @@ ${docWatermark('')}${docFooter('')}</body></html>`;
     if (LIVE.hashJoin()) return;
     const v = currentView(), main = $('#main');
     if (v !== 'games') LIVE.away(); /* Beta 1.6.3 (review 05): leave Full Screen; a live game keeps running and is there when you come back */
-    if (!GVIEWS.includes(v)) stopGA(); else if (GA && !LIVE.active() && gameHome(GA.id) !== v) { GA = null; stopGA(); }
+    if (!GVIEWS.includes(v)) { stopGA(); if (typeof GA !== 'undefined' && GA && !LIVE.active()) { GA = null; ACH = false; } } else /* Beta 1.6.14 (review 18): Back from an open game shows the Games hub, not a stopped game */ if (GA && !LIVE.active() && gameHome(GA.id) !== v) { GA = null; stopGA(); }
     if (v !== 'test' && TS && TS.phase === 'run') { toast('Your test is still running: finish it before you leave Test Mode.'); location.hash = '#test'; return; }
     lmsTheme();
     if (v !== 'recall' && GM && GM.mode === 'match') stopGM();
