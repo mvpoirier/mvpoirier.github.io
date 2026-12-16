@@ -1,6 +1,6 @@
 {
  "v": 2,
- "updated": "2026-12-09T04:59:12Z",
+ "updated": "2026-12-16T04:31:37Z",
  "settings": {
   "banner": {
    "text": "",
@@ -8,8 +8,8 @@
   },
   "reserve": {
    "floor1A": 3,
-   "share1A": 0.5,
-   "shareP2": 0.45,
+   "share1A": 0.4,
+   "shareP2": 0.35,
    "per1B": 2,
    "per1Bby": "topic",
    "shareVal": 0.4,
