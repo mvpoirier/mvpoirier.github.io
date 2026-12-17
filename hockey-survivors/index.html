@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<title>Hockey Survivors playtest</title>
+<style>@font-face{font-family:PS2;src:url(fonts/PressStart2P.ttf)}@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}@font-face{font-family:Bangers;src:url(fonts/Bangers.ttf)}html,body{color:#eef6ff;background:#0a1626;height:100%;margin:0;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;overflow:hidden}#game{position:fixed;top:0;bottom:0;left:0;right:0}#title{z-index:5;background:#060e1adb;place-items:center;padding:16px;display:grid;position:fixed;top:0;bottom:0;left:0;right:0}#title .box{background:#12233a;border:4px solid #14121a;max-width:720px;max-height:calc(100vh - 32px);padding:24px 28px;overflow:auto;box-shadow:8px 8px #14121a}#title h1{color:#ffd23f;text-shadow:3px 3px #e0262f,6px 6px #14121a;margin:0 0 10px;font:28px/1.2 PS2,monospace}#title .note{color:#fff;background:#7a1820;margin:10px 0;padding:10px 12px;font-weight:700}#title p{color:#b4c8dc;margin:6px 0}#title table{border-collapse:collapse;width:100%;margin:12px 0}#title td{border-bottom:1px solid #24405f;padding:4px 0}#title td:first-child{color:#ffb27a;width:42%;font-weight:700}button{color:#eef6ff;cursor:pointer;background:#12233a;border:1px solid #2a4767;border-radius:10px;min-height:44px;padding:0 18px;font:700 15px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}button.primary{color:#1a0d04;background:#ff6a1a;border:4px solid #14121a;border-radius:0;padding:0 22px;font:16px PS2,monospace;box-shadow:4px 4px #14121a}button:focus-visible{outline-offset:2px;outline:3px solid #7fd3ff}input:focus-visible{outline-offset:2px;outline:3px solid #7fd3ff}#tuneBtn{z-index:4;opacity:.9;min-height:36px;position:fixed;bottom:12px;right:12px}#tune{z-index:4;background:#0a1626f0;border-left:1px solid #2a4767;width:300px;max-width:90vw;padding:14px 16px;display:none;position:fixed;top:0;bottom:0;right:0;overflow:auto}#tune.open{display:block}#tune h2{margin:0 0 6px;font-size:17px}#tune h3{color:#ffb27a;text-transform:none;margin:14px 0 4px;font-size:13px}#tune label{color:#b4c8dc;margin-top:6px;font-size:13px;display:block}#tune label span{float:right;color:#eef6ff;font-variant-numeric:tabular-nums}#tune input[type=range]{width:100%}#tune .row{flex-wrap:wrap;gap:8px;margin-top:12px;display:flex}#skaters{grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;display:grid}.sk{text-align:center;color:#eef6ff;background:#0d1a2c;border:4px solid #14121a;border-radius:0;flex-direction:column;align-items:center;gap:4px;min-height:auto;padding:10px 8px;display:flex;box-shadow:4px 4px #14121a}.sk img{width:60px;height:75px;image-rendering:pixelated}.sk b{color:#ffd23f;font:13px PS2,monospace}.sk i{color:#ffb27a;font-size:13px;font-style:normal}.sk ul{color:#b4c8dc;margin:4px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.35;list-style:none}.sk[aria-pressed=true]{outline-offset:0;background:#24405f;outline:3px solid #ffd23f}#tune .chk{color:#eef6ff;align-items:center;gap:8px;margin-top:10px;display:flex}</style>
+  <script type="module" crossorigin src="./assets/index-9JWr-WC1.js"></script>
+</head>
+<body>
+<div id="game"></div>
+<div id="title"><div class="box">
+  <h1>HOCKEY SURVIVORS</h1>
+  <p><b>Closed playtest.</b> Survive the swarm on the frozen lake, knock out teeth, and fill your mouthguard to rip open a hockey card power-up.</p>
+  <p class="note" id="touchNote" hidden>This playtest needs a computer with a keyboard and mouse, or a gamepad. Touch screens are not supported yet.</p>
+  <p><b>Pick your skater</b> (click, 1-3 or D-pad):</p>
+  <div id="skaters" role="group" aria-label="Pick your skater"></div>
+  <div class="row" style="display:flex;gap:12px;align-items:center;margin:4px 0 10px"><button class="primary" id="startBtn">START</button><span style="color:#b4c8dc;font-size:13px">or press Enter / A</span></div>
+  <table>
+    <tr><td>WASD / left stick</td><td>Skate (you carry momentum)</td></tr>
+    <tr><td>Automatic</td><td>Pucks fire on their own at the nearest enemy. One always stays in reserve for your own shots</td></tr>
+    <tr><td>Mouse / right stick</td><td>Aim your own shots</td></tr>
+    <tr><td>Tap left-click / RT</td><td>Aimed wrist shot, +50% damage</td></tr>
+    <tr><td>Hold and release</td><td>Slapshot. Release in the gold zone for a FIRE PUCK that plows through, explodes and flies back to you. Miss the gold and it is a flubbed shot</td></tr>
+    <tr><td>Space / A</td><td>Dash. Against your momentum it is a hockey stop. Hit enemies mid-dash to body-check</td></tr>
+    <tr><td>Level-up cards</td><td>Click or 1-3 to pick, R reroll (15 teeth), S skip (+20 teeth). Gamepad: D-pad + A, X, Y</td></tr>
+    <tr><td>G / M</td><td>Gore on or off / sound on or off</td></tr>
+    <tr><td>Esc or P / Start</td><td>Pause</td></tr>
+    <tr><td>T</td><td>Tuning sliders</td></tr>
+  </table>
+  <p>Three 5-minute periods. At every 5:00 mark the boards slam down for a boss rink: goals on the boss net do big damage. Beat the third boss for the final buzzer, then keep going in Overtime.</p>
+  <p>Your stick swings on its own at anything close. You carry 5 pucks. They refill on their own (watch the bar under the puck counter), and skating over a loose puck refills one at once. Grab glowing pickups on the ice and smash crates for short power bursts. Some level-up cards are EQUIPMENT: extra weapons that fight on their own, and a maxed weapon with its partner card evolves when you beat a boss. Gold teeth are worth 5, the glowing molar 25. Score on the roaming net for a molar.</p>
+</div></div>
+<button id="tuneBtn" aria-expanded="false" aria-controls="tune">Tune (T)</button>
+<aside id="tune" aria-label="Tuning sliders"></aside>
+</body>
+</html>
