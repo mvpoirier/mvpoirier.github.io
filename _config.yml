@@ -42,6 +42,10 @@ defaults:
       path: "media"
     values:
       sitemap: false
+  - scope:
+      path: "hockey-survivors"
+    values:
+      sitemap: false
 
 # Not published
 exclude:
