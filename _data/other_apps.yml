@@ -1,0 +1,13 @@
+# Extras shown only on /projects/ in the Other section (not on home or portfolio).
+- name: "Hockey Survivors"
+  group: other
+  link: "/hockey-survivors/"
+  icon: "/images/icons/hockey-survivors.png"
+  who: "Game · Vampire Survivors-style · Beta"
+  about: "Survive the swarm. Keep your teeth. A pixel-art hockey survivors game on the frozen lake, still in beta, with a daily challenge leaderboard."
+  features:
+    - "Auto-shots and slapshots"
+    - "Foil-pack power-ups"
+    - "Three bosses"
+    - "Daily challenge"
+  button: "Play Hockey Survivors ↗"

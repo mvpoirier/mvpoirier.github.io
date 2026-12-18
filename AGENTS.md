@@ -12,7 +12,7 @@ Every AI agent working in this repo reads this file first, whatever model or too
 | `science-lab/` | MYPoirier Science Lab (private repo `science-lab`) |
 | `mvplanner/` | MVPlanner (`mvplanner` repo) |
 | `mvplot/` | MVPlot (private repo `mvplot`) |
-| `hockey-survivors/` | Hockey Survivors playtest (private repo `hockey-survivor`); unlisted, not linked from the site |
+| `hockey-survivors/` | Hockey Survivors playtest (private repo `hockey-survivor`); listed only on /projects/ (Other section, card in `_data/other_apps.yml`); not on home or portfolio |
 | Everything else: `_config.yml`, `_layouts/`, `_includes/`, `_data/`, `_posts/`, `assets/`, root pages, `images/`, `media/`, `404.md`, `CNAME`, `Gemfile` | The website itself |
 
 A top-level folder not in this table: ask Mike who owns it before touching it.
