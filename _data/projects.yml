@@ -16,21 +16,6 @@
     - "Simulations and games"
   button: "Open MVPhysics Lab ↗"
 
-- name: "MVPlot"
-  tag: "DP Labs and IA"
-  group: students
-  link: "/mvplot/"
-  icon: "/images/icons/mvplot.svg"
-  short: "Graphs and data analysis for IB Physics"
-  who: "IB Physics · Graphs and data analysis"
-  about: "A free graphing and analysis app for IB Physics labs and IAs. Your data stays on your computer."
-  features:
-    - "Data tables with uncertainties"
-    - "Calculated columns with IB uncertainty rules"
-    - "Graphs with error bars"
-    - "Best-fit, steepest and shallowest lines"
-  button: "Open MVPlot ↗"
-
 - name: "MYPoirier Science Lab"
   tag: "MYP Science"
   group: students
@@ -45,6 +30,21 @@
     - "Games, including Blitz"
     - "Live class games"
   button: "Open Science Lab ↗"
+
+- name: "MVPlot"
+  tag: "DP Labs and IA"
+  group: students
+  link: "/mvplot/"
+  icon: "/images/icons/mvplot.svg"
+  short: "Graphs and data analysis for IB Physics"
+  who: "IB Physics · Graphs and data analysis"
+  about: "A free graphing and analysis app for IB Physics labs and IAs. Your data stays on your computer."
+  features:
+    - "Data tables with uncertainties"
+    - "Calculated columns with IB uncertainty rules"
+    - "Graphs with error bars"
+    - "Best-fit, steepest and shallowest lines"
+  button: "Open MVPlot ↗"
 
 - name: "MVPlanner"
   tag: "Planning"
@@ -61,21 +61,6 @@
     - "Duplex printing, and sync through a file with no sign-in"
   button: "Open MVPlanner ↗"
 
-- name: "Espanso Helper"
-  tag: "Comment Banks"
-  group: teachers
-  link: "/espanso-helper/"
-  icon: "/images/icons/espanso-helper.svg"
-  short: "Edit Espanso comment banks for feedback"
-  who: "Feedback comment banks"
-  about: "Organize, search and edit an Espanso comment bank for assessment feedback, then export a clean file without editing YAML by hand."
-  features:
-    - "Import and export Espanso .yml files"
-    - "Sort by programme, criterion and tag"
-    - "Warnings when triggers clash"
-    - "Everything stays on your computer"
-  button: "Open Espanso Helper ↗"
-
 - name: "MVP Feedback"
   tag: "Chrome Marking"
   group: teachers
@@ -90,3 +75,18 @@
     - "Inserts into Google Docs, ManageBac and Toddle"
     - "Everything stays on your computer"
   button: "Get MVP Feedback ↗"
+
+- name: "Espanso Helper"
+  tag: "Comment Banks"
+  group: teachers
+  link: "/espanso-helper/"
+  icon: "/images/icons/espanso-helper.svg"
+  short: "Edit Espanso comment banks for feedback"
+  who: "Feedback comment banks"
+  about: "Organize, search and edit an Espanso comment bank for assessment feedback, then export a clean file without editing YAML by hand."
+  features:
+    - "Import and export Espanso .yml files"
+    - "Sort by programme, criterion and tag"
+    - "Warnings when triggers clash"
+    - "Everything stays on your computer"
+  button: "Open Espanso Helper ↗"
