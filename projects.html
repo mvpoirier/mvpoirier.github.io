@@ -26,7 +26,7 @@ intro: "Tools, software and web apps I'm building for students and teachers. Mos
     {%- endfor %}
     <section class="hub pgsec" id="other">
       <h2>{% include icon.html name="sparkle" %}Other</h2>
-      <p>Games, simulations, sketches and other extras.</p>
+      <p>Simulations, sketches and other extras.</p>
       <div class="pgrid">
       {%- for p in site.data.other_apps %}
       <article class="pcard">
@@ -37,4 +37,5 @@ intro: "Tools, software and web apps I'm building for students and teachers. Mos
       </article>
       {%- endfor %}
       </div>
+      <a class="sk-banner" href="/sims-sketches/"><span class="sk-ic">{% include icon.html name="wave" %}</span><span><span class="t">Sims &amp; Sketches</span><span class="s">Older simulations, question generators and p5.js sketches, all playable in the browser</span></span><span class="arrow">→</span></a>
     </section>

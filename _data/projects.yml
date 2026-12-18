@@ -16,21 +16,6 @@
     - "Simulations and games"
   button: "Open MVPhysics Lab ↗"
 
-- name: "MYPoirier Science Lab"
-  tag: "MYP Science"
-  group: students
-  link: "/science-lab/"
-  icon: "/images/icons/science-lab.svg"
-  short: "MYP Science practice for Years 9 to 11"
-  who: "MYP Science · Years 9 to 11"
-  about: "Practice for MYP Science Criterion A (Knowing and understanding), sorted by unit and achievement level."
-  features:
-    - "Questions for levels 1 to 8"
-    - "Three hints for every question"
-    - "Games, including Blitz"
-    - "Live class games"
-  button: "Open Science Lab ↗"
-
 - name: "MVPlot"
   tag: "DP Labs and IA"
   group: students
@@ -45,6 +30,21 @@
     - "Graphs with error bars"
     - "Best-fit, steepest and shallowest lines"
   button: "Open MVPlot ↗"
+
+- name: "MYPoirier Science Lab"
+  tag: "MYP Science"
+  group: students
+  link: "/science-lab/"
+  icon: "/images/icons/science-lab.svg"
+  short: "MYP Science practice for Years 9 to 11"
+  who: "MYP Science · Years 9 to 11"
+  about: "Practice for MYP Science Criterion A (Knowing and understanding), sorted by unit and achievement level."
+  features:
+    - "Questions for levels 1 to 8"
+    - "Three hints for every question"
+    - "Games, including Blitz"
+    - "Live class games"
+  button: "Open Science Lab ↗"
 
 - name: "MVPlanner"
   tag: "Planning"
@@ -61,21 +61,6 @@
     - "Duplex printing, and sync through a file with no sign-in"
   button: "Open MVPlanner ↗"
 
-- name: "MVP Feedback"
-  tag: "Chrome Marking"
-  group: teachers
-  link: "/mvp-feedback/"
-  icon: "/images/icons/mvp-feedback.png"
-  short: "Your comment bank in a Chrome side panel"
-  who: "Chrome add-on for marking"
-  about: "Your IB comment bank down the side of Chrome, with rubric toggles for MYP and DP. Click a comment and it goes in where you're typing, such as a Google Docs comment, ManageBac or Toddle."
-  features:
-    - "Search and favourites for your comments"
-    - "MYP and DP rubric toggles"
-    - "Inserts into Google Docs, ManageBac and Toddle"
-    - "Everything stays on your computer"
-  button: "Get MVP Feedback ↗"
-
 - name: "Espanso Helper"
   tag: "Comment Banks"
   group: teachers
@@ -90,3 +75,18 @@
     - "Warnings when triggers clash"
     - "Everything stays on your computer"
   button: "Open Espanso Helper ↗"
+
+- name: "MVP Feedback"
+  tag: "Chrome Marking"
+  group: teachers
+  link: "/mvp-feedback/"
+  icon: "/images/icons/mvp-feedback.png"
+  short: "Your comment bank in a Chrome side panel"
+  who: "Chrome add-on for marking"
+  about: "Your IB comment bank down the side of Chrome, with rubric toggles for MYP and DP. Click a comment and it goes in where you're typing, such as a Google Docs comment, ManageBac or Toddle."
+  features:
+    - "Search and favourites for your comments"
+    - "MYP and DP rubric toggles"
+    - "Inserts into Google Docs, ManageBac and Toddle"
+    - "Everything stays on your computer"
+  button: "Get MVP Feedback ↗"
