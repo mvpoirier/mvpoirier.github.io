@@ -11,3 +11,15 @@
     - "Three bosses"
     - "Daily challenge"
   button: "Play Hockey Survivors ↗"
+
+- name: "Sims & Sketches"
+  group: other
+  link: "/sims-sketches/"
+  icon: "/images/icons/sims-sketches.svg"
+  who: "Simulations · Question generators · p5.js"
+  about: "Older simulations, question generators and p5.js sketches, all playable in the browser."
+  features:
+    - "Physics simulations"
+    - "Question generators"
+    - "p5.js sketches"
+  button: "Open Sims & Sketches →"

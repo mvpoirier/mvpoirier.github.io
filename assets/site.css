@@ -252,7 +252,7 @@ nav.menu a { white-space: nowrap; }
 }
 .card:hover { border-color: var(--accent); }
 .card .badge { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); font-family: var(--display); font-weight: 700; font-size: .85rem; letter-spacing: -.02em; overflow: hidden; }
+  background: color-mix(in srgb, #3b82f6 13%, var(--surface)); color: var(--accent); font-family: var(--display); font-weight: 700; font-size: .85rem; letter-spacing: -.02em; overflow: hidden; }
 .card .badge .ic { width: 18px; height: 18px; }
 .card .txt { min-width: 0; }
 .card .t { display: block; font-weight: 700; line-height: 1.3; }
@@ -324,7 +324,7 @@ pre.jets .k { color: var(--accent); font-weight: 600; } pre.jets .str { color: v
 @media (max-width: 860px) { .pf-cols { grid-template-columns: 1fr; } }
 .pf-col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .pf-col h3 { font-size: 1.15rem; font-weight: 700; }
-.pf-col .badge { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); }
+.pf-col .badge { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, #3b82f6 13%, var(--surface)); color: var(--accent); }
 .pf-col .badge .ic { width: 20px; height: 20px; }
 .pf-col .feats { gap: 6px; }
 .pf-thanks { margin: 0 auto; max-width: 46ch; text-align: center; font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.45; }
@@ -337,3 +337,13 @@ pre.jets .k { color: var(--accent); font-weight: 600; } pre.jets .str { color: v
 .jump { margin: 0 0 18px; font-size: .95rem; color: var(--muted); }
 .jump a { font-weight: 700; }
 .card .go { margin-left: auto; flex: none; color: var(--muted); font-family: var(--mono); }
+
+/* See All Projects button (home) */
+.allbtn { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; margin-top: 22px; padding: 18px 24px; border-radius: var(--radius); text-decoration: none;
+  background: color-mix(in srgb, #3b82f6 13%, var(--surface)); color: var(--accent); border: 1px solid color-mix(in srgb, #3b82f6 35%, var(--surface)); transition: transform .15s, box-shadow .15s; }
+.allbtn:hover { transform: translateY(-2px); background: color-mix(in srgb, #3b82f6 20%, var(--surface)); box-shadow: 0 8px 22px rgba(28, 69, 135, .15); }
+.allbtn .t { font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+.allbtn .s { flex: 1 1 200px; color: var(--muted); font-size: .95rem; }
+.allbtn .arrow { margin-left: auto; font-size: 1.5rem; line-height: 1; transition: transform .15s; }
+.allbtn:hover .arrow { transform: translateX(5px); }
+.allbtn:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
