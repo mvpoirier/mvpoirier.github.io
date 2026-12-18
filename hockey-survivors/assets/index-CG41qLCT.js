@@ -3550,6 +3550,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   <div class="art"><div class="role">${e.card.role.toUpperCase()}</div><svg viewBox="0 0 300 262" preserveAspectRatio="xMidYMax slice">${$t(e.id)}</svg></div>
   <div class="nm">${e.card.title}</div><div class="bl">${e.card.blurb}</div></div>`,ni=(e=!1)=>`<div class="tc lock"><div class="ov">${e?nn():`<b>?</b>`}<i>${e?`HOCKEY SURVIVORS`:`COMING SOON`}</i></div></div>`,ri=e=>`<span class="pp">${[1,2,3,4,5].map(t=>`<i class="${t<=e?`f`:``}"></i>`).join(``)}</span>`;function ii(e){let t=document.getElementById(`title`),n=document.getElementById(`sndHint`),r=()=>{t.style.display!==`none`&&(X.init(),X.titleMusic(),n&&(n.hidden=!0))};t.addEventListener(`pointerdown`,r);let i=e=>t.querySelector(e),a=`menu`,o=0,s=_r(),c=Wn();i(`[data-s=menu]`).innerHTML=`<div class="col">
     <h1 class="logo">HOCKEY<br>SURVIVORS<small>SURVIVE THE SWARM. KEEP YOUR TEETH.</small></h1>
+    <p class="credit">A SILLY GAME MADE BY <a href="https://github.com/mvpoirier" target="_blank" rel="noopener">MIKE POIRIER</a></p>
     <div class="mn">
       <button class="pb on" data-a="play">PLAY<kbd>ENTER</kbd></button>
       <button class="pb gold" data-a="daily">DAILY CHALLENGE<kbd>D</kbd></button>
