@@ -1,6 +1,6 @@
 # Brief 07: Live Re-Check of Fix Groups D, E and the Accepted Ideas
 
-**Suggested reviewer:** needs a browser · **Effort:** Medium · **Run with:** Neon Medium · Sonnet 5.5 Medium · **Branch:** `review/07-live-recheck` · **Output:** `docs/review/report-07-live-recheck.md` · **Version to review:** live site, `master` at or after commit `5fbe44f`
+**Suggested reviewer:** needs a browser · **Effort:** Medium · **Run with:** Neon Medium · Sonnet Medium · **Branch:** `review/07-live-recheck` · **Output:** `docs/review/report-07-live-recheck.md` · **Version to review:** live site, `master` at or after commit `5fbe44f`
 
 ## Goal
 
