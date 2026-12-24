@@ -6,13 +6,13 @@ nav: projects
 intro: "Tools, software and web apps I'm building for students and teachers. Most run in the browser; MVP Feedback installs in Chrome."
 ---
 {%- comment -%} The app cards come from _data/projects.yml (shared with the home page). {%- endcomment %}
-    <p class="jump">Jump to: {% for g in site.data.project_groups %}<a href="#{{ g.key }}">{{ g.title }}</a> · {% endfor %}<a href="#other">Sims &amp; Sketches</a></p>
+    <p class="jump">Jump to: {% for g in site.data.project_groups %}<a href="#{{ g.key }}">{{ g.title }}</a> · {% endfor %}<a href="#other">Other</a></p>
     {%- for g in site.data.project_groups %}
     {%- assign apps = site.data.projects | where: "group", g.key %}
     <section class="hub pgsec pg-{{ g.key }}" id="{{ g.key }}">
       <h2>{% include icon.html name=g.icon %}{{ g.title }}</h2>
       <p>{{ g.note }}</p>
-      <div class="pgrid">
+      <div class="pgrid{% if apps.size == 3 %} three{% endif %}">
       {%- for p in apps %}
       <article class="pcard">
         <div class="ptop"><img src="{{ p.icon }}" alt="" width="52" height="52"><div><h3>{{ p.name | escape }}</h3><p class="who">{{ p.who | escape }}</p></div></div>

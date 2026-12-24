@@ -5,13 +5,13 @@
   tag: "DP Physics"
   group: students
   link: "/physics-lab/"
-  icon: "/images/icons/mvphysics-lab.svg"
+  icon: "/images/icons/mvphysics-lab.png"
   short: "Revision for IB DP Physics, SL and HL"
   who: "IB DP Physics · SL and HL"
   about: "A revision site for the DP Physics course (first exams 2025). Practice questions are generated fresh each time, so there is always a new one to try."
   features:
     - "Practice questions by topic"
-    - "Test mode"
+    - "Mock Exams and Test Mode"
     - "Skills, recall, notes and stats"
     - "Simulations and games"
   button: "Open MVPhysics Lab ↗"
@@ -83,7 +83,7 @@
   icon: "/images/icons/espanso-helper.svg"
   short: "Edit Espanso comment banks for feedback"
   who: "Feedback comment banks"
-  about: "Organize, search and edit an Espanso comment bank for assessment feedback, then export a clean file without editing YAML by hand."
+  about: "Organise, search and edit an Espanso comment bank for assessment feedback, then export a clean file without editing YAML by hand."
   features:
     - "Import and export Espanso .yml files"
     - "Sort by programme, criterion and tag"
