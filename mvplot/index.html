@@ -116,9 +116,8 @@ label.chk input { min-height: 0; }
 div.wide { margin-bottom: 8px; }
 
 /* graphs */
-.graph-head { padding: 14px 18px 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.graph-head h2 { margin: 0; font-size: 15px; }
-.graph-head .seg { margin-left: auto; }
+.graph-head { padding: 10px 18px 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.graph-head h2 { margin: 0 auto 0 0; font-size: 15px; }
 .seg { display: inline-flex; }
 .seg button { border-radius: 0; margin-left: -1px; }
 .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
@@ -134,7 +133,6 @@ div.wide { margin-bottom: 8px; }
 .legend-line { cursor: pointer; }
 .lines-k { font-weight: 500; }
 .toolbar .lbl { font-size: 13px; font-weight: 600; margin-right: 2px; }
-.toolbar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
 .toolbar label.chk { margin-left: 4px; }
 #fit-run { min-height: 34px; font-size: 13px; }
 .graphs { display: grid; gap: 12px; padding: 0 12px; }
@@ -194,12 +192,51 @@ div.wide { margin-bottom: 8px; }
   main { padding: 8px; }
 }
 @media print {
-  .top, .toolbar, .btn-row, #panel, .empty-hint, .runs, .run-head button, .foot, .seg { display: none !important; }
+  .top, .toolbar, .gtabs, .btn-row, #panel, .empty-hint, .runs, .run-head button, .foot, .seg { display: none !important; }
   body { background: #fff; }
 }
 
-.eq-ctl { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
-.eq-ctl[hidden] { display: none; }
+
+/* Show Working */
+pre.working { font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; max-height: 55vh; overflow: auto; margin: 10px 0 6px; }
+.q-edit label { white-space: nowrap; }
+.q-edit input.q-known { flex: 1 1 auto; width: 0; min-width: 60px; }
+
+/* Straighten the Graph */
+button.accent { border-color: var(--blue); color: var(--blue); font-weight: 600; background: var(--blue-xl); }
+.st-panel { position: fixed; top: 60px; right: 0; bottom: 0; width: 330px; background: var(--card); border-left: 1px solid var(--line); box-shadow: -10px 0 30px rgba(15, 23, 42, .08); z-index: 40; padding: 14px 16px; overflow: auto; font-size: 13.5px; }
+.st-head { display: flex; align-items: center; gap: 8px; }
+.st-head h2 { margin: 0; font-size: 17px; }
+.st-intro { margin: 4px 0 6px; }
+body.st-open main { margin-right: 330px; }
+.st-card { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; margin: 8px 0; }
+.st-card.best { border-color: var(--blue); background: var(--blue-xl); }
+.st-card b { display: block; font-size: 14px; }
+.st-card .rel { color: var(--muted); font-size: 12px; }
+.st-thumb { background: #fff; border: 1px solid var(--line); border-radius: 6px; flex: none; }
+.st-tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 99px; padding: 1px 8px; margin: 3px 0 4px; }
+.st-tag.ok { color: #15803D; background: #DCFCE7; } .st-tag.near { color: #A16207; background: #FEF9C3; } .st-tag.bad { color: #B91C1C; background: #FEE2E2; } .st-tag.none { color: var(--muted); background: #F1F5F9; }
+.st-card button { display: block; }
+.note.st-note { background: var(--blue-xl); border: 1px solid var(--blue-b); border-radius: 8px; padding: 6px 10px; margin: 0 0 8px; }
+@media (max-width: 760px) { .st-panel { width: auto; left: 0; top: auto; height: 62vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; } body.st-open main { margin-right: 0; padding-bottom: 62vh; } }
+
+/* undo and redo, row menu, point details, four-graph results */
+button.icon { padding: 7px 8px; display: inline-flex; align-items: center; }
+table.data td.gutter { text-align: center; }
+table.data th:last-child, table.data td.calc:last-child { padding-right: 14px; }
+.tip { position: fixed; z-index: 55; background: var(--ink); color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.5; pointer-events: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(23,32,43,.25); }
+.sum { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 2px 6px 4px; font-size: 12.5px; color: var(--muted); }
+.sum b { color: var(--ink); } .sum b.grad { color: var(--orange); } .sum b.q-sum { color: var(--blue); }
+.res.full { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 4px; }
+.res.full .gtitle { padding: 6px 6px 8px; }
+.graphs.l4 .res.full .cards .v, .graphs.l4 .res.full .q-val { font-size: 18px; }
+.graph-head button, .gtabs button, .toolbar button, .toolbar select { padding: 6px 10px; min-height: 32px; }
+.gtabs { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 18px 8px; border-bottom: 1px solid var(--line); }
+.gtabs .gtab { border: 0; border-radius: 0; background: none; color: var(--muted); }
+.gtabs .gtab.on { color: var(--blue); font-weight: 600; box-shadow: inset 0 -2px 0 var(--blue); }
+.gtabs #straighten-btn { margin-bottom: 4px; }
+.menu [role=menuitemradio] { position: relative; padding-left: 28px; } .menu .tick { position: absolute; left: 10px; }
+@media (max-width: 700px) { .actions { gap: 5px; } .actions button { padding: 7px 9px; } button.icon { padding: 7px 5px; } .layout-lbl { display: none; } }
 
 </style>
 <style id="svg-fonts" media="not all">
@@ -220,6 +257,8 @@ div.wide { margin-bottom: 8px; }
     <span id="doc-status" class="muted" aria-live="polite"></span>
   </div>
   <div class="actions">
+    <button id="btn-undo" class="ghost icon" title="Undo (Ctrl/⌘ Z)" aria-label="Undo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3 L3 6.5 L6.5 10 M3.5 6.5 H11 a4 4 0 0 1 0 8 H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="btn-redo" class="ghost icon" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 L15 6.5 L11.5 10 M14.5 6.5 H7 a4 4 0 0 0 0 8 H11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button id="btn-new" data-menu>New ▾</button>
     <button id="btn-open" title="Open an .mvplot or CSV file (Ctrl/⌘ O)">Open</button>
     <button id="btn-save" title="Save an .mvplot file (Ctrl/⌘ S)">Save</button>
@@ -241,8 +280,9 @@ div.wide { margin-bottom: 8px; }
     <div id="table-wrap" class="table-wrap"></div>
     <div class="btn-row">
       <button id="add-col">Add Column</button>
-      <button id="add-calc">New Calculated Column</button>
+      <button id="add-calc" title="A new column worked out from the others with a formula">Calculated Column</button>
       <button id="add-mean">Mean of Trials</button>
+      <button id="row-menu" data-menu title="Insert, delete or sort rows">Rows ▾</button>
     </div>
     <div id="panel"></div>
     <div id="empty-hint" class="empty-hint">Type data into the table, paste it from a spreadsheet, or <button id="load-example" class="link">open the pendulum example</button>.</div>
@@ -251,34 +291,52 @@ div.wide { margin-bottom: 8px; }
   <section class="card graph-card" aria-label="Graphs">
     <div class="graph-head">
       <h2 id="graph-title">Graph 1</h2>
-      <span class="muted small">Click an axis label to change what is plotted. Drag across the graph to select a range.</span>
-      <div class="seg" role="group" aria-label="Number of graphs">
-        <button class="layout-btn" data-n="1">1 Graph</button><button class="layout-btn" data-n="2">2 Graphs</button><button class="layout-btn" data-n="4">4 Graphs</button>
+      <button id="copy-graph" title="Copy the graph as a picture, to paste into Word or Google Docs">Copy Graph</button>
+      <span class="muted small layout-lbl" id="layout-lbl">Graphs</span>
+      <div class="seg" role="group" aria-labelledby="layout-lbl">
+        <button class="layout-btn" data-n="1" aria-label="1 graph">1</button><button class="layout-btn" data-n="2" aria-label="2 graphs">2</button><button class="layout-btn" data-n="4" aria-label="4 graphs">4</button>
       </div>
     </div>
-    <div class="toolbar">
-      <span class="lbl">Linear Fit</span>
+    <div class="gtabs">
+      <div role="tablist" aria-label="Graph tools">
+        <button class="gtab" role="tab" id="gtab-fit" data-tab="fit" aria-controls="tools-fit">Fit</button><button class="gtab" role="tab" id="gtab-points" data-tab="points" aria-controls="tools-points">Points</button><button class="gtab" role="tab" id="gtab-view" data-tab="view" aria-controls="tools-view">View</button>
+      </div>
+      <button id="straighten-btn" class="accent" title="Re-plot a curve seven ways to find a straight-line graph" aria-controls="straighten" aria-expanded="false">Straighten Graph…</button>
+    </div>
+    <div class="toolbar" role="tabpanel" id="tools-fit" aria-labelledby="gtab-fit">
       <div class="seg" role="group" aria-label="Linear fit">
         <button class="fit-btn" data-fit="none">Off</button><button class="fit-btn" data-fit="auto">Automatic</button><button class="fit-btn" data-fit="hand">By Hand</button>
       </div>
       <div id="line-btns" class="seg lines" role="group" aria-label="Lines to show"></div>
-      <span id="eq-ctl" class="eq-ctl"><span class="lbl">Equations</span>
-        <div class="seg" role="group" aria-label="Show equations"><button class="eq-btn" data-eq="hidden">Hidden</button><button class="eq-btn" data-eq="labels">Labels Only</button><button class="eq-btn" data-eq="graph">In Graph</button><button class="eq-btn" data-eq="caption">Caption</button></div></span>
+      <button id="eq-btn" data-menu aria-haspopup="menu" title="Choose where the equations of the lines are shown">Equations ▾</button>
       <button id="draw-lines" title="Put the three lines back where the computer would draw them">Reset Lines</button>
       <select id="fit-run" aria-label="Run to fit"></select>
-      <span class="sep"></span>
-      <button id="strike" title="Click points on the graph to strike them out of the fit (or back in)">Strike Out Points</button>
-      <button id="zoom-in" title="Zoom in to the selected range">Zoom In</button>
+    </div>
+    <div class="toolbar" role="tabpanel" id="tools-points" aria-labelledby="gtab-points" hidden>
+      <button id="strike">Strike Out Points</button>
+      <span class="muted small">Turn this on, then click points on the graph to leave them out of the fit or bring them back.</span>
+    </div>
+    <div class="toolbar" role="tabpanel" id="tools-view" aria-labelledby="gtab-view" hidden>
+      <button id="zoom-in" title="Drag across the graph to select a range first">Zoom In</button>
       <button id="zoom-fit">Zoom to Fit</button>
       <button id="clear-range">Clear Selection</button>
       <label class="chk"><input type="checkbox" id="origin"> Include Origin</label>
+      <span class="muted small">Drag across the graph to select.</span>
     </div>
     <div id="graphs" class="graphs"></div>
   </section>
 </main>
 
-<footer class="foot">MVPlot Beta 1.2 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
+<footer class="foot">MVPlot Beta 1.3 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
 
+<aside id="straighten" class="st-panel" hidden aria-labelledby="st-h" role="dialog">
+  <div class="st-head"><h2 id="st-h">Straighten the Graph</h2><span class="grow"></span><button id="st-close" class="sm">Close</button></div>
+  <p class="muted st-intro">Your data, re-plotted seven ways. Pick the one your theory predicts: the straightest is a hint, not the answer.</p>
+  <div id="st-list"></div>
+  <p class="muted small">Use This Graph adds the new columns, with uncertainties by the IB rules, and opens the next graph with the LOBF, Max and Min lines.</p>
+</aside>
+
+<div id="tip" class="tip" hidden aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <div id="confirm" class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirm-text">
@@ -290,14 +348,23 @@ div.wide { margin-bottom: 8px; }
   <h2 id="about-h">About MVPlot</h2>
   <p>MVPlot is a free graphing and analysis app for IB Physics: data tables with uncertainties, calculated columns, graphs with error bars, and straight-line fits with the steepest and shallowest lines.</p>
   <ul>
-    <li><b>Data:</b> type it, paste it from Excel or Google Sheets, or open a CSV file. Click a column heading to set its symbol, unit and uncertainty.</li>
+    <li><b>Data:</b> type it, paste it from Excel or Google Sheets, or open a CSV file. Click a column heading to set its symbol, unit and uncertainty. <b>Rows</b> inserts, deletes and sorts rows.</li>
     <li><b>Calculated columns:</b> type a formula such as <code>T^2</code> or <code>1/L</code>. The uncertainty is worked out with the IB rules.</li>
-    <li><b>Graphs:</b> click an axis label to choose a column, drag across the graph to fit only part of the data, and strike out points that don't belong.</li>
+    <li><b>Graphs:</b> click an axis label to choose a column, drag across the graph to fit only part of the data, and use the <b>Fit</b>, <b>Points</b> and <b>View</b> tabs to add lines, strike out points that don't belong, and zoom. Point at a dot to see its values. <b>Copy Graph</b> puts a picture on the clipboard, ready to paste into Word or Google Docs.</li>
+    <li><b>Straighten Graph:</b> when your graph curves, it shows your data re-plotted seven ways (such as T² against L, or ln T against ln L). Pick the one your theory predicts, and MVPlot adds the columns and draws the straight-line graph.</li>
     <li><b>Lines:</b> LOBF is the line of best fit. Max and Min are the steepest and shallowest lines that still pass through the error bars; the uncertainty in the gradient comes from them.</li>
     <li><b>Saving:</b> Save makes an <code>.mvplot</code> file you can open again. Your work is also kept in this browser in case the tab closes. On a shared computer, choose New, then Blank when you finish, to clear your work from this browser.</li>
   </ul>
-  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.2.</p>
+  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.3.</p>
   <div class="btn-row end"><button id="about-close" class="primary">Close</button></div>
+</div></div>
+
+<div id="working" class="modal" hidden><div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="working-h">
+  <h2 id="working-h">Show Working</h2>
+  <div class="fields"><label>Row <select id="working-row"></select></label></div>
+  <pre id="working-text" class="working" tabindex="0"></pre>
+  <p class="muted small">Copy this into your report as a sample calculation. Check that the rounding matches your table.</p>
+  <div class="btn-row end"><button id="working-copy">Copy</button><button id="working-close" class="primary">Close</button></div>
 </div></div>
 
 <script>
@@ -340,32 +407,62 @@ function pm(v, u) {
   return E ? `(${body})×10${sup(E)}` : body;
 }
 
-// a unit typed on a keyboard turned into IB style: m/s^2 -> m s⁻², s-1 -> s⁻¹, kg m^2 -> kg m²
+// a unit typed on a keyboard turned into IB style: m/s^2 -> m s⁻², s-1 -> s⁻¹, J/(kg K) -> J kg⁻¹ K⁻¹
 function ibUnit(u) {
-  let t = String(u || '').trim().replace(/[·*]/g, ' ');
+  const t = String(u || '').trim().replace(/\*\*/g, '^').replace(/[·*]/g, ' ').replace(/\s+/g, ' ');
   if (!t) return '';
-  const neg = (s) => s.trim().split(/\s+/).map(w => { const m = /^([^\d^+\-−⁻]+?)\^?\(?([+\-−]?\d+)?\)?$/.exec(w); return m ? m[1] + '^' + (m[2] ? (/^[\-−]/.test(m[2]) ? m[2].slice(1) : '-' + m[2].replace('+', '')) : '-1') : w; }).join(' ');
-  const parts = t.split('/');
-  if (parts.length === 2 && parts[1].trim()) t = parts[0].trim() + ' ' + neg(parts[1]);
-  return t.replace(/([A-Za-zµΩ°]+)\^?\(?([+\-−]?\d+)\)?(?=\s|$)/g, (all, a, n) => {
-    const k = +n.replace('−', '-');
-    return Number.isFinite(k) && k !== 1 ? a + sup(k) : a;
-  }).replace(/\s+/g, ' ').trim();
+  const out = [];
+  // text with "/" in it: split at every "/" that is outside brackets; everything after the first one is divided by
+  const quotient = (text, k) => {
+    const parts = ['']; let depth = 0;
+    for (const ch of text) {
+      if (ch === '(') depth++; else if (ch === ')') depth--;
+      if (ch === '/' && depth === 0) parts.push(''); else parts[parts.length - 1] += ch;
+    }
+    if (depth !== 0 || parts.slice(1).some(p => !p.trim())) return false;
+    return parts.every((p, i) => (i === 0 && parts.length > 1 && ['1', ''].includes(p.trim())) || add(p, i ? -k : k));
+  };
+  // one part ("kg m^2", "(kg K)", "(m/s)^-1"), with every power multiplied by k
+  const add = (part, k) => {
+    const re = /\s*(?:\(([^()]*[^\d()+\-−\s][^()]*)\)|([^\s()\d^+\-−⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))(?:\^?\(?([+\-−]?\d+)\)?|(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?(?=[\s(]|$)/y;
+    let at = 0; const p = part.trim();
+    while (at < p.length) {
+      re.lastIndex = at; const m = re.exec(p); if (!m) return false;
+      const n = m[3] ? +m[3].replace('−', '-') : m[4] ? (m[4][0] === '⁻' ? -1 : 1) * +m[4].replace('⁻', '').split('').map(c => SUPR[c]).join('') : 1;
+      if (m[1] !== undefined) { if (!quotient(m[1], k * n)) return false; } else if (n) {
+        const same = out.find(o => o[0] === m[2] && Math.sign(o[1]) === Math.sign(k * n)); // m/s/s is m s⁻²
+        if (same) same[1] += k * n; else out.push([m[2], k * n]);
+      }
+      at = re.lastIndex;
+    }
+    return true;
+  };
+  if (!quotient(t, 1)) return t;
+  return out.map(([b, n]) => b + (n === 1 ? '' : sup(n))).join(' ');
 }
 
 const esc = (t) => String(t === null || t === undefined ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const uid = () => Math.random().toString(36).slice(2, 9);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
+// "1,234" could be 1234 or 1.234 (a decimal comma), so the app asks. "0,250" and "12,5" can only be decimals.
+const THOUSANDS = /^[+-]?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/;
+const oneComma = (t) => /^[+-]?\d+,\d{3}$/.test(t);
+const unclearComma = (s) => { const t = String(s === null || s === undefined ? '' : s).trim().replace(/[−–]/g, '-'); return THOUSANDS.test(t) && oneComma(t); };
+
 // what a student types in a cell: "0.25", "0,25", "-1.2e-3", "1.2×10^-3", "−4" (typographic minus)
 function parseNum(s) {
   if (s === null || s === undefined) return null;
   if (typeof s === 'number') return isFinite(s) ? s : NaN;
-  let t = String(s).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
+  let t = String(s).trim().replace(/[−–]/g, '-');
+  if (/\d\s+\d/.test(t) && !/^[+-]?\d{1,3}(\s\d{3})+(\.\d+)?$/.test(t)) return NaN; // "1 234" is one number, "1 2" is two
+  t = t.replace(/\s+/g, '');
   if (!t) return null;
+  if (THOUSANDS.test(t) && !oneComma(t)) t = t.replace(/,/g, ''); // "1,234,567" and "1,234.5" can only be thousands
   if (/^[+-]?\d*,\d+$/.test(t)) t = t.replace(',', '.');
   const m = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[×x*·]10\^?([+-]?\d+))$/.exec(t);
   if (m) return +m[1] * 10 ** +m[2];
+  if (/[a-df-z]/i.test(t)) return NaN; // "0x10" is not a measurement
   const n = Number(t);
   return isFinite(n) ? n : NaN;
 }
@@ -375,8 +472,9 @@ const expTxt = (k) => k === 1 ? '' : k === 0.5 ? '½' : k === -0.5 ? '⁻½' : N
 const wrapUnit = (u) => /[\s/·⁰¹²³⁴⁵⁶⁷⁸⁹⁻½]/.test(u) ? `(${u})` : u;
 // one unit part ("m", "s⁻¹", "cm³") as [base, exponent], or null
 function unitPart(p) {
-  const m = /^([A-Za-zΩμ°]+)(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]*)$/.exec(p);
+  const m = /^([A-Za-zΩμ°]+)(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]*|⁻?½)$/.exec(p);
   if (!m) return null;
+  if (/½/.test(m[2])) return [m[1], m[2][0] === '⁻' ? -0.5 : 0.5];
   const e = m[2] ? (m[2][0] === '⁻' ? -1 : 1) * +m[2].replace('⁻', '').split('').map(c => SUPR[c]).join('') : 1;
   return [m[1], e];
 }
@@ -398,6 +496,71 @@ function umul(a, b) {
   return out.filter(([, e]) => e !== 0).map(([base, e]) => base + expTxt(e)).join(' ');
 }
 const axisTitle = (col) => col ? (col.unit ? `${col.sym} / ${col.unit}` : col.sym) : '';
+
+// ---------- percentage uncertainty and comparing a result with a known (literature) value ----------
+// a percentage to 2 significant figures ("1.8 %"), or '' when it can't be worked out
+function pctUnc(v, u) { if (!isFinite(v) || !isFinite(u) || u <= 0 || v === 0) return ''; return `${fmt(100 * u / Math.abs(v), 2)} %`; }
+// { diff: percentage difference from the known value, within: whether the known value lies inside v ± u }
+function compareKnown(v, u, known) {
+  const k = typeof known === 'number' ? known : parseNum(known);
+  if (k === null || !isFinite(k) || k === 0 || !isFinite(v)) return null;
+  const diff = 100 * Math.abs(v - k) / Math.abs(k);
+  return { k, diff, within: isFinite(u) && u > 0 ? Math.abs(v - k) <= u * (1 + 1e-9) : null };
+}
+
+// ===== 05-patch.js =====
+// ---------- redrawing part of the page without rebuilding it ----------
+// patchHTML(el, html) makes el's contents match html, but keeps every element that is still there. A cell, button or
+// heading that is being tabbed to or clicked is never swapped for a new copy, so no typing or click is lost.
+const patchHTML = (() => {
+  // what makes two elements "the same one" in the old and the new page
+  const KEYS = ['id', 'data-act', 'data-col', 'data-row', 'data-run', 'data-g', 'data-line', 'data-h', 'data-axis', 'data-k', 'data-st', 'value'];
+  function key(n) {
+    if (n.nodeType !== 1) return `#${n.nodeType}`;
+    let k = n.localName;
+    for (const a of KEYS) if (n.hasAttribute(a) && !(a === 'value' && k !== 'option' && n.type !== 'checkbox')) k += `|${a}=${n.getAttribute(a)}`;
+    return n.localName === 'input' || n.localName === 'div' ? `${k}.${(n.getAttribute('class') || '').split(' ')[0]}` : k;
+  }
+
+  function attrs(el, to) {
+    const changed = new Set();
+    for (const a of [...el.attributes]) if (!to.hasAttribute(a.name)) { el.removeAttribute(a.name); changed.add(a.name); }
+    for (const a of to.attributes) if (el.getAttribute(a.name) !== a.value) { el.setAttribute(a.name, a.value); changed.add(a.name); }
+    return changed;
+  }
+
+  function node(el, to, saved) {
+    if (el.nodeType !== 1) { if (el.data !== to.data) el.data = to.data; return; }
+    const changed = attrs(el, to), tag = el.localName;
+    if (tag === 'input') {
+      if (el.type === 'checkbox') { if (changed.has('checked') || !el.closest('.mean-form')) el.checked = to.hasAttribute('checked'); return; }
+      // text that is still being typed (or a form that is not saved yet) stays, unless the saved value itself changed
+      const unsaved = (el === document.activeElement && el !== saved) || el.closest('.mean-form');
+      const v = to.getAttribute('value') || '';
+      if ((!unsaved || changed.has('value')) && el.value !== v) el.value = v;
+      return;
+    }
+    children(el, to, saved);
+    if (tag === 'select') { const i = [...el.options].findIndex(o => o.hasAttribute('selected')); if (i >= 0 && el.selectedIndex !== i) el.selectedIndex = i; }
+  }
+
+  function children(el, to, saved) {
+    let old = el.firstChild;
+    for (const want of [...to.childNodes]) {
+      const k = key(want);
+      let hit = old;
+      while (hit && key(hit) !== k) hit = hit.nextSibling;
+      if (!hit) { el.insertBefore(want, old); continue; }
+      while (old !== hit) { const next = old.nextSibling; old.remove(); old = next; }
+      old = hit.nextSibling;
+      node(hit, want, saved);
+    }
+    while (old) { const next = old.nextSibling; old.remove(); old = next; }
+  }
+
+  // saved: the field whose value has just been stored, so it shows the stored text ("m/s" becomes "m s⁻¹")
+  return (el, html, saved) => { const t = el.cloneNode(false); t.innerHTML = html; children(el, t, saved); };
+})();
 
 // ===== 10-formula.js =====
 // ---------- formulas for calculated columns, with IB uncertainty propagation ----------
@@ -527,7 +690,7 @@ const Formula = (() => {
             const v = a.v ** b.v;
             if (!b.u) {
               if (a.u === 0) return { v, u: 0 };
-              if (a.v === 0) return { v, u: b.v === 1 ? a.u : b.v > 1 ? 0 : Infinity };
+              if (a.v === 0) return { v, u: b.v === 1 ? a.u : b.v === 0 ? 0 : b.v > 1 ? 0 : Infinity };
               return { v, u: Math.abs(b.v * v / a.v) * a.u }; // |n| × fractional uncertainty
             }
             // an exponent that has its own uncertainty: half the range over the corners
@@ -548,7 +711,18 @@ const Formula = (() => {
               const f = { sin: (x) => Math.sin(x * k), cos: (x) => Math.cos(x * k), tan: (x) => Math.tan(x * k), asin: (x) => Math.asin(x) / k, acos: (x) => Math.acos(x) / k, atan: (x) => Math.atan(x) / k }[n.name];
               const v = f(a.v);
               if (!a.u) return { v, u: 0 };
-              return { v, u: Math.abs(f(a.v + a.u) - f(a.v - a.u)) / 2 };
+              const lo = a.v - a.u, hi = a.v + a.u;
+              if (n.name === 'asin' || n.name === 'acos') { // stay inside the allowed range [−1, 1]
+                const l2 = Math.max(-1, lo), h2 = Math.min(1, hi);
+                return { v, u: l2 < h2 ? Math.abs(f(h2) - f(l2)) / 2 : NaN };
+              }
+              if (n.name === 'tan' && Math.floor((hi * k - Math.PI / 2) / Math.PI) !== Math.floor((lo * k - Math.PI / 2) / Math.PI)) return { v, u: NaN }; // the range crosses an asymptote
+              const cand = [f(lo), f(hi)];
+              if (n.name === 'sin' || n.name === 'cos') { // a peak or trough inside the range counts: sin(90° ± 2°) is not exact
+                const off = n.name === 'sin' ? Math.PI / 2 : 0;
+                for (let i = Math.ceil((lo * k - off) / Math.PI); i * Math.PI + off <= hi * k + 1e-12; i++) cand.push(Math.cos(i * Math.PI));
+              }
+              return { v, u: (Math.max(...cand) - Math.min(...cand)) / 2 };
             }
           }
         }
@@ -581,13 +755,113 @@ const Formula = (() => {
     try { return go(ast); } catch (e) { return ''; }
   }
 
-    // a column symbol from a formula: "T^2" → "T²", "sqrt(L)" → "√L", "1/L" stays
+  // the same formula after a column's symbol changes; "T²" means T squared unless a column is really called "T²"
+  function rename(src, old, sym, symbols) {
+    const to = plainId(sym) ? sym : `[${sym}]`, powers = ['²', '³'].filter(p => !symbols.includes(old + p));
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_])${escRe(old)}(?=${powers.length ? `[${powers.join('')}]|` : ''}(?![\\p{L}\\p{N}_]))`, 'gu');
+    return String(src).split(/(\[[^\]]*\])/).map((part, i) => i % 2 ? (part.slice(1, -1).trim() === old ? to : part) : part.replace(re, to)).join('');
+  }
+
+  // a column symbol from a formula: "T^2" → "T²", "sqrt(L)" → "√L", "1/L" stays
   function pretty(src) {
     return String(src).replace(/\s+/g, '').replace(/\^2(?![\d.])/g, '²').replace(/\^3(?![\d.])/g, '³').replace(/\^\(?-1\)?(?![\d.])/g, '⁻¹')
       .replace(/sqrt\(([^()]+)\)/g, '√$1').replace(/\*/g, '·').replace(/\bpi\b/g, 'π').replace(/[\[\]]/g, '');
   }
 
-  return { parse, vars, evalU, unitOf, pretty, FUNCS };
+  // ---------- Show Working: a sample calculation, step by step, in the IB way ----------
+  // Returns { v, u, value: [lines], unc: [lines] } in plain text. The numbers match evalU exactly:
+  // a product or quotient adds fractional uncertainties (× |n| for a power), a sum or difference adds absolute ones.
+  // env maps a symbol to { v, u, s } (s = the number as the student typed it).
+  function working(ast, env, angle = 'deg', name = 'y') {
+    const k = angle === 'deg' ? D2R : 1;
+    const num = (x, n = 4) => fmt(x, n);
+    const prec = { bin: { '+': 1, '-': 1, '*': 2, '/': 2, '^': 4 }, neg: 3 };
+    const pr = (n) => n.t === 'bin' ? prec.bin[n.op] : n.t === 'neg' ? 3 : 9;
+    // the formula as text, with symbols (sub = false) or with the numbers put in (sub = true)
+    function show(n, sub, parent = 0) {
+      let t;
+      if (n.t === 'num') t = n.c ? (n.c === 'pi' ? 'π' : n.c) : String(n.v);
+      else if (n.t === 'var') { const x = env[n.name] || {}; t = sub ? (x.s && String(x.s).trim() ? String(x.s).trim().replace(/^-/, '−') : num(x.v)) : n.name; if (sub && x.v < 0) t = `(${t})`; }
+      else if (n.t === 'neg') t = '−' + show(n.a, sub, 3);
+      else if (n.t === 'fn') t = n.name === 'sqrt' ? (n.a.t === 'var' && !sub ? `√${show(n.a, sub)}` : `√(${show(n.a, sub)})`) : `${n.name}(${show(n.a, sub)})`;
+      else {
+        const p = prec.bin[n.op];
+        if (n.op === '^' && n.b.t === 'num' && (n.b.v === 2 || n.b.v === 3) && !sub) t = show(n.a, sub, 5) + (n.b.v === 2 ? '²' : '³');
+        else if (n.op === '^') t = `${show(n.a, sub, 5)}^${show(n.b, sub, 5)}`;
+        else if (n.op === '*' && !sub && n.a.t === 'num' && n.b.t !== 'num') t = show(n.a, sub, p) + show(n.b, sub, p + 0.5); // 4π²L
+        else t = `${show(n.a, sub, p)} ${{ '+': '+', '-': '−', '*': '×', '/': '/' }[n.op]} ${show(n.b, sub, p + 0.5)}`;
+        if (n.op === '^' && n.b.t === 'num' && (n.b.v === 2 || n.b.v === 3) && sub) t = `${show(n.a, sub, 5)}${n.b.v === 2 ? '²' : '³'}`;
+        return p < parent ? `(${t})` : t;
+      }
+      return pr(n) < parent ? `(${t})` : t;
+    }
+    const isProd = (n) => (n.t === 'bin' && (n.op === '*' || n.op === '/' || (n.op === '^' && !evalU(n.b, env, angle).u))) || (n.t === 'fn' && n.name === 'sqrt');
+    const isSum = (n) => n.t === 'bin' && (n.op === '+' || n.op === '-');
+    // factors of a product: [{ n: node, p: power }]
+    function factors(n, p, out) {
+      if (n.t === 'neg') return factors(n.a, p, out);
+      if (n.t === 'bin' && n.op === '*') { factors(n.a, p, out); factors(n.b, p, out); return out; }
+      if (n.t === 'bin' && n.op === '/') { factors(n.a, p, out); factors(n.b, -p, out); return out; }
+      if (n.t === 'bin' && n.op === '^' && !evalU(n.b, env, angle).u) return factors(n.a, p * evalU(n.b, env, angle).v, out);
+      if (n.t === 'fn' && n.name === 'sqrt') return factors(n.a, p * 0.5, out);
+      out.push({ n, p }); return out;
+    }
+    function terms(n, out) {
+      if (isSum(n)) { terms(n.a, out); terms(n.b, out); } else out.push(n);
+      return out;
+    }
+    const lines = [];
+    const D = (lbl) => plainId(lbl) ? `Δ${lbl}` : `Δ(${lbl})`;
+    const pmult = (p) => { const a = Math.abs(p); return a === 1 ? '' : (a === 0.5 ? '½' : Number.isInteger(a) ? String(a) : num(a, 3)) + ' × '; };
+    // an uncertainty without trailing zeros (0.005, 0.02); a column's value as typed
+    const unum = (u) => { const t = num(u, 3); return /×/.test(t) || !/\./.test(t) ? t : t.replace(/0+$/, '').replace(/\.$/, ''); };
+    const vnum = (n, v) => { const x = n.t === 'var' && env[n.name]; return x && x.s && String(x.s).trim() && x.v > 0 ? String(x.s).trim() : num(Math.abs(v)); };
+    // explains n (adding lines for any part with its own step) and returns its { v, u } and a label
+    function explain(n, label) {
+      const r = evalU(n, env, angle), lbl = label || show(n, false);
+      if (n.t === 'num' || n.t === 'var' || !r.u || !isFinite(r.u)) return { r, lbl };
+      if (n.t === 'neg') { const a = explain(n.a); return { r, lbl: a.lbl === show(n.a, false) ? lbl : lbl }; }
+      if (isProd(n)) {
+        const fs = factors(n, 1, []).map(f => ({ ...f, r: evalU(f.n, env, angle) })).filter(f => f.r.u);
+        const parts = fs.map(f => ({ ...f, e: explain(f.n) }));
+        const fr = parts.map(f => Math.abs(f.p) * f.r.u / Math.abs(f.r.v)), sum = fr.reduce((a, b) => a + b, 0);
+        const one = parts.length === 1;
+        lines.push(`${D(lbl)} / ${wrap(lbl)} = ${parts.map(f => `${pmult(f.p)}${D(f.e.lbl)} / ${wrap(f.e.lbl)}`).join(' + ')}`);
+        lines.push(`  = ${parts.map(f => `${pmult(f.p)}${unum(f.r.u)} / ${vnum(f.n, f.r.v)}`).join(' + ')}${one ? ` = ${num(sum, 3)} (${num(sum * 100, 2)} %)` : ''}`);
+        if (!one) lines.push(`  = ${fr.map(x => num(x, 3)).join(' + ')} = ${num(sum, 3)} (${num(sum * 100, 2)} %)`);
+        lines.push(`${D(lbl)} = ${num(sum, 3)} × ${num(Math.abs(r.v))} = ${num(r.u, 3)}`);
+        return { r, lbl };
+      }
+      if (isSum(n)) {
+        const ts = terms(n, []).map(t => ({ t, r: evalU(t, env, angle) })).filter(t => t.r.u);
+        const parts = ts.map(t => ({ ...t, e: explain(t.t) }));
+        lines.push(`${D(lbl)} = ${parts.map(t => D(t.e.lbl)).join(' + ')} = ${parts.map(t => unum(t.r.u)).join(' + ')}${parts.length > 1 ? ' = ' + num(r.u, 3) : ''}`);
+        return { r, lbl };
+      }
+      if (n.t === 'fn') {
+        const a = explain(n.a), x = a.r, al = a.lbl;
+        if (n.name === 'ln') lines.push(`${D(lbl)} = ${D(al)} / ${wrap(al)} = ${unum(x.u)} / ${vnum(n.a, x.v)} = ${num(r.u, 3)}`);
+        else if (n.name === 'log') lines.push(`${D(lbl)} = ${D(al)} / (${wrap(al)} × ln 10) = ${num(x.u, 3)} / (${num(Math.abs(x.v))} × 2.303) = ${num(r.u, 3)}`);
+        else if (n.name === 'exp') lines.push(`${D(lbl)} = ${lbl} × ${D(al)} = ${num(r.v)} × ${num(x.u, 3)} = ${num(r.u, 3)}`);
+        else if (n.name === 'abs') lines.push(`${D(lbl)} = ${D(al)} = ${num(r.u, 3)}`);
+        else lines.push(`${D(lbl)} = ½ |${n.name}(${num(x.v + x.u)}) − ${n.name}(${num(x.v - x.u)})| = ${num(r.u, 3)} (half the range)`);
+        return { r, lbl };
+      }
+      if (n.t === 'bin' && n.op === '^') { // an exponent with its own uncertainty
+        lines.push(`${D(lbl)} = half the range of ${lbl} over the ends of both uncertainties = ${num(r.u, 3)}`);
+        return { r, lbl };
+      }
+      return { r, lbl };
+    }
+    const f1 = (parts) => parts.length === 1 && Math.abs(parts[0].p) !== 1;
+    const wrap = (l) => /[\s+\-−×/^]/.test(l) ? `(${l})` : l;
+    const r = evalU(ast, env, angle);
+    const f = show(ast, false), value = f === name ? [`${name} = ${show(ast, true)}`, `  = ${num(r.v)}`] : [`${name} = ${f}`, `  = ${show(ast, true)}`, `  = ${num(r.v)}`];
+    if (r.u && isFinite(r.u)) explain(ast, name);
+    return { v: r.v, u: r.u, value, unc: lines };
+  }
+
+  return { rename, parse, vars, evalU, unitOf, pretty, working, FUNCS };
 })();
 
 // ===== 20-model.js =====
@@ -602,7 +876,7 @@ const Model = (() => {
   }
   function newRun(i) { return { id: uid(), name: `Run ${i + 1}`, note: '', color: RUN_COLORS[i % RUN_COLORS.length], rows: [] }; }
   function newGraph(x, y) {
-    return { id: uid(), x: x || null, y: y || null, fit: 'auto', eq: 'labels', eqPos: null, hand: null, show: { best: true, max: true, min: true }, handLine: 'best', fitRun: null, range: null, view: null, origin: true, quantity: { name: '', expr: '', unit: '' } };
+    return { id: uid(), x: x || null, y: y || null, fit: 'auto', eq: 'labels', eqPos: null, hand: null, show: { best: true, max: true, min: true }, handLine: 'best', fitRun: null, range: null, view: null, origin: true, quantity: { name: '', expr: '', unit: '', known: '' } };
   }
   function newDoc() {
     const x = newColumn('x', ''), y = newColumn('y', '');
@@ -610,14 +884,37 @@ const Model = (() => {
   }
 
   // a document from a file, with anything missing filled in (files from older or newer builds still open)
+  // Files can come from anyone, so ids, colours and numbers are checked here before they reach the page.
+  const safeId = (x) => typeof x === 'string' || typeof x === 'number' ? String(x).replace(/[^\w-]/g, '_').slice(0, 40) : null;
+  const numsOf = (o, keys) => o && typeof o === 'object' && keys.every(k => typeof o[k] === 'number' && isFinite(o[k])) ? Object.fromEntries(keys.map(k => [k, o[k]])) : null;
+  const byId = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [safeId(k), f(v)]).filter(([, v]) => v !== undefined));
+  const lineOk = (l) => numsOf(l, ['x1', 'y1', 'x2', 'y2']);
+  function handOk(h) { const best = h && lineOk(h.best); return best ? { best, max: lineOk(h.max), min: lineOk(h.min) } : null; }
+  const text = (x, other) => typeof x === 'string' || typeof x === 'number' ? String(x) : other;
+  function tidyColumn(c) {
+    const kind = ['data', 'calc', 'mean'].includes(c.kind) ? c.kind : 'data', u = c.unc;
+    return Object.assign(c, { id: safeId(c.id) || uid(), sym: text(c.sym, '?'), unit: text(c.unit, ''), formula: text(c.formula, ''), kind, sources: c.sources.map(safeId).filter(Boolean),
+      unc: Object.assign(u, { kind: ['none', 'abs', 'pct', 'col', 'auto'].includes(u.kind) ? u.kind : 'none', val: isFinite(u.val) ? +u.val : 0, col: safeId(u.col) }) });
+  }
+  function tidyRun(r, i) {
+    return Object.assign(r, { id: safeId(r.id) || uid(), name: text(r.name, `Run ${i + 1}`), note: text(r.note, ''), color: /^#[0-9a-f]{3,8}$/i.test(r.color) ? r.color : RUN_COLORS[i % RUN_COLORS.length],
+      rows: r.rows.map(row => ({ v: byId(row.v, v => typeof v === 'number' && isFinite(v) ? v : undefined), s: byId(row.s, s => text(s, undefined)), off: row.off })) });
+  }
+  function tidyGraph(g) {
+    const range = Array.isArray(g.range) && g.range.length === 2 && g.range.every(x => typeof x === 'number' && isFinite(x)) ? g.range : null;
+    return Object.assign(g, { id: safeId(g.id) || uid(), x: safeId(g.x), y: safeId(g.y), fitRun: safeId(g.fitRun), fit: ['none', 'auto', 'hand'].includes(g.fit) ? g.fit : 'auto', range, view: numsOf(g.view, ['x0', 'x1', 'y0', 'y1']), hand: handOk(g.hand) });
+  }
   function normalise(d) {
     if (!d || typeof d !== 'object' || !Array.isArray(d.columns) || !Array.isArray(d.runs)) throw new Error('This is not an MVPlot file.');
     const doc = Object.assign(newDoc(), d);
-    doc.columns = d.columns.map(c => Object.assign(newColumn(c.sym || '?', c.unit), c, { unc: Object.assign({ kind: 'none', val: 0, col: null }, c.unc || {}) }));
-    doc.runs = d.runs.map((r, i) => Object.assign(newRun(i), r, { rows: (r.rows || []).map(row => ({ v: Object.assign({}, row.v || {}), s: Object.assign({}, row.s || {}), off: !!row.off })) }));
+    const objs = (a) => (Array.isArray(a) ? a : []).filter(x => x && typeof x === 'object' && !Array.isArray(x));
+    doc.columns = objs(d.columns).map(c => Object.assign(newColumn(c.sym || '?', c.unit), c, { sources: Array.isArray(c.sources) ? c.sources : [], unc: Object.assign({ kind: 'none', val: 0, col: null }, objs([c.unc])[0] || {}) }));
+    doc.runs = objs(d.runs).map((r, i) => Object.assign(newRun(i), r, { rows: objs(r.rows).map(row => ({ v: Object.assign({}, objs([row.v])[0] || {}), s: Object.assign({}, objs([row.s])[0] || {}), off: !!row.off })) }));
     if (!doc.runs.length) doc.runs = [newRun(0)];
-    doc.graphs = (d.graphs && d.graphs.length ? d.graphs : [newGraph(doc.columns[0] && doc.columns[0].id, doc.columns[1] && doc.columns[1].id)])
-      .map(g => Object.assign(newGraph(), g, { quantity: Object.assign({ name: '', expr: '', unit: '' }, g.quantity || {}), show: Object.assign({ best: true, max: true, min: true }, g.show || {}), handLine: ['best', 'max', 'min'].includes(g.handLine) ? g.handLine : 'best', eq: ['hidden', 'labels', 'graph', 'caption'].includes(g.eq) ? g.eq : 'labels', eqPos: g.eqPos && isFinite(g.eqPos.fx) && isFinite(g.eqPos.fy) ? { fx: +g.eqPos.fx, fy: +g.eqPos.fy } : null }));
+    doc.graphs = (objs(d.graphs).length ? objs(d.graphs) : [newGraph(doc.columns[0] && doc.columns[0].id, doc.columns[1] && doc.columns[1].id)])
+      .map(g => Object.assign(newGraph(), g, { quantity: Object.assign({ name: '', expr: '', unit: '', known: '' }, objs([g.quantity])[0] || {}), show: Object.assign({ best: true, max: true, min: true }, objs([g.show])[0] || {}), handLine: ['best', 'max', 'min'].includes(g.handLine) ? g.handLine : 'best', eq: ['hidden', 'labels', 'graph', 'caption'].includes(g.eq) ? g.eq : 'labels', eqPos: g.eqPos && isFinite(g.eqPos.fx) && isFinite(g.eqPos.fy) ? { fx: +g.eqPos.fx, fy: +g.eqPos.fy } : null }));
+    doc.columns.forEach(tidyColumn); doc.runs.forEach(tidyRun); doc.graphs.forEach(tidyGraph);
+    doc.title = text(doc.title, 'Untitled'); doc.angle = doc.angle === 'rad' ? 'rad' : 'deg'; doc.comma = ['decimal', 'thousands'].includes(doc.comma) ? doc.comma : null;
     while (doc.graphs.length < 4) doc.graphs.push(newGraph(doc.graphs[0].x, doc.graphs[0].y));
     doc.layout = [1, 2, 4].includes(doc.layout) ? doc.layout : 1;
     doc.active = Math.min(Math.max(0, doc.active | 0), doc.layout - 1);
@@ -775,18 +1072,25 @@ const Fit = (() => {
     const f = linfit(P.map(p => [p.X, p.Y]));
     const e = P.map(p => p.eY + Math.abs(f.m) * p.eX);
     if (!e.some(v => v > 0)) return { best: f, max: null, min: null, noBars: true };
-    const ends = [];
-    P.forEach((p, i) => { ends.push([p.X, p.Y - e[i]], [p.X, p.Y + e[i]]); });
-    let mx = null, mn = null;
-    for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) {
-      if (Math.abs(ends[i][0] - ends[j][0]) < 1e-12) continue;
-      const L = line(ends[i][0], ends[i][1], ends[j][0], ends[j][1]);
-      if (!P.every((p, k) => { const y = L.m * p.X + L.c, ek = e[k] + 1e-9 * (1 + Math.abs(p.Y)); return y >= p.Y - ek && y <= p.Y + ek; })) continue;
-      if (!mx || L.m > mx.m) mx = L;
-      if (!mn || L.m < mn.m) mn = L;
+    // tolerances follow the size of the data, so joules or picofarads work as well as metres
+    const xSpan = Math.max(...P.map(p => p.X)) - Math.min(...P.map(p => p.X)), yScale = Math.max(...P.map((p, i) => Math.abs(p.Y) + e[i])) || 1, tol = 1e-9 * yScale;
+    // a line fits every bar when, for each pair of points, its gradient lies between "top of one bar to bottom of the other" and
+    // the reverse. The tightest pair on each side gives the steepest and shallowest lines.
+    let mx = null, mn = null, ok = true;
+    const byX = P.map((p, i) => ({ x: p.X, lo: p.Y - e[i], hi: p.Y + e[i] })).sort((a, b) => a.x - b.x);
+    for (let i = 0; i < byX.length && ok; i++) for (let j = i + 1; j < byX.length; j++) {
+      const a = byX[i], b = byX[j], dx = b.x - a.x;
+      if (dx < 1e-12 * xSpan) { if (a.lo > b.hi + 2 * tol || b.lo > a.hi + 2 * tol) { ok = false; break; } continue; }
+      const up = (b.hi - a.lo) / dx, down = (b.lo - a.hi) / dx;
+      if (!mx || up < mx.m) mx = { m: up, c: a.lo - up * a.x };
+      if (!mn || down > mn.m) mn = { m: down, c: a.hi - down * a.x };
     }
+    // both lines must pass through every bar (allowing for rounding)
+    const passes = (L) => L && P.every((p, k) => { const y = L.m * p.X + L.c, ek = e[k] + tol; return y >= p.Y - ek && y <= p.Y + ek; });
+    if (!ok || !passes(mx) || !passes(mn)) mx = mn = null;
+    if (mx && mn && mn.m > mx.m) { const t = mx; mx = mn; mn = t; }
     let throughAll = true;
-    if (!mx || !mn || mx === mn) { // no line passes through every bar: use the first-and-last corners instead
+    if (!mx || !mn) { // no line passes through every bar: use the first-and-last corners instead
       throughAll = false;
       const s = P.slice().sort((a, b) => a.X - b.X), a = s[0], b = s[s.length - 1];
       const ea = e[P.indexOf(a)], eb = e[P.indexOf(b)];
@@ -799,16 +1103,18 @@ const Fit = (() => {
   // how many points a line misses (passes outside the error bar)
   function misses(L, P) {
     if (!L || P.length < 2) return 0;
-    const { m, c } = lineOf(L), f = linfit(P.map(p => [p.X, p.Y])), mb = f ? Math.abs(f.m) : 0;
+    const { m, c } = lineOf(L), f = linfit(P.map(p => [p.X, p.Y])), mb = f ? Math.abs(f.m) : 0, yScale = Math.max(...P.map(p => Math.abs(p.Y) + (p.eY || 0) + mb * (p.eX || 0))) || 1;
     let n = 0;
-    for (const p of P) { const tol = (p.eY || 0) + mb * (p.eX || 0) + 1e-9 * (1 + Math.abs(p.Y)), y = m * p.X + c; if (y < p.Y - tol || y > p.Y + tol) n++; }
+    for (const p of P) { const tol = (p.eY || 0) + mb * (p.eX || 0) + 1e-9 * yScale, y = m * p.X + c; if (y < p.Y - tol || y > p.Y + tol) n++; }
     return n;
   }
 
   // gradient and intercept with uncertainties: half the difference between the steepest and shallowest lines
   function facts(L) {
     const b = L.best && lineOf(L.best), mx = L.max && lineOf(L.max), mn = L.min && lineOf(L.min);
-    return { b, mx, mn, dm: mx && mn ? Math.abs(mx.m - mn.m) / 2 : NaN, dc: mx && mn ? Math.abs(mx.c - mn.c) / 2 : NaN };
+    // a difference that is only rounding noise (one possible line) is exactly zero
+    const half = (p, q, ref) => { const d = Math.abs(p - q) / 2; return d < 1e-9 * ref ? 0 : d; };
+    return { b, mx, mn, dm: mx && mn ? half(mx.m, mn.m, Math.max(Math.abs(mx.m), Math.abs(mn.m))) : NaN, dc: mx && mn ? half(mx.c, mn.c, Math.max(Math.abs(mx.c), Math.abs(mn.c))) : NaN };
   }
 
   // a quantity worked out from the gradient (m) and intercept (c), e.g. g = 4π²/m;
@@ -878,33 +1184,46 @@ const Graph = (() => {
       else {
         A = Fit.autoLines(FP);
         if (!A) msg = 'All the x values are the same, so no straight line can be drawn.';
-        else if (g.fit === 'hand') L = g.hand ? { best: g.hand.best, max: g.hand.max, min: g.hand.min } : null;
+        else if (g.fit === 'hand') L = !g.hand ? null : A.noBars ? { best: g.hand.best, max: null, min: null } : { best: g.hand.best, max: g.hand.max, min: g.hand.min };
         else L = { best: A.best, max: A.max, min: A.min };
       }
     }
     return { xc, yc, series, all, fitRun, FP, A, L, msg, S: scale(all, g) };
   }
 
+  // a value written with the decimals that an uncertainty sets, and a power of ten shared with the best-fit line (so Max and Min
+  // read like the line of best fit); a value that rounds to zero loses its minus sign, and the minus is always a true minus
+  const sciE = (v, u) => { if (!isFinite(u) || u <= 0) return 0; const P = Math.floor(Math.log10(Math.max(Math.abs(v), u))); return P >= 5 || P <= -4 ? P : 0; };
+  function sciNum(v, u, E) {
+    const dp = uncDp(u / 10 ** E);
+    const s = dp === null ? fmt(Math.abs(v)) : fixedDp(Math.abs(v) / 10 ** E, dp);
+    const zero = dp === null ? v === 0 : +s === 0;
+    return { abs: E && dp !== null ? `${s}×10${sup(E)}` : s, neg: v < 0 && !zero };
+  }
+  const signedNum = (v, u, E) => { const r = sciNum(v, u, E); return (r.neg ? '−' : '') + r.abs; };
+
   // the equations of the three lines as text: y = (m ± Δm) x + (c ± Δc) for the line of best fit, and plain values for Max and Min
   function equations(an, g) {
     const { L, xc, yc } = an; if (!L || !L.best) return null;
     const F = Fit.facts(L), par = (t) => /^\(/.test(t) ? t : `(${t})`;
-    const dpm = uncDp(F.dm), dpc = uncDp(F.dc);
-    const num = (v, dp) => dp === null ? fmt(Math.abs(v)) : fixedDp(Math.abs(v), dp);
-    const out = {};
+    const Em = sciE(F.b.m, F.dm), Ec = sciE(F.b.c, F.dc), out = {};
     for (const k of ['best', 'max', 'min']) {
       if (!L[k]) continue;
-      const l = Fit.lineOf(L[k]), sign = l.c < 0 ? '−' : '+';
-      if (k === 'best' && isFinite(F.dm) && isFinite(F.dc) && F.dm > 0 && F.dc > 0) out[k] = `y = ${par(pm(l.m, F.dm))} x ${sign} ${par(pm(Math.abs(l.c), F.dc))}`;
-      else out[k] = `y = ${(l.m < 0 ? '−' : '') + num(l.m, dpm)} x ${sign} ${num(l.c, dpc)}`;
+      const l = Fit.lineOf(L[k]), cn = sciNum(l.c, F.dc, Ec), sign = cn.neg ? '−' : '+';
+      const mText = k === 'best' && F.dm > 0 ? par(pm(l.m, F.dm)) : signedNum(l.m, F.dm, Em);
+      const cText = k === 'best' && F.dc > 0 ? par(pm(Math.abs(l.c), F.dc)) : cn.abs;
+      out[k] = `y = ${mText} x ${sign} ${cText}`;
     }
     const gu = yc && xc ? umul(yc.unit, upow(xc.unit, -1)) : '', cu = yc ? yc.unit : '';
     const named = (c, v) => c && (c.unit || c.sym !== v) ? `${v} = ${c.sym}${c.unit ? ' in ' + c.unit : ''}` : '';
     out.notes = [[named(yc, 'y'), named(xc, 'x')].filter(Boolean).join(', ')].filter(Boolean).map(t => t + '.');
-    if (g.fit === 'hand' && an.FP && ['best', 'max', 'min'].some(k => L[k] && Fit.misses(L[k], an.FP))) out.notes.push('Warning: a line misses some error bars.');
+    if (g.fit === 'hand' && an.FP && !(an.A && an.A.noBars) && ['best', 'max', 'min'].some(k => L[k] && Fit.misses(L[k], an.FP))) out.notes.push('Warning: a line misses some error bars.');
     if (gu || cu) out.notes.push(`Gradient in ${gu || '(no unit)'}, intercept in ${cu || '(no unit)'}.`);
     return out;
   }
+
+  // the line that By Hand moves: only the LOBF when there are no error bars
+  const handLine = (an, g) => an.A && an.A.noBars ? 'best' : g.handLine;
 
   // the SVG for graph g; o: { layout, print }
   function svg(doc, an, g, gi, o = {}) {
@@ -934,33 +1253,36 @@ const Graph = (() => {
     // lines first, so the points sit on top
     s += `<clipPath id="clip${gi}"><rect x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}"/></clipPath><g clip-path="url(#clip${gi})">`;
     const seg = (l, color, dash, width) => { const { m, c } = Fit.lineOf(l); return `<line x1="${X(S.x0)}" y1="${Y(m * S.x0 + c)}" x2="${X(S.x1)}" y2="${Y(m * S.x1 + c)}" stroke="${color}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`; };
-    const hand = g.fit === 'hand' && !print;
+    const hand = g.fit === 'hand' && !print, moving = handLine(an, g);
     const show = g.show || { best: true, max: true, min: true };
     if (L) for (const ln of [LINE.max, LINE.min, LINE.best]) {
       if (!L[ln.k] || !show[ln.k]) continue;
-      const faded = hand && g.handLine !== ln.k;
+      const faded = hand && moving !== ln.k;
       s += `<g class="fitline" data-line="${ln.k}"${faded ? ' opacity="0.5"' : ''}>${seg(L[ln.k], ln.color, ln.dash, ln.width)}</g>`;
     }
     s += '</g>';
     const SHAPES = ['circle', 'square', 'triangle', 'diamond'];
     const mark = (shape, cx, cy, r, attrs) => shape === 'square' ? `<rect x="${cx - r * 0.9}" y="${cy - r * 0.9}" width="${r * 1.8}" height="${r * 1.8}" ${attrs}/>` : shape === 'triangle' ? `<path d="M${cx} ${cy - r * 1.2}L${cx + r * 1.15} ${cy + r * 0.85}L${cx - r * 1.15} ${cy + r * 0.85}Z" ${attrs}/>` : shape === 'diamond' ? `<path d="M${cx} ${cy - r * 1.3}L${cx + r * 1.3} ${cy}L${cx} ${cy + r * 1.3}L${cx - r * 1.3} ${cy}Z" ${attrs}/>` : `<circle cx="${cx}" cy="${cy}" r="${r}" ${attrs}/>`;
     const shapeOf = (run) => SHAPES[Math.max(0, doc.runs.findIndex(r => r.id === run.id)) % SHAPES.length];
+    // with several runs, the end caps of short error bars would hide the marker shapes: leave those caps off and give markers a white edge
+    const many = series.filter(x => x.P.length).length > 1, edge = many ? ' stroke="#fff" stroke-width="1"' : '';
+    const cap = (half, x1, y1, x2, y2, c) => many && half < 6 ? '' : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.5"/>`;
     for (const { run, P } of series) {
       const shape = shapeOf(run);
       for (const p of P) {
         const cx = X(p.X), cy = Y(p.Y), c = p.off ? '#A0A8B4' : run.color;
-        if (p.eY) { const a = Y(p.Y - p.eY), b = Y(p.Y + p.eY); s += `<line x1="${cx}" y1="${a}" x2="${cx}" y2="${b}" stroke="${c}" stroke-width="1.5"/><line x1="${cx - 4}" y1="${a}" x2="${cx + 4}" y2="${a}" stroke="${c}" stroke-width="1.5"/><line x1="${cx - 4}" y1="${b}" x2="${cx + 4}" y2="${b}" stroke="${c}" stroke-width="1.5"/>`; }
-        if (p.eX) { const a = X(p.X - p.eX), b = X(p.X + p.eX); s += `<line x1="${a}" y1="${cy}" x2="${b}" y2="${cy}" stroke="${c}" stroke-width="1.5"/><line x1="${a}" y1="${cy - 4}" x2="${a}" y2="${cy + 4}" stroke="${c}" stroke-width="1.5"/><line x1="${b}" y1="${cy - 4}" x2="${b}" y2="${cy + 4}" stroke="${c}" stroke-width="1.5"/>`; }
+        if (p.eY) { const a = Y(p.Y - p.eY), b = Y(p.Y + p.eY); s += `<line x1="${cx}" y1="${a}" x2="${cx}" y2="${b}" stroke="${c}" stroke-width="1.5"/>${cap(Math.abs(b - a) / 2, cx - 4, a, cx + 4, a, c)}${cap(Math.abs(b - a) / 2, cx - 4, b, cx + 4, b, c)}`; }
+        if (p.eX) { const a = X(p.X - p.eX), b = X(p.X + p.eX); s += `<line x1="${a}" y1="${cy}" x2="${b}" y2="${cy}" stroke="${c}" stroke-width="1.5"/>${cap(Math.abs(b - a) / 2, a, cy - 4, a, cy + 4, c)}${cap(Math.abs(b - a) / 2, b, cy - 4, b, cy + 4, c)}`; }
         s += p.off
           ? `<g class="pt" data-run="${run.id}" data-row="${p.row}">${mark(shape, cx, cy, 4.5, `fill="#fff" stroke="${c}" stroke-width="1.5"`)}<path d="M${cx - 6} ${cy - 6}L${cx + 6} ${cy + 6}M${cx - 6} ${cy + 6}L${cx + 6} ${cy - 6}" stroke="${c}" stroke-width="1.5"/></g>`
-          : mark(shape, cx, cy, 4.5, `class="pt" data-run="${run.id}" data-row="${p.row}" fill="${c}"`);
+          : mark(shape, cx, cy, 4.5, `class="pt" data-run="${run.id}" data-row="${p.row}" fill="${c}"${edge}`);
       }
     }
     // handles for lines drawn by hand: the line being moved has big handles, the others small ones
     if (hand && g.hand) {
-      for (const k of ['max', 'min', 'best'].sort((a, b) => (a === g.handLine) - (b === g.handLine))) {
-        const l = g.hand[k]; if (!l || !show[k]) continue;
-        const on = g.handLine === k;
+      for (const k of ['max', 'min', 'best'].sort((a, b) => (a === moving) - (b === moving))) {
+        const l = L && L[k]; if (!l || !show[k]) continue;
+        const on = moving === k;
         for (const h of ['1', '2']) s += `<circle class="handle${on ? ' on' : ''}" data-g="${gi}" data-line="${k}" data-h="${h}" cx="${X(l['x' + h])}" cy="${Y(l['y' + h])}" r="${on ? 8 : 5}" fill="${LINE[k].color}" fill-opacity="${on ? 0.95 : 0.6}" stroke="#fff" stroke-width="2"/>`;
       }
     }
@@ -985,21 +1307,27 @@ const Graph = (() => {
     }
     let capH = 0;
     const small = W < 500 || H < 400, fs = W < 500 ? 10.5 : 12.5, cw = fs * 0.54, rowH = small ? 20 : 24, head = print ? 12 : small ? 8 : 30, top = print ? 20 : small ? 20 : 44, nfs = 11.5;
+    // a small graph has no room for the notes (the axes give the units), but a warning always shows
+    if (eq && mode === 'graph' && !print && W < 500) eq.notes = eq.notes.filter(t => /^Warning/.test(t));
     const rows = eq ? LINES.filter(ln => L[ln.k] && (!print || show[ln.k]) && (mode !== 'caption' || show[ln.k])) : [];
     if (eq && rows.length && mode === 'graph') {
       // a box inside the graph that can be dragged, with a tick for each line
       const pad = 10, nameW = 8 * 5 + 6, eqX = print ? 80 : 98, eqW = Math.max(...rows.map(ln => eq[ln.k].length)) * cw;
       const noteW = Math.max(0, ...eq.notes.map(t => t.length)) * 6.3;
-      const bw = Math.min(plotW - 12, Math.max(eqX + nameW - 36 + eqW + pad, noteW + 2 * pad, 140)), bh = head + rows.length * rowH + eq.notes.length * 15 + 8;
+      const bw = Math.min(plotW - 12, Math.max(eqX + nameW - 36 + eqW + pad, noteW + 2 * pad, 140)), bh = head + rows.length * rowH + eq.notes.length * 15 + (eq.notes.length ? 14 : 2);
       const pos = g.eqPos && isFinite(g.eqPos.fx) ? g.eqPos : null;
-      const bx = Math.max(M.l + 2, Math.min(W - M.r - bw - 2, pos ? M.l + pos.fx * plotW : M.l + 10)), by = Math.max(M.t + 2, Math.min(H - M.b - bh - 2, pos ? M.t + pos.fy * (H - M.t - M.b) : Math.max(M.t + 10, legendBottom + 2)));
+      // until it is dragged, the box sits in the corner that hides the fewest points
+      const yTop = Math.max(M.t + 10, legendBottom + 2), yLow = H - M.b - bh - 10, xR = W - M.r - bw - 10;
+      const hides = ([x, y]) => all.filter(p => { const px = X(p.X), py = Y(p.Y); return px > x - 6 && px < x + bw + 6 && py > y - 6 && py < y + bh + 6; }).length;
+      const spot = pos ? null : [[M.l + 10, yTop], [xR, yLow], [xR, yTop], [M.l + 10, yLow]].reduce((a, b) => hides(b) < hides(a) ? b : a);
+      const bx = Math.max(M.l + 2, Math.min(W - M.r - bw - 2, pos ? M.l + pos.fx * plotW : spot[0])), by = Math.max(M.t + 2, Math.min(H - M.b - bh - 2, pos ? M.t + pos.fy * (H - M.t - M.b) : spot[1]));
       s += `<g class="eqbox" data-g="${gi}" data-x="${bx}" data-y="${by}" data-w="${bw}" data-h="${bh}" transform="translate(${bx} ${by})" font-size="${fs}"${print ? '' : ' style="cursor:move"'}><rect width="${bw}" height="${bh}" rx="6" fill="#fff" fill-opacity="0.82" stroke="#CBD2DB"/>`;
       if (!print && !small) s += `<text x="10" y="18" fill="#5B6675" font-weight="700" font-size="11">LINEAR FIT</text><text x="${bw - 8}" y="18" fill="#2563EB" font-size="11" text-anchor="end">Drag to move</text>`;
       rows.forEach((ln, i) => {
         const y = top + i * rowH, on = !!show[ln.k], x = print ? 10 : 30;
         s += `<g class="legend-line" data-g="${gi}" data-line="${ln.k}"${on ? '' : ' opacity="0.45"'}>${print ? '' : `<rect x="4" y="${y - 12}" width="${bw - 8}" height="22" fill="transparent"/><rect x="10" y="${y - 6}" width="13" height="13" rx="3" fill="${on ? ln.color : '#fff'}" stroke="${ln.color}" stroke-width="1.5"/>${on ? `<path d="M13 ${y} l3 3.5 5 -7" stroke="#fff" stroke-width="1.8" fill="none"/>` : ''}`}<line x1="${x}" y1="${y - 1}" x2="${x + 22}" y2="${y - 1}" stroke="${ln.color}" stroke-width="${ln.width}"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="${x + 28}" y="${y + 4}" fill="${ln.color}" font-weight="700"${on ? '' : ' text-decoration="line-through"'}>${ln.name}</text><text x="${eqX + nameW - 36}" y="${y + 4}" fill="${col.ink}" font-weight="${ln.k === 'best' ? 600 : 500}">${esc(eq[ln.k])}</text></g>`;
       });
-      const ny0 = top + rows.length * rowH - 8;
+      const ny0 = top + rows.length * rowH - 2;
       eq.notes.forEach((t, i) => { s += `<text x="10" y="${ny0 + 4 + i * 15}" fill="${col.muted}" font-size="${nfs}">${esc(t)}</text>`; });
       s += '</g>';
     } else if (eq && rows.length && mode === 'caption') {
@@ -1018,12 +1346,25 @@ const Graph = (() => {
     return { svg: s.replace(/@@HT@@/g, H + capH) + '</svg>', X, Y, S, W, H, M, totalH: H + capH };
   }
 
+  // one line with the results, for the small graphs in the four-graph view (HTML)
+  function summary(an, g) {
+    const { xc, yc, L, msg } = an;
+    if (g.fit === 'none') return '';
+    if (msg) return `<p class="note">${esc(msg)}</p>`;
+    if (!L || !L.best) return '';
+    const F = Fit.facts(L), minus = (t) => t.replace(/^-/, '−'), val = (v, u) => isFinite(u) ? pm(v, u) : minus(fmt(v)), out = [];
+    out.push(`Gradient <b class="grad">${val(F.b.m, F.dm)}</b> ${esc(umul(yc.unit, upow(xc.unit, -1)))}`, `Intercept <b>${val(F.b.c, F.dc)}</b> ${esc(yc.unit)}`);
+    const Q = g.quantity;
+    if (Q.expr) try { const r = Fit.quantity(Q.expr, F); if (isFinite(r.v)) out.push(`${esc(Q.name || 'Quantity')} = <b class="q-sum">${val(r.v, r.u)}</b> ${esc(Q.unit)}`); } catch (e) { /* the full card says what is wrong */ }
+    return `<p class="sum">${out.map(t => `<span>${t}</span>`).join('')}</p>`;
+  }
+
   // the gradient and intercept cards (HTML)
   function results(doc, an, g) {
     const { xc, yc, L, A, FP, msg, fitRun, series } = an;
     if (g.fit === 'none') return '';
     if (msg) return `<p class="note">${esc(msg)}</p>`;
-    if (!L || !L.best) return g.fit === 'hand' ? '<p class="note">Press <b>Draw Lines</b> to place the three lines, then drag their round handles.</p>' : '';
+    if (!L || !L.best) return g.fit === 'hand' ? '<p class="note">Press <b>Reset Lines</b> to place the three lines, then drag their round handles.</p>' : '';
     const F = Fit.facts(L), gu = umul(yc.unit, upow(xc.unit, -1)) || '(no unit)', cu = yc.unit || '';
     const runNote = series.filter(x => x.P.length).length > 1 ? ` · ${esc(fitRun.run.name)}` : '';
     const rangeNote = g.range ? ' · selected range' : '';
@@ -1031,26 +1372,137 @@ const Graph = (() => {
     const noBars = A && A.noBars;
     let why = noBars ? 'No error bars, so no Max and Min lines' : '± from the Max and Min lines';
     if (A && !noBars && A.throughAll === false && g.fit === 'auto') why = 'No line passes through every bar: ± from the end points';
-    if (g.fit === 'hand' && miss.some(Boolean)) why = `Lines miss ${Math.max(...miss)} error bar${Math.max(...miss) > 1 ? 's' : ''}: check them`;
-    const gdpv = uncDp(F.dm), gdp = (v) => gdpv === null || !isFinite(F.dm) ? fmt(v) : fixedDp(v, gdpv);
-    const gtxt = isFinite(F.dm) ? pm(F.b.m, F.dm) : fmt(F.b.m), ctxt = isFinite(F.dc) ? pm(F.b.c, F.dc) : fmt(F.b.c);
+    if (g.fit === 'hand' && !noBars && miss.some(Boolean)) why = `Lines miss ${Math.max(...miss)} error bar${Math.max(...miss) > 1 ? 's' : ''}: check them`;
+    const Em = sciE(F.b.m, F.dm), gdp = (v) => signedNum(v, F.dm, Em), minus = (t) => t.replace(/^-/, '−');
+    const gtxt = isFinite(F.dm) ? pm(F.b.m, F.dm) : minus(fmt(F.b.m)), ctxt = isFinite(F.dc) ? pm(F.b.c, F.dc) : minus(fmt(F.b.c));
     const origin = isFinite(F.dc) && Math.abs(F.b.c) <= F.dc ? 'Through the origin within uncertainty' : isFinite(F.dc) ? 'Not through the origin' : '';
     let q = '';
     const Q = g.quantity;
     if (Q.expr) {
-      try { const r = Fit.quantity(Q.expr, F); q = `<b class="q-val">${isFinite(r.u) && r.u > 0 ? pm(r.v, r.u) : fmt(r.v)}</b> <span class="unit">${esc(Q.unit)}</span>`; }
+      try {
+        const r = Fit.quantity(Q.expr, F), p = pctUnc(r.v, r.u);
+        q = `<b class="q-val">${isFinite(r.u) && r.u > 0 ? pm(r.v, r.u) : fmt(r.v)}</b> <span class="unit">${esc(Q.unit)}</span>${p ? ` <span class="k pct">(${p})</span>` : ''}`;
+        const K = compareKnown(r.v, r.u, Q.known);
+        if (K) q += `<div class="k known-out">${fmt(K.diff, 2)} % from the known value${K.within === null ? '' : K.within ? ', which lies within the uncertainty' : ', which lies outside the uncertainty'}</div>`;
+      }
       catch (e) { q = `<span class="bad">${esc(e.message)}</span>`; }
     }
-    return `<div class="cards">
-      <div class="card"><div class="k">Gradient (LOBF)${runNote}${rangeNote}</div><div class="v grad">${gtxt} <span class="unit">${esc(gu)}</span></div>${F.mx && F.mn ? `<div class="k lines-k"><span style="color:${LINE.max.color}">Max ${gdp(F.mx.m)}</span> · <span style="color:${LINE.min.color}">Min ${gdp(F.mn.m)}</span></div>` : ''}<div class="k">${esc(why)}</div></div>
-      <div class="card"><div class="k">Intercept</div><div class="v">${ctxt} <span class="unit">${esc(cu)}</span></div><div class="k">${esc(origin)}</div></div>
+    return `${g.note ? `<p class="note st-note">${esc(g.note)}</p>` : ''}<div class="cards">
+      <div class="card"><div class="k">Gradient (LOBF)${runNote}${rangeNote}</div><div class="v grad">${gtxt} <span class="unit">${esc(gu)}</span></div>${F.mx && F.mn ? `<div class="k lines-k"><span style="color:${LINE.max.color}">Max ${gdp(F.mx.m)}</span> · <span style="color:${LINE.min.color}">Min ${gdp(F.mn.m)}</span></div>` : ''}<div class="k">${esc(why)}</div>${pctUnc(F.b.m, F.dm) ? `<div class="k pct">Percentage uncertainty ${pctUnc(F.b.m, F.dm)}</div>` : ''}</div>
+      <div class="card"><div class="k">Intercept</div><div class="v">${ctxt} <span class="unit">${esc(cu)}</span></div><div class="k">${esc(origin)}</div>${isFinite(F.dc) && Math.abs(F.b.c) > F.dc && pctUnc(F.b.c, F.dc) ? `<div class="k pct">Percentage uncertainty ${pctUnc(F.b.c, F.dc)}</div>` : ''}</div>
       <div class="card q" data-g="${doc.graphs.indexOf(g)}"><div class="k">Quantity from gradient</div>
         <div class="q-edit"><input class="q-name" placeholder="symbol" value="${esc(Q.name)}" aria-label="Quantity symbol"> = <input class="q-expr" placeholder="formula in m, c" value="${esc(Q.expr)}" aria-label="Formula using m (gradient) and c (intercept)"> <input class="q-unit" placeholder="m s⁻²" value="${esc(Q.unit)}" aria-label="Unit"></div>
+        ${Q.expr ? `<div class="q-edit"><label class="k" for="q-known-${doc.graphs.indexOf(g)}">Known value</label> <input class="q-known" id="q-known-${doc.graphs.indexOf(g)}" placeholder="e.g. 9.81" value="${esc(Q.known)}" inputmode="decimal" title="A value from the data booklet or a textbook, to compare your result with"></div>` : ''}
         <div class="q-out">${q || '<span class="k">Type a formula using m (gradient) and c (intercept)</span>'}</div></div>
     </div>`;
   }
 
-  return { svg, analyse, results, SIZES, M, scale, LINES };
+  return { handLine, summary, svg, analyse, results, equations, SIZES, M, scale, LINES };
+})();
+
+// ===== 45-straighten.js =====
+// ---------- Straighten the Graph: re-plot a curve seven ways so the student can find the straight one ----------
+// The IB route: turn the expected relationship into a straight line, then get the uncertainty from the Max and Min lines.
+// The previews only hint at which is straightest: the student's theory decides.
+const Straighten = (() => {
+  // x and y are the column symbols as they appear in formulas; X and Y are the same as display text
+  const KINDS = [
+    { k: 'ysq', fy: (y) => y * y, yf: (s) => `${s}^2`, title: (X, Y) => `${Y}² against ${X}`, rel: (X, Y) => `${Y}² ∝ ${X}`, mean: (X, Y) => `The gradient is k in ${Y}² = k${X}.` },
+    { k: 'sq', fx: (x) => x * x, xf: (s) => `${s}^2`, title: (X, Y) => `${Y} against ${X}²`, rel: (X, Y) => `${Y} ∝ ${X}²`, mean: (X, Y) => `The gradient is k in ${Y} = k${X}².` },
+    { k: 'sqrt', fx: Math.sqrt, xf: (s) => `sqrt(${s})`, title: (X, Y) => `${Y} against √${X}`, rel: (X, Y) => `${Y} ∝ √${X}`, mean: (X, Y) => `The gradient is k in ${Y} = k√${X}.` },
+    { k: 'inv', fx: (x) => 1 / x, xf: (s) => `1/${s}`, title: (X, Y) => `${Y} against 1/${X}`, rel: (X, Y) => `${Y} ∝ 1/${X}`, mean: (X, Y) => `The gradient is k in ${Y} = k/${X}.` },
+    { k: 'inv2', fx: (x) => 1 / (x * x), xf: (s) => `1/${s}^2`, title: (X, Y) => `${Y} against 1/${X}²`, rel: (X, Y) => `${Y} ∝ 1/${X}²`, mean: (X, Y) => `The gradient is k in ${Y} = k/${X}².` },
+    { k: 'pow', fx: Math.log, fy: Math.log, xf: (s) => `ln(${s})`, yf: (s) => `ln(${s})`, title: (X, Y) => `ln ${Y} against ln ${X}`, rel: (X, Y) => `${Y} = k${X}ⁿ`, mean: (X, Y) => `The gradient is the power n in ${Y} = k${X}ⁿ, and the intercept is ln k.` },
+    { k: 'exp', fy: Math.log, yf: (s) => `ln(${s})`, title: (X, Y) => `ln ${Y} against ${X}`, rel: (X, Y) => `${Y} = A e^(k${X})`, mean: (X, Y) => `The gradient is k in ${Y} = A e^(k${X}), and the intercept is ln A.` },
+  ];
+  const ref = (sym) => /^[\p{L}_][\p{L}\p{N}_]*$/u.test(sym) && !/[²³]/.test(sym) ? sym : `[${sym}]`;
+
+  const shown = (sym) => ref(sym) === sym ? sym : `(${sym})`;
+
+  // how far the points are from their own best straight line: the RMS residual as a fraction of the y range
+  function straightness(P) {
+    const n = P.length; if (n < 3) return null;
+    const mx = P.reduce((a, p) => a + p.x, 0) / n, my = P.reduce((a, p) => a + p.y, 0) / n;
+    const sxx = P.reduce((a, p) => a + (p.x - mx) ** 2, 0); if (!(sxx > 0)) return null;
+    const m = P.reduce((a, p) => a + (p.x - mx) * (p.y - my), 0) / sxx, c = my - m * mx;
+    const span = Math.max(...P.map(p => p.y)) - Math.min(...P.map(p => p.y)); if (!(span > 0)) return null;
+    const rms = Math.sqrt(P.reduce((a, p) => a + (p.y - m * p.x - c) ** 2, 0) / n);
+    return { m, c, r: rms / span };
+  }
+  // Straight, Nearly straight or Still curved
+  const verdict = (s) => !s ? { tag: 'Not enough points', cls: 'none' } : s.r < 0.012 ? { tag: 'Straight', cls: 'ok' } : s.r < 0.03 ? { tag: 'Nearly straight', cls: 'near' } : { tag: 'Still curved', cls: 'bad' };
+
+  // the options for points P ({ X, Y } as plotted, struck-out points already left out) and the x and y columns
+  function options(P, xc, yc) {
+    // "T²" squared reads (T²)², not T²²
+    const sx = shown(xc.sym), sy = shown(yc.sym);
+    const tidy = (t) => [xc.sym, yc.sym].reduce((s, sym) => s.replace(new RegExp(`(?<![/√])\\(${sym.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)(?![²ⁿ])`, 'gu'), sym), t);
+    return KINDS.map(K => {
+      const fx = K.fx || ((x) => x), fy = K.fy || ((y) => y);
+      const Q = P.map(p => ({ x: fx(p.X), y: fy(p.Y) }));
+      const bad = Q.some(q => !isFinite(q.x) || !isFinite(q.y)) || (K.fx === Math.sqrt && P.some(p => p.X < 0));
+      const s = bad ? null : straightness(Q);
+      return {
+        k: K.k, title: tidy(K.title(sx, sy)), rel: tidy(K.rel(sx, sy)), meaning: tidy(K.mean(sx, sy)),
+        xf: K.xf ? K.xf(ref(xc.sym)) : null, yf: K.yf ? K.yf(ref(yc.sym)) : null,
+        points: bad ? [] : Q, fit: s,
+        verdict: bad ? { tag: 'Needs values above zero', cls: 'none' } : verdict(s),
+        ok: !bad && !!s,
+      };
+    });
+  }
+
+  // a small picture of one option (SVG text)
+  function thumb(o, w = 116, h = 74) {
+    if (!o.points.length) return `<svg class="st-thumb" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"></svg>`;
+    const xs = o.points.map(q => q.x), ys = o.points.map(q => q.y);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const px = (x) => 8 + (x1 > x0 ? (x - x0) / (x1 - x0) : 0.5) * (w - 16), py = (y) => h - 8 - (y1 > y0 ? (y - y0) / (y1 - y0) : 0.5) * (h - 16);
+    const line = o.fit ? `<line x1="${px(x0).toFixed(1)}" y1="${py(o.fit.m * x0 + o.fit.c).toFixed(1)}" x2="${px(x1).toFixed(1)}" y2="${py(o.fit.m * x1 + o.fit.c).toFixed(1)}" stroke="#C2410C" stroke-width="1.6"/>` : '';
+    return `<svg class="st-thumb" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${line}${o.points.map(q => `<rect x="${(px(q.x) - 2.5).toFixed(1)}" y="${(py(q.y) - 2.5).toFixed(1)}" width="5" height="5" fill="#2563EB"/>`).join('')}</svg>`;
+  }
+
+  // the column for a formula: an existing calculated column with the same formula, or a new one (not yet added)
+  function columnFor(doc, formula) {
+    const same = (a, b) => String(a).replace(/\s+/g, '') === String(b).replace(/\s+/g, '');
+    const have = doc.columns.find(c => c.kind === 'calc' && same(c.formula, formula));
+    if (have) return { col: have, isNew: false };
+    const syms = doc.columns.map(c => c.sym);
+    const ast = Formula.parse(formula, syms);
+    let sym = Formula.pretty(formula);
+    if (doc.columns.some(c => c.sym === sym)) sym = Model.freeSym(doc, sym);
+    const units = Object.fromEntries(doc.columns.map(c => [c.sym, c.unit]));
+    return { col: Model.newColumn(sym, Formula.unitOf(ast, units), { kind: 'calc', formula, unc: { kind: 'auto', val: 0, col: null } }), isNew: true };
+  }
+
+  // the graph to use for the straight line: the next one along, showing more graphs if needed
+  function targetGraph(doc) {
+    if (doc.layout === 1) return { gi: 1, layout: 2 };
+    if (doc.layout === 2) return doc.active === 0 ? { gi: 1, layout: 2 } : { gi: 2, layout: 4 };
+    return { gi: (doc.active + 1) % 4, layout: 4 };
+  }
+
+  // change doc: add the columns and set up the straight-line graph; returns the new graph's index
+  function apply(doc, gi0, o) {
+    const g0 = doc.graphs[gi0], xc = Model.col(doc, g0.x), yc = Model.col(doc, g0.y);
+    let x = xc, y = yc;
+    const at = Math.max(doc.columns.indexOf(xc), doc.columns.indexOf(yc)) + 1;
+    const add = [];
+    if (o.xf) { const r = columnFor(doc, o.xf); x = r.col; if (r.isNew) add.push(r.col); }
+    if (o.yf) { const r = columnFor(doc, o.yf); y = r.col; if (r.isNew) add.push(r.col); }
+    doc.columns.splice(at, 0, ...add);
+    const t = targetGraph(doc);
+    while (doc.graphs.length <= t.gi) doc.graphs.push(Model.newGraph(x.id, y.id));
+    const g = doc.graphs[t.gi], keep = g.id;
+    Object.assign(g, Model.newGraph(x.id, y.id), { id: keep, fitRun: g0.fitRun, origin: o.k !== 'pow' && o.k !== 'exp', note: `Straightened for ${o.rel}. ${o.meaning}` });
+    doc.layout = t.layout; doc.active = t.gi;
+    return { gi: t.gi, added: add.map(c => c.sym) };
+  }
+
+  // whether the graph is straight as it is
+  const already = (P) => verdict(straightness(P.map(p => ({ x: p.X, y: p.Y })))).cls === 'ok';
+
+  return { already, options, thumb, apply, straightness, verdict, columnFor, targetGraph, KINDS };
 })();
 
 // ===== 50-table.js =====
@@ -1061,18 +1513,30 @@ const Table = (() => {
   function showValue(c, r) {
     if (!r || r.v === null || r.v === undefined) return '';
     if (!isFinite(r.v)) return '—';
-    if (c.dp !== null && c.dp !== undefined && c.dp !== '') return r.v.toFixed(Math.max(0, Math.min(12, +c.dp)));
-    const dp = uncDp(r.u);
-    if (dp !== null && Math.abs(r.v) < 1e5 && dp >= -4) return fixedDp(r.v, dp);
-    return fmt(r.v, 3);
+    const noNegZero = (t) => t.replace(/^-(0(\.0+)?)$/, '$1'); // −0.0 reads as 0.0
+    if (c.dp !== null && c.dp !== undefined && c.dp !== '') return noNegZero(r.v.toFixed(Math.max(0, Math.min(12, +c.dp))));
+    const E = sharedExp(r), dp = uncDp(r.u / 10 ** E);
+    return dp === null ? fmt(r.v, 3) : noNegZero(fixedDp(r.v / 10 ** E, dp)) + (E ? `×10${sup(E)}` : '');
   }
-  // a Mean of Trials column keeps one number of decimal places: that of its largest uncertainty
-  function meanDp(c, rows) {
-    if (c.kind !== 'mean' || (c.dp !== null && c.dp !== undefined && c.dp !== '')) return null;
-    const d = rows.map(r => r && r.v !== null && r.v !== undefined && isFinite(r.u) ? uncDp(r.u) : null).filter(x => x !== null);
-    return d.length ? Math.min(...d) : null;
+  // the power of ten that a value and its uncertainty share, so 6.62×10⁻¹⁹ goes with ± 0.02×10⁻¹⁹ (0 for ordinary sizes)
+  function sharedExp(r) {
+    if (!isFinite(r.u) || r.u <= 0 || !isFinite(r.v)) return 0;
+    const P = Math.floor(Math.log10(Math.max(Math.abs(r.v), r.u)));
+    return P >= 5 || P <= -4 ? P : 0;
   }
-  const showUnc = (r) => !r || r.v === null || !isFinite(r.u) ? '' : r.u === 0 ? '0' : Math.abs(r.u) >= 1e5 || Math.abs(r.u) < 1e-4 ? `± ${fmt(r.u, 2)}` : `± ${fixedDp(r.u, uncDp(r.u))}`;
+  function showUnc(c, r) {
+    if (!r || r.v === null || !isFinite(r.u)) return '';
+    if (r.u === 0) return '0';
+    const E = c.dp !== null && c.dp !== undefined && c.dp !== '' ? 0 : sharedExp(r), u = Math.abs(r.u) / 10 ** E, dp = uncDp(u);
+    return dp > 12 || (!E && u >= 1e5) ? `± ${fmt(r.u, 2)}` : `± ${fixedDp(u, dp)}${E ? `×10${sup(E)}` : ''}`;
+  }
+
+  // one value in words, for a point on the graph: "L = 0.400 ± 0.005 m"
+  function readout(c, row, r) {
+    if (!r || r.v === null || !isFinite(r.v)) return `${c.sym} = —`;
+    const v = c.kind === 'data' ? Model.cellText(c, row) : showValue(c, r), u = !isFinite(r.u) || !r.u ? '' : c.kind === 'data' ? ` ± ${+r.u.toPrecision(2)}` : ` ${showUnc(c, r)}`;
+    return `${c.sym} = ${v.replace(/^-/, '−')}${u}${c.unit ? ' ' + c.unit : ''}`;
+  }
 
   function html(doc, C, runIdx, selCol, hiRow) {
     const run = doc.runs[runIdx];
@@ -1085,20 +1549,18 @@ const Table = (() => {
     }
     h += '</tr></thead><tbody>';
     const rows = C.vals[run.id] || [], n = run.rows.length + 1;
-    const mdps = new Map(cols.map(c => [c.id, meanDp(c, rows.map(r => r && r[c.id]))]));
     for (let i = 0; i < n; i++) {
       const row = run.rows[i], r = rows[i] || {}, off = row && row.off;
       h += `<tr class="${off ? 'off' : ''}${hiRow === i ? ' hi' : ''}" data-row="${i}"><td class="gutter">${row ? `<button class="rownum" data-row="${i}" aria-label="${off ? 'Bring back' : 'Strike out'} row ${i + 1}" title="${off ? 'Put this row back into fits' : 'Strike this row out of fits'}">${i + 1}</button>` : `<span class="rownum new">${i + 1}</span>`}</td>`;
       for (const c of cols) {
-        const mdp = mdps.get(c.id);
         if (c.kind === 'data') {
           const shown = Model.cellText(c, row);
           h += `<td><input class="cell" data-row="${i}" data-col="${c.id}" value="${esc(shown)}" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="${esc(c.sym)} row ${i + 1}"></td>`;
         } else {
           const x = r[c.id];
-          h += `<td class="calc${x && x.bad ? ' bad' : ''}">${x && x.bad ? '—' : esc(mdp !== null && mdp !== undefined && x && x.v !== null && isFinite(x.v) ? fixedDp(x.v, mdp) : showValue(c, x))}</td>`;
+          h += `<td class="calc${x && x.bad ? ' bad' : ''}">${x && x.bad ? '—' : esc(showValue(c, x))}</td>`;
         }
-        if (Model.showsDelta(c)) h += `<td class="calc muted">${esc(mdp !== null && mdp !== undefined && r[c.id] && r[c.id].v !== null && isFinite(r[c.id].u) && r[c.id].u > 0 ? '± ' + fixedDp(r[c.id].u, mdp) : showUnc(r[c.id]))}</td>`;
+        if (Model.showsDelta(c)) h += `<td class="calc muted">${esc(showUnc(c, r[c.id]))}</td>`;
       }
       h += '</tr>';
     }
@@ -1107,7 +1569,7 @@ const Table = (() => {
 
   function runTabs(doc, runIdx) {
     let h = '<div class="runs" role="tablist">';
-    doc.runs.forEach((r, i) => { h += `<button class="run-tab${i === runIdx ? ' on' : ''}" data-run="${i}" role="tab" aria-selected="${i === runIdx}"><span class="dot" style="background:${r.color}"></span>${esc(r.name)}</button>`; });
+    doc.runs.forEach((r, i) => { h += `<button class="run-tab${i === runIdx ? ' on' : ''}" data-run="${i}" role="tab" aria-selected="${i === runIdx}"><span class="dot" style="background:${esc(r.color)}"></span>${esc(r.name)}</button>`; });
     return h + '<button class="run-add" title="Add a run: the same columns, new data">+ New Run</button></div>';
   }
 
@@ -1149,6 +1611,7 @@ const Table = (() => {
     if (c.kind === 'calc' && u === 'auto') h += '<p class="help">Uncertainty worked out with the IB rules: add absolute uncertainties for + and −, add fractional uncertainties for × and ÷, and multiply the fractional uncertainty by n for a power. For sin, cos and tan it is half the range.</p>';
     if (c.kind === 'mean' && u === 'auto') h += '<p class="help">The uncertainty of the mean is half the range of the trials, ½(max − min), or the largest trial uncertainty if that is bigger.</p>';
     const used = Model.usedBy(doc, c.id);
+    if (c.kind === 'calc' || c.kind === 'mean') h += `<div class="fields"><button class="sm" data-act="col-working" title="A sample calculation for one row, with the uncertainty step by step">Show Working</button></div>`;
     h += `<div class="panel-f">${used.length ? `<span class="help">Used by ${used.map(o => esc(o.sym)).join(', ')}</span>` : ''}<span class="grow"></span><button class="sm danger" data-act="col-delete">Delete Column</button></div>`;
     return h + '</div>';
   }
@@ -1163,7 +1626,47 @@ const Table = (() => {
       <div class="panel-f"><span class="grow"></span><button class="primary sm" data-act="mean-make">Make Mean Column</button></div></div>`;
   }
 
-  return { html, runTabs, panel, meanForm, showValue };
+  // Show Working: a sample calculation for one row of a calculated or Mean of Trials column, as plain text
+  function working(doc, C, colId, runId, rowIdx) {
+    const c = Model.col(doc, colId), run = doc.runs.find(r => r.id === runId) || doc.runs[0];
+    if (!c || !run) return '';
+    const row = run.rows[rowIdx], vals = (C.vals[run.id] || [])[rowIdx];
+    const unit = c.unit ? ' ' + c.unit : '', where = `${doc.runs.length > 1 ? run.name + ', ' : ''}row ${rowIdx + 1}`;
+    const x = vals && vals[c.id];
+    if (!row || !x || x.v === null || !isFinite(x.v)) return `Sample calculation: ${c.sym} (${where})\n\nThis row has no value for ${c.sym}. Choose a row with data.`;
+    const typed = (o) => { const t = row.s && row.s[o.id]; return o.kind !== 'data' ? showValue(o, vals[o.id]) : t && String(t).trim() ? String(t).trim() : String(vals[o.id].v); };
+    const head = `Sample calculation: ${c.sym} (${where})`;
+    const result = `Result: ${c.sym} = ${pm(x.v, x.u)}${unit}`;
+    const own = c.unc.kind === 'abs' ? `The uncertainty is set for this column: ± ${c.unc.val}${unit}.`
+      : c.unc.kind === 'pct' ? `The uncertainty is set for this column: ± ${c.unc.val} %, so Δ${c.sym} = ${fmt(x.u, 3)}${unit}.`
+      : c.unc.kind === 'col' ? `The uncertainty comes from the column ${(Model.col(doc, c.unc.col) || {}).sym || '?'}: Δ${c.sym} = ${fmt(x.u, 3)}${unit}.`
+      : c.unc.kind === 'none' ? 'This column is set to have no uncertainty.' : null;
+    if (c.kind === 'mean') {
+      const src = c.sources.map(id => Model.col(doc, id)).filter(o => o && vals[o.id] && vals[o.id].v !== null);
+      const vs = src.map(o => vals[o.id].v), lo = Math.min(...vs), hi = Math.max(...vs);
+      const lines = [head, '', `${c.sym} = (${src.map(o => o.sym).join(' + ')}) / ${src.length}`, `  = (${src.map(typed).join(' + ')}) / ${src.length}`, `  = ${fmt(x.v, 4)}${unit}`, ''];
+      if (own) lines.push(own);
+      else {
+        lines.push('Uncertainty of a mean: half the range of the trials', `Δ${c.sym} = ½(max − min) = ½(${fmt(hi, 4)} − ${fmt(lo, 4)}) = ${fmt(x.half, 3)}${unit}`);
+        if (x.u > x.half + 1e-15) lines.push(`The largest trial uncertainty (${fmt(x.u, 3)}${unit}) is bigger, so it is used instead.`);
+      }
+      return lines.concat(['', result]).join('\n');
+    }
+    let ast; try { ast = Formula.parse(c.formula, doc.columns.filter(o => o.id !== c.id).map(o => o.sym)); } catch (e) { return head + '\n\n' + e.message; }
+    const env = {};
+    for (const s of Formula.vars(ast)) { const o = Model.colBySym(doc, s); const y = o && vals[o.id]; env[s] = { v: y ? y.v : NaN, u: y ? y.u || 0 : 0, s: o && o.kind === 'data' && y && y.v !== null ? typed(o) : undefined }; }
+    const w = Formula.working(ast, env, doc.angle, c.sym);
+    w.value[w.value.length - 1] += unit;
+    const lines = [head, '', ...w.value, ''];
+    const inputs = [...Formula.vars(ast)].map(s => { const o = Model.colBySym(doc, s), y = vals[o.id]; return `${s} = ${typed(o)}${y.u ? ' ± ' + fmt(y.u, 3).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') : ''}${o.unit ? ' ' + o.unit : ''}`; });
+    lines.splice(2, 0, 'Values used: ' + inputs.join(', '), '');
+    if (own) lines.push(own);
+    else if (!w.unc.length) lines.push('The values used have no uncertainty, so neither does the result.');
+    else { w.unc[w.unc.length - 1] += unit; lines.push('Uncertainty (IB rules)', ...w.unc); }
+    return lines.concat(['', result]).join('\n');
+  }
+
+  return { readout, html, runTabs, panel, meanForm, showValue, working };
 })();
 
 // ===== 60-files.js =====
@@ -1227,10 +1730,15 @@ const Files = (() => {
   }
 
   function splitRows(text) {
-    const t = String(text).replace(/\r\n?/g, '\n').replace(/\n+$/, '');
+    const t = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/\n+$/, '');
     if (!t) return [];
-    const first = t.split('\n')[0];
-    const delim = first.includes('\t') ? '\t' : (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : first.includes(',') ? ',' : '\t';
+    // the separator comes from the first line that has one: a title above the headings may have none, and "0,25" alone is a number
+    const lines = t.split('\n'), first = lines.slice(0, 12).find(l => /[\t;,]/.test(l) && !/^\s*[+\-−–]?\d*,\d+\s*$/.test(l)) || lines[0];
+    // columns lined up with spaces ("1.0 2.5"), as copied from a PDF
+    const cut = lines.filter(l => l.trim()).map(l => l.trim().split(/\s+/));
+    if (!/[\t;,]/.test(t) && cut.length > 1 && cut[0].length > 1 && cut.every(r => r.length === cut[0].length) && cut.slice(1).every(r => r.every(c => !Number.isNaN(parseNum(c)))) && lines.some(l => Number.isNaN(parseNum(l)) && /\d\s+[+\-−–.\d]/.test(l))) return cut;
+    const semis = (first.match(/;/g) || []).length, commas = (first.match(/,/g) || []).length, decimalCommas = commas > 0 && commas === (first.match(/\d,\d/g) || []).length;
+    const delim = first.includes('\t') ? '\t' : semis > 0 && (semis > commas || decimalCommas) ? ';' : commas ? ',' : '\t';
     const rows = []; let row = [], cell = '', inQ = false;
     for (let i = 0; i < t.length; i++) {
       const ch = t[i];
@@ -1243,42 +1751,88 @@ const Files = (() => {
     row.push(cell); rows.push(row);
     return rows.map(r => r.map(c => c.trim()));
   }
+  // cells such as "1,234": are they thousands or decimals? Other numbers in the same table often settle it ('' = nothing unclear)
+  function commaKind(rows) {
+    const cells = rows.flat();
+    if (!cells.some(unclearComma)) return '';
+    if (cells.some(c => /^[+\-−–]?\d*,\d+$/.test(c) && !unclearComma(c))) return 'decimal';
+    if (cells.some(c => /^[+\-−–]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(c) && !unclearComma(c))) return 'thousands';
+    return 'unclear';
+  }
+  const asThousands = (rows) => rows.map(r => r.map(c => unclearComma(c) ? c.replace(/,/g, '') : c));
   const isNumCell = (s) => s === '' || (parseNum(s) !== null && !Number.isNaN(parseNum(s)));
-  // "T / s", "T (s)", "T [s]" or just "T"
+  // "T / s", "T (s)", "T [s]", "1/L (m^-1)", "ln(T)" or just "T", with "± 0.01" or "± 1%" after it
   function parseHead(h) {
-    let s = String(h).trim(), unc;
-    const u = /^(.*?)\s*(?:±|\+\/-|\+-)\s*(\d*[.,]?\d+)\s*(.*)$/.exec(s);
-    if (u && u[1]) { unc = +u[2].replace(',', '.'); s = (u[1] + ' ' + (u[3] || '')).trim(); }
-    let m = /^(.+?)\s*\/\s*(.+)$/.exec(s), r;
-    if (m) r = { sym: m[1].trim(), unit: ibUnit(m[2]) };
-    else if ((m = /^(.+?)\s*[([]\s*([^)\]]*)\s*[)\]]$/.exec(s))) r = { sym: m[1].trim(), unit: ibUnit(m[2]) };
-    else if (unc !== undefined && (m = /^(\S+)\s+(\S.*)$/.exec(s))) r = { sym: m[1], unit: ibUnit(m[2]) };
-    else r = { sym: s || 'x', unit: '' };
-    if (unc !== undefined && isFinite(unc) && unc > 0) r.unc = unc;
+    const s = String(h).trim(), u = HEAD_UNC.exec(s);
+    if (!u || !u[1]) return symUnit(s, false);
+    let base = u[1], rest = u[5] || '';
+    if (u[2]) rest = rest.replace(/[)\]]/, ''); // "L / m (±0.001)"
+    else if (/[([][^)\]]*$/.test(base) && /[)\]]/.test(rest)) { base = base.replace(/[\s,;]+$/, '') + /[)\]]/.exec(rest)[0]; rest = rest.replace(/^[^)\]]*[)\]]/, ''); } // "L (m ± 0.001)"
+    rest = rest.trim();
+    // a unit after the ± number counts only when the heading has no other: "Time (s) ± 0.01 s" is in s
+    let r = symUnit(base, true);
+    if (rest && !r.unit && !/^(±|\+\/?-)/.test(rest)) { if (/^[/([]/.test(rest)) r = symUnit(`${base} ${rest}`, true); else r.unit = ibUnit(rest); }
+    const unc = headNum(u[3]);
+    if (isFinite(unc) && unc > 0) { r.unc = unc; if (u[4]) r.pct = true; }
     return r;
+  }
+  // before the ±, an opening bracket, the number (with e-3 or ×10^-3), a % sign, and what follows
+  const HEAD_UNC = /^(.*?)\s*([([]?)\s*(?:±|\+\/-|\+-)\s*((?:\d+[.,]?\d*|[.,]\d+)(?:[eE][+\-−]?\d+|\s*[×x*·]\s*10\s*(?:\^\s*\(?\s*[+\-−]?\d+\s*\)?|[+\-−]\d+|⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?)\s*(%?)\s*(.*)$/;
+  function headNum(t) {
+    const [, m, e] = /^([\d.,]+)(?:[eE]|\s*[×x*·]\s*10)?(.*)$/.exec(t);
+    const n = e.replace(/[\s^()]/g, '').replace(/[−⁻]/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => SUPR[c]);
+    return +`${m.replace(',', '.')}e${n || 0}`;
+  }
+  function symUnit(s, hasUnc) {
+    const bracket = /^(.+?)\s*[([]\s*([^()[\]]*)\s*[)\]]$/.exec(s), isFn = (t) => Formula.FUNCS.includes(t.trim());
+    let m, r;
+    if (/^\p{L}+\s*\([^()]*\)$/u.test(s) && isFn(s.split('(')[0])) r = { sym: s, unit: '' };
+    else if ((m = /^(1\s*\/\s*[^\s/([]+)(?:\s*\/\s*(.+)|\s*[([]\s*(.*?)\s*[)\]])?$/.exec(s))) r = { sym: m[1].replace(/\s+/g, ''), unit: ibUnit(m[2] || m[3] || '') };
+    else if ((m = /^(.+?)\s+\/\s+(.+)$/.exec(s))) r = { sym: m[1].trim(), unit: ibUnit(m[2]) };
+    else if (bracket && !bracket[1].includes('/')) r = { sym: bracket[1].trim(), unit: ibUnit(bracket[2]) };
+    else if ((m = /^([^(/]+?)\s*\/\s*(.+)$/.exec(s))) r = { sym: m[1].trim(), unit: ibUnit(m[2]) };
+    else if (bracket) r = { sym: bracket[1].trim(), unit: ibUnit(bracket[2]) };
+    else if (hasUnc && (m = /^(\S+)\s+([^\s\d].*)$/.exec(s))) r = { sym: m[1], unit: ibUnit(m[2]) };
+    else r = { sym: s || 'x', unit: '' };
+    r.sym = r.sym.replace(/\^2(?!\d)/g, '²').replace(/\^3(?!\d)/g, '³');
+    return r;
+  }
+  const headUnc = (p) => ({ kind: p.pct ? 'pct' : 'abs', val: p.unc, col: null });
+  // a table's heading row, read: { title, heads (or null), body }. A title line above it and a row of units under it are understood too
+  function takeHead(all) {
+    let rows = all, title = '';
+    const full = (r) => r.filter(c => c !== '').length, words = (r) => full(r) > 0 && r.every(c => c === '' || !isNumCell(c));
+    const width = Math.max(0, ...rows.map(full));
+    while (width > 1 && rows.length > 2 && full(rows[0]) === 1 && !isNumCell(rows[0].find(c => c !== ''))  && full(rows[1]) >= 1) { title = [title, rows[0].find(c => c !== '')].filter(Boolean).join(' · '); rows = rows.slice(1); }
+    if (!rows.length || rows[0].every(isNumCell)) return { title, heads: null, body: rows };
+    const heads = rows[0].map(parseHead);
+    let body = rows.slice(1);
+    if (body.length > 1 && words(body[0]) && !words(body[1]) && body[0].every(c => c.length <= 16) && heads.every(p => !p.unit)) {
+      body[0].forEach((c, i) => { if (heads[i]) heads[i].unit = ibUnit(c.replace(/^[([]\s*(.*?)\s*[)\]]$/, '$1')); });
+      body = body.slice(1);
+    }
+    return { title, heads, body };
   }
 
   // a new document from a CSV or pasted table
-  function fromCSV(text, title) {
-    const rows = splitRows(text).filter(r => r.some(c => c !== ''));
+  function fromCSV(text, title, comma) {
+    const all = splitRows(text).filter(r => r.some(c => c !== '')), rows = comma === 'thousands' ? asThousands(all) : all;
     if (!rows.length) throw new Error('The file is empty.');
-    const hasHead = rows[0].some(c => !isNumCell(c));
+    const top = takeHead(rows), body = top.body;
     const width = Math.max(...rows.map(r => r.length));
-    const heads = hasHead ? rows[0] : Array.from({ length: width }, (_, i) => i === 0 ? 'x' : i === 1 ? 'y' : `col${i + 1}`);
-    const body = hasHead ? rows.slice(1) : rows;
+    const heads = top.heads || Array.from({ length: width }, (_, i) => ({ sym: i === 0 ? 'x' : i === 1 ? 'y' : `col${i + 1}`, unit: '' }));
     const doc = Model.newDoc(); doc.columns = []; doc.title = title || 'Imported data';
-    const runCol = heads.findIndex(h => /^run$/i.test(String(h).trim()));
+    const runCol = heads.findIndex(p => /^run$/i.test(p.sym));
     const map = []; // file column → document column (or delta of a column)
-    heads.forEach((h, i) => {
+    heads.forEach((p, i) => {
       if (i === runCol) return;
-      const p = parseHead(h);
       const dm = /^(?:Δ|delta\s*|d)\(?([^)]+?)\)?$/i.exec(p.sym), target = dm && doc.columns.find(c => c.sym === dm[1].trim());
       if (target && /^(Δ|delta)/i.test(p.sym)) {
         const d = Model.newColumn(Model.freeSym(doc, `Δ${target.sym}`), p.unit || target.unit);
         doc.columns.push(d); target.unc = { kind: 'col', val: 0, col: d.id }; map[i] = d.id; return;
       }
       const c = Model.newColumn(Model.freeSym(doc, p.sym.replace(/\s+/g, '_') || 'x'), p.unit);
-      if (p.unc) c.unc = { kind: 'abs', val: p.unc, col: null };
+      if (p.unc) c.unc = headUnc(p);
       doc.columns.push(c); map[i] = c.id;
     });
     const runs = new Map();
@@ -1290,6 +1844,7 @@ const Files = (() => {
       runs.get(name).rows.push(row);
     }
     doc.runs = runs.size ? [...runs.values()] : [Model.newRun(0)];
+    if (top.title) doc.runs[0].note = top.title.slice(0, 120);
     const ys = doc.columns.filter(c => !doc.columns.some(o => o.unc.col === c.id));
     doc.graphs = [0, 1, 2, 3].map(() => Model.newGraph(ys[0] && ys[0].id, (ys[1] || ys[0]) && (ys[1] || ys[0]).id));
     return Model.normalise(doc);
@@ -1316,7 +1871,7 @@ const Files = (() => {
   function autosave(doc, name) { try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({ doc, name, t: Date.now() })); return true; } catch (e) { return false; } }
   function restore() { try { const s = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || 'null'); return s && s.doc ? { doc: Model.normalise(s.doc), name: s.name || '' } : null; } catch (e) { return null; } }
 
-  return { cap, toJSON, fromJSON, toCSV, fromCSV, splitRows, parseHead, isNumCell, download, safeName, svgText, withFont, png, autosave, restore };
+  return { takeHead, headUnc, commaKind, asThousands, cap, toJSON, fromJSON, toCSV, fromCSV, splitRows, parseHead, isNumCell, download, safeName, svgText, withFont, png, autosave, restore };
 })();
 
 // ===== 70-app.js =====
@@ -1325,6 +1880,7 @@ const App = (() => {
   let doc, C;
   let runIdx = 0, selCol = null, meanOpen = false, strike = false, hiRow = null;
   let undoStack = [], redoStack = [];
+  let autosaveWarned = false;
   let fileHandle = null, fileName = '', dirty = false, status = '';
   const geo = {};
   const $ = (s, r = document) => r.querySelector(s);
@@ -1343,7 +1899,9 @@ const App = (() => {
   function changed() {
     C = Model.compute(doc);
     dirty = true;
-    status = Files.autosave(doc, fileName) ? 'Unsaved changes (kept in this browser)' : 'Unsaved changes';
+    const kept = Files.autosave(doc, fileName);
+    if (!kept && !autosaveWarned) { autosaveWarned = true; toast('This browser cannot keep a backup copy. Save the file to keep your work.', true); }
+    status = kept ? 'Unsaved changes (kept in this browser)' : 'Unsaved changes';
     render();
   }
   function undo() { if (!undoStack.length) return toast('Nothing to undo.'); redoStack.push(JSON.stringify(doc)); doc = Model.normalise(JSON.parse(undoStack.pop())); fixIndexes(); changed(); }
@@ -1356,10 +1914,16 @@ const App = (() => {
     Files.autosave(doc, fileName);
     render();
   }
+  // anything a student would mind losing: data, a run note, or columns beyond the two blank starting ones
+  const hasWork = () => hasData() || doc.runs.some(r => r.note) || doc.columns.some(c => c.kind !== 'data' || c.unit || c.formula || c.unc.kind !== 'none');
   const hasData = () => doc.runs.some(r => r.rows.some(row => Object.values(row.v).some(v => v !== null && v !== undefined)));
 
   // ---------- drawing the page ----------
+  let saving = null, pointerDown = false, waiting = false; // the field being saved; whether the mouse button is down
   function render() {
+    // a click that starts outside a field saves that field first: redraw only after the click, so nothing moves under the pointer
+    if (saving && pointerDown) { waiting = true; return; }
+    waiting = false;
     const keep = focusKey();
     renderHeader(); renderData(); renderGraphs();
     restoreFocus(keep);
@@ -1384,25 +1948,37 @@ const App = (() => {
     if (el && el !== document.activeElement) { el.focus(); try { if (k.sel[0] !== null && el.setSelectionRange) el.setSelectionRange(k.sel[0], k.sel[1]); } catch (e) { /* not a text field */ } }
   }
 
+  // a field outside the redrawn parts: show the saved text, unless something is being typed in it
+  function setField(el, text) {
+    if (el !== document.activeElement || el === saving || el.value === el.defaultValue) el.value = text;
+    el.defaultValue = text; // Undo compares with this to see whether anything is waiting to be saved
+  }
   function renderHeader() {
-    const t = $('#doc-title'); if (t !== document.activeElement) t.value = doc.title;
+    setField($('#doc-title'), doc.title);
+    $('#btn-undo').disabled = !undoStack.length; $('#btn-redo').disabled = !redoStack.length;
     $('#doc-status').textContent = status || (dirty ? 'Unsaved changes' : '');
   }
 
   function renderData() {
     const run = doc.runs[runIdx];
-    $('#runs').innerHTML = Table.runTabs(doc, runIdx);
-    const rn = $('#run-name'), note = $('#run-note');
-    if (rn !== document.activeElement) rn.value = run.name;
-    if (note !== document.activeElement) note.value = run.note || '';
+    patchHTML($('#runs'), Table.runTabs(doc, runIdx), saving);
+    setField($('#run-name'), run.name); setField($('#run-note'), run.note || '');
     $('#run-delete').hidden = doc.runs.length < 2;
-    $('#table-wrap').innerHTML = Table.html(doc, C, runIdx, selCol, hiRow);
-    $('#panel').innerHTML = meanOpen ? Table.meanForm(doc) : selCol ? Table.panel(doc, C, selCol) : '';
+    patchHTML($('#table-wrap'), Table.html(doc, C, runIdx, selCol, hiRow), saving);
+    patchHTML($('#panel'), meanOpen ? Table.meanForm(doc) : selCol ? Table.panel(doc, C, selCol) : '', saving);
   }
 
   function graphTitle(g, i) {
     const x = Model.col(doc, g.x), y = Model.col(doc, g.y);
     return `Graph ${i + 1}: ${y ? y.sym : '?'} against ${x ? x.sym : '?'}`;
+  }
+
+  // where the equations go: [stored value, menu wording, button wording]
+  const EQ_SHOW = [['hidden', 'Hidden', 'Hidden'], ['labels', 'Labels Only', 'Labels'], ['graph', 'In Graph', 'In Graph'], ['caption', 'Caption Under the Graph', 'Caption']];
+  let tool = 'fit'; // the graph tools tab that is open
+  function openTool(k) {
+    tool = k; if (k !== 'points') strike = false; // never strike points out with its button out of sight
+    renderGraphs();
   }
 
   function renderGraphs() {
@@ -1411,34 +1987,43 @@ const App = (() => {
     $$('.layout-btn').forEach(b => { b.classList.toggle('on', +b.dataset.n === n); b.setAttribute('aria-pressed', +b.dataset.n === n); });
     $$('.fit-btn').forEach(b => { b.classList.toggle('on', b.dataset.fit === g.fit); b.setAttribute('aria-pressed', b.dataset.fit === g.fit); });
     $('#draw-lines').hidden = g.fit !== 'hand';
-    $('#eq-ctl').hidden = g.fit === 'none';
-    $$('.eq-btn').forEach(b => { const on = b.dataset.eq === (g.eq || 'labels'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    for (const b of $$('.gtab')) {
+      const on = b.dataset.tab === tool;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      $(`#tools-${b.dataset.tab}`).hidden = !on;
+    }
+    const eq = $('#eq-btn');
+    eq.hidden = g.fit === 'none'; eq.textContent = `Equations: ${EQ_SHOW.find(o => o[0] === (g.eq || 'labels'))[2]} ▾`;
     const lb = $('#line-btns');
-    const an0 = g.fit === 'none' ? null : Graph.analyse(doc, C, g), noBars = !!(an0 && an0.A && an0.A.noBars);
+    const all = doc.graphs.slice(0, n).map(gi => Graph.analyse(doc, C, gi)), an0 = g.fit === 'none' ? null : all[doc.active], noBars = !!(an0 && an0.A && an0.A.noBars);
     lb.hidden = g.fit === 'none';
-    lb.innerHTML = Graph.LINES.filter(l => !(noBars && l.k !== 'best')).map(l => {
-      const on = g.show[l.k], act = g.fit === 'hand' && g.handLine === l.k && on;
+    patchHTML(lb, Graph.LINES.filter(l => !(noBars && l.k !== 'best')).map(l => {
+      const on = g.show[l.k], act = g.fit === 'hand' && Graph.handLine(an0, g) === l.k && on;
       const tip = g.fit === 'hand' ? (act ? `Moving the ${l.long}: click to hide it` : on ? `Click to move the ${l.long}` : `Show the ${l.long} and move it`) : `${on ? 'Hide' : 'Show'} the ${l.long}`;
       return `<button class="line-btn${on ? ' shown' : ''}${act ? ' active' : ''}" data-line="${l.k}" aria-pressed="${on}" title="${tip}" style="--lc:${l.color}"><svg width="22" height="8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="${l.color}" stroke-width="${l.width}"${l.dash ? ` stroke-dasharray="${l.dash}"` : ''}/></svg>${l.short}</button>`;
-    }).join('');
-    $('#strike').classList.toggle('on', strike);
+    }).join(''));
+    $('#strike').classList.toggle('on', strike); $('#strike').setAttribute('aria-pressed', strike);
     $('#zoom-in').disabled = !g.range;
-    $('#clear-range').hidden = !g.range;
+    $('#clear-range').disabled = !g.range;
+    $('#zoom-fit').disabled = !g.view;
     $('#origin').checked = !!g.origin;
     const runsWithData = doc.runs.filter(r => r.rows.length);
     const fr = $('#fit-run');
     fr.hidden = runsWithData.length < 2 || g.fit === 'none';
-    fr.innerHTML = runsWithData.map(r => `<option value="${r.id}"${(g.fitRun || runsWithData[0].id) === r.id ? ' selected' : ''}>Fit ${esc(r.name)}</option>`).join('');
+    patchHTML(fr, runsWithData.map(r => `<option value="${r.id}"${(g.fitRun || runsWithData[0].id) === r.id ? ' selected' : ''}>Fit ${esc(r.name)}</option>`).join(''));
     let h = '';
     for (let i = 0; i < n; i++) {
-      const gi = doc.graphs[i], an = Graph.analyse(doc, C, gi), out = Graph.svg(doc, an, gi, i, { layout: n });
+      const gi = doc.graphs[i], an = all[i], out = Graph.svg(doc, an, gi, i, { layout: n });
       geo[i] = out;
-      h += `<div class="gbox${n > 1 && i === doc.active ? ' active' : ''}${strike ? ' striking' : ''}" data-g="${i}">${n > 1 ? `<div class="gtitle">${esc(graphTitle(gi, i))}</div>` : ''}<div class="svgwrap">${out.svg}</div><div class="res">${Graph.results(doc, an, gi)}</div></div>`;
+      h += `<div class="gbox${n > 1 && i === doc.active ? ' active' : ''}${strike ? ' striking' : ''}" data-g="${i}">${n > 1 ? `<div class="gtitle">${esc(graphTitle(gi, i))}</div>` : ''}<div class="svgwrap">${out.svg}</div><div class="res">${n === 4 ? Graph.summary(an, gi) : Graph.results(doc, an, gi)}</div></div>`;
     }
+    // four graphs: a line of results under each, and the full cards once, for the selected graph
+    if (n === 4) h += `<div class="res full"><div class="gtitle">${esc(graphTitle(g, doc.active))}</div>${Graph.results(doc, all[doc.active], g)}</div>`;
     const box = $('#graphs');
-    box.className = `graphs l${n}`;
-    box.innerHTML = h;
+    hideTip(); box.className = `graphs l${n}`;
+    patchHTML(box, h, saving);
     $('#empty-hint').hidden = hasData();
+    renderStraighten();
   }
 
   // ---------- messages, menus and confirmations (no browser pop-ups) ----------
@@ -1450,21 +2035,58 @@ const App = (() => {
   function menu(anchor, items) {
     closeMenu(); menuAnchor = anchor;
     const m = document.createElement('div'); m.className = 'menu'; m.id = 'menu'; m.setAttribute('role', 'menu');
-    m.innerHTML = items.map((it, i) => it.sep ? '<hr>' : `<button role="menuitem" data-i="${i}"${it.on ? ' class="on"' : ''}${it.disabled ? ' disabled' : ''}>${esc(it.label)}</button>`).join('');
+    m.innerHTML = items.map((it, i) => it.sep ? '<hr>' : `<button ${it.checked === undefined ? 'role="menuitem"' : `role="menuitemradio" aria-checked="${it.checked}"`} data-i="${i}"${it.on ? ' class="on"' : ''}${it.disabled ? ' disabled' : ''}>${it.checked ? '<span class="tick" aria-hidden="true">✓</span>' : ''}${esc(it.label)}</button>`).join('');
     document.body.appendChild(m);
     const r = anchor.getBoundingClientRect();
     m.style.left = `${Math.min(window.innerWidth - m.offsetWidth - 8, Math.max(8, r.left))}px`;
     m.style.top = `${Math.min(window.innerHeight - m.offsetHeight - 8, r.bottom + 4)}px`;
-    m.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const it = items[+b.dataset.i]; closeMenu(); it.act(); });
-    setTimeout(() => { const f = m.querySelector('button:not([disabled])'); if (f) f.focus(); }, 0);
+    m.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const it = items[+b.dataset.i]; closeMenu(true); it.act(); });
+    setTimeout(() => { const f = m.querySelector('[aria-checked=true]') || m.querySelector('button:not([disabled])'); if (f) f.focus(); }, 0);
   }
   let menuAnchor = null, aboutOpener = null;
+  let workCol = null, workOpener = null;
+  function openWorking() {
+    workCol = selCol; workOpener = document.activeElement;
+    const opts = [];
+    doc.runs.forEach((run, ri) => (C.vals[run.id] || []).forEach((r, i) => { if (r[workCol] && r[workCol].v !== null) opts.push([`${run.id}:${i}`, `${doc.runs.length > 1 ? run.name + ', ' : ''}Row ${i + 1}`, ri]); }));
+    if (!opts.length) return toast('Type some data first: there is no row to work out yet.', true);
+    const first = opts.find(o => o[2] === runIdx) || opts[0];
+    $('#working-row').innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}"${v === first[0] ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    showWorking(); $('#working').hidden = false; $('#working-copy').focus();
+  }
+  function showWorking() { const [rid, i] = $('#working-row').value.split(':'); $('#working-text').textContent = Table.working(doc, C, workCol, rid, +i); }
+  function closeWorking() { $('#working').hidden = true; if (workOpener && workOpener.isConnected) workOpener.focus(); }
+  // ---------- Straighten the Graph panel ----------
+  let stOpen = false, stOpener = null;
+  function renderStraighten() {
+    if (!stOpen) return;
+    const g = G(), an = Graph.analyse(doc, C, g), list = $('#st-list');
+    if (!an.xc || !an.yc) { list.innerHTML = '<p class="help">Choose the columns to plot first.</p>'; return; }
+    const P = an.FP; // the fitted run, without struck-out points, inside the selected range
+    if (P.length < 3) { list.innerHTML = '<p class="help">Straightening needs at least three points on the graph.</p>'; return; }
+    const O = Straighten.options(P, an.xc, an.yc);
+    const done = Straighten.already(P), pick = (o) => o.verdict.cls === 'ok' && !done;
+    patchHTML(list, (done ? '<p class="note st-note">This graph is already straight, so you may not need another one.</p>' : '') + O.map(o => `<div class="st-card${pick(o) ? ' best' : ''}" data-k="${o.k}">${Straighten.thumb(o)}<div><b>${esc(o.title)}</b><span class="rel">if ${esc(o.rel)}</span><br><span class="st-tag ${o.verdict.cls}">${esc(o.verdict.tag)}</span>${o.ok ? `<button class="sm${pick(o) ? ' primary' : ''}" data-st="${o.k}" aria-label="Use the graph of ${esc(o.title)}">Use This Graph</button>` : ''}</div></div>`).join(''));
+  }
+  function openStraighten() { stOpen = true; stOpener = document.activeElement; $('#straighten').hidden = false; document.body.classList.add('st-open'); $('#straighten-btn').setAttribute('aria-expanded', 'true'); renderStraighten(); $('#st-close').focus(); }
+  function closeStraighten(back = true) { stOpen = false; $('#straighten').hidden = true; document.body.classList.remove('st-open'); $('#straighten-btn').setAttribute('aria-expanded', 'false'); if (back && stOpener && stOpener.isConnected) stOpener.focus(); }
+  function useStraight(k) {
+    const g = G(), an = Graph.analyse(doc, C, g), P = an.FP;
+    const o = Straighten.options(P, an.xc, an.yc).find(z => z.k === k); if (!o || !o.ok) return;
+    let r;
+    try { change(() => { r = Straighten.apply(doc, doc.active, o); }); }
+    catch (e) { return toast(e.message, true); }
+    closeStraighten(false);
+    toast(`Graph ${r.gi + 1}: ${o.title}.${r.added.length ? ` Added ${r.added.join(' and ')}.` : ''}`);
+    const box = $(`.gbox[data-g="${r.gi}"]`); if (box) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('#straighten-btn').focus();
+  }
   function closeAbout() { $('#about').hidden = true; if (aboutOpener && aboutOpener.isConnected) aboutOpener.focus(); }
   function closeMenu(back) { const m = $('#menu'); if (m) m.remove(); if (back && menuAnchor && menuAnchor.isConnected) menuAnchor.focus(); }
-  function confirmBox(text, ok = 'OK') {
+  function confirmBox(text, ok = 'OK', cancel = 'Cancel') {
     return new Promise(res => {
-      const d = $('#confirm'); $('#confirm-text').textContent = text; $('#confirm-ok').textContent = ok; d.hidden = false;
-      const done = (v) => { d.hidden = true; $('#confirm-ok').onclick = $('#confirm-cancel').onclick = null; res(v); };
+      const d = $('#confirm'), opener = document.activeElement; $('#confirm-text').textContent = text; $('#confirm-ok').textContent = ok; $('#confirm-cancel').textContent = cancel; d.hidden = false;
+      const done = (v) => { d.hidden = true; $('#confirm-ok').onclick = $('#confirm-cancel').onclick = null; if (opener && opener.isConnected) opener.focus(); res(v); };
       $('#confirm-ok').onclick = () => done(true); $('#confirm-cancel').onclick = () => done(false);
       $('#confirm-ok').focus();
     });
@@ -1480,32 +2102,53 @@ const App = (() => {
     if (inp.value.trim() === shown) return true; // unchanged
     change(() => {
       while (run.rows.length <= i) run.rows.push({ v: {}, s: {}, off: false });
-      Model.setCell(run.rows[i], id, inp.value);
+      Model.setCell(run.rows[i], id, doc.comma === 'thousands' && unclearComma(inp.value) ? inp.value.replace(/,/g, '') : inp.value);
       trimRows(run);
     });
+    if (!doc.comma && unclearComma(inp.value)) askComma(inp.value).then(kind => {
+      const at = doc.runs.indexOf(run), typed = at >= 0 && run.rows[i] && run.rows[i].s[id];
+      if (at < 0) return;
+      change(() => { doc.comma = kind; if (kind === 'thousands' && typed && unclearComma(typed)) Model.setCell(run.rows[i], id, typed.replace(/,/g, '')); });
+    });
     return true;
+  }
+  // "1,234" can be read two ways: ask once, then remember the answer in the file
+  let asking = null;
+  function askComma(sample) {
+    const t = String(sample).trim(), whole = t.replace(/,/g, ''), dec = t.replace(',', '.');
+    if (!asking) asking = confirmBox(`Does ${t} mean ${whole} or ${dec}? MVPlot will read other numbers in this file the same way.`, `Use ${whole}`, `Use ${dec}`).then(v => { asking = null; return v ? 'thousands' : 'decimal'; });
+    return asking;
+  }
+  // the same question for a pasted table or a CSV file; gives back the rows ready to use
+  async function commaFor(rows, known) {
+    const kind = Files.commaKind(rows);
+    if (kind !== 'unclear') return kind;
+    return known || askComma(rows.flat().find(unclearComma));
   }
   function trimRows(run) { while (run.rows.length && !Object.keys(run.rows[run.rows.length - 1].v).length && !run.rows[run.rows.length - 1].off) run.rows.pop(); }
   function focusCell(row, col) { const el = $(`.cell[data-row="${row}"][data-col="${col}"]`); if (el) { el.focus(); el.select(); } }
 
   // pasted cells from a spreadsheet: fill data columns from this cell, adding rows and columns as needed
-  function paste(inp, text) {
-    const rows = Files.splitRows(text);
+  async function paste(inp, text) {
+    let rows = Files.splitRows(text);
     if (!rows.length) return;
-    const run = doc.runs[runIdx];
+    const run = doc.runs[runIdx], target = doc;
     let r0 = +inp.dataset.row;
     const dataCols = () => doc.columns.filter(c => c.kind === 'data');
     let startIdx = dataCols().findIndex(c => c.id === inp.dataset.col);
+    const kind = await commaFor(rows, doc.comma);
+    if (doc !== target) return;
+    if (kind === 'thousands') rows = Files.asThousands(rows);
+    const { heads, body } = Files.takeHead(rows), rawHead = heads ? heads.map(p => p.sym !== 'x' || p.unit) : [];
     change(() => {
-      let body = rows;
-      if (rows[0].some(c => !Files.isNumCell(c))) { // a heading row: name the columns
-        rows[0].forEach((h, j) => {
+      if (kind) doc.comma = kind;
+      if (heads) { // a heading row: name the columns
+        heads.forEach((p, j) => {
           let c = dataCols()[startIdx + j];
-          const p = Files.parseHead(h);
-          if (!c) { c = Model.newColumn(Model.freeSym(doc, p.sym.replace(/\s+/g, '_') || 'x'), p.unit); if (p.unc) c.unc = { kind: 'abs', val: p.unc, col: null }; doc.columns.push(c); }
-          else if (h && Model.validSym(p.sym.replace(/\s+/g, '_')) && !doc.columns.some(o => o !== c && o.sym === p.sym)) { renameSym(c, p.sym.replace(/\s+/g, '_')); if (p.unit) c.unit = p.unit; if (p.unc && c.unc.kind === 'none') c.unc = { kind: 'abs', val: p.unc, col: null }; }
+          const sym = p.sym.replace(/\s+/g, '_');
+          if (!c) { c = Model.newColumn(Model.freeSym(doc, sym || 'x'), p.unit); if (p.unc) c.unc = Files.headUnc(p); doc.columns.push(c); }
+          else if (rawHead[j] && symOk(sym) && !doc.columns.some(o => o !== c && o.sym === sym)) { renameSym(c, sym); if (p.unit) c.unit = p.unit; if (p.unc && c.unc.kind === 'none') c.unc = Files.headUnc(p); }
         });
-        body = rows.slice(1);
       }
       body.forEach((cells, k) => {
         const i = r0 + k;
@@ -1518,15 +2161,14 @@ const App = (() => {
       });
       trimRows(run);
     });
-    toast(`Pasted ${body(rows)} row${body(rows) === 1 ? '' : 's'}.`);
+    toast(`Pasted ${body.length} row${body.length === 1 ? '' : 's'}.`);
   }
-  const body = (rows) => rows[0].some(c => !Files.isNumCell(c)) ? rows.length - 1 : rows.length;
+  const symOk = (s) => !!s && s.length <= 24 && !/[[\]]/.test(s) && !Formula.FUNCS.includes(s) && !['pi', 'e', 'π'].includes(s);
 
   // renaming a column also renames it inside every formula that uses it
   function renameSym(c, sym) {
     const old = c.sym; if (old === sym) return;
-    const re = new RegExp(`(?<![\\p{L}\\p{N}_])${old.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'gu');
-    for (const o of doc.columns) if (o.kind === 'calc' && o.formula) o.formula = o.formula.replace(re, /^[\p{L}_][\p{L}\p{N}_]*$/u.test(sym) && !/[²³]/.test(sym) ? sym : `[${sym}]`);
+    for (const o of doc.columns) if (o.kind === 'calc' && o.formula) o.formula = Formula.rename(o.formula, old, sym, doc.columns.filter(z => z !== o).map(z => z.sym));
     c.sym = sym; c.autoSym = false;
   }
 
@@ -1536,7 +2178,7 @@ const App = (() => {
     if (cls === 'f-sym') {
       const s = el.value.trim();
       if (!s) { el.value = c.sym; return toast('A column needs a symbol.', true); }
-      if (/[[\]]/.test(s) || Formula.FUNCS.includes(s) || ['pi', 'e', 'π'].includes(s)) { el.value = c.sym; return toast(`"${s}" can't be used as a symbol.`, true); }
+      if (!symOk(s)) { el.value = c.sym; return toast(`"${s}" can't be used as a symbol.`, true); }
       if (doc.columns.some(o => o !== c && o.sym === s)) { el.value = c.sym; return toast(`Another column is already called "${s}".`, true); }
       return change(() => renameSym(c, s));
     }
@@ -1551,17 +2193,22 @@ const App = (() => {
         if (ast && c.autoUnit !== false) { const units = {}; doc.columns.forEach(o => { units[o.sym] = o.unit; }); c.unit = Formula.unitOf(ast, units); }
       }
       else if (cls === 'f-unc') { c.unc.kind = el.value; if ((el.value === 'abs' || el.value === 'pct') && !c.unc.val) c.unc.val = el.value === 'pct' ? 1 : 0; }
-      else if (cls === 'f-uval') { const v = parseNum(el.value); if (v === null || Number.isNaN(v) || v < 0) { toast('Type a positive number for the uncertainty.', true); return; } c.unc.val = v; }
+      else if (cls === 'f-uval') { const v = parseNum(el.value); if (v === null || Number.isNaN(v) || v < 0) { toast('Type a positive number for the uncertainty.', true); el.value = c.unc.val || ''; return; } c.unc.val = v; }
       else if (cls === 'f-ucol') c.unc.col = el.value || null;
       else if (cls === 'f-src') c.sources = $$('.panel .f-src').filter(x => x.checked).map(x => x.value);
       else if (cls === 'f-angle') doc.angle = el.value;
     });
   }
 
+  // close the panel and put the keyboard back where it was opened from
+  function closePanel() {
+    const from = meanOpen ? '#add-mean' : `th.col-h[data-col="${selCol}"]`;
+    meanOpen = false; selCol = null; render();
+    const el = $(from); if (el) el.focus();
+  }
   async function panelAct(act) {
     const c = Model.col(doc, selCol);
-    if (act === 'col-close') { selCol = null; return render(); }
-    if (act === 'mean-cancel') { meanOpen = false; return render(); }
+    if (act === 'col-close' || act === 'mean-cancel') return closePanel();
     if (act === 'mean-make') {
       const src = $$('.mean-form .m-src').filter(x => x.checked).map(x => x.value);
       if (src.length < 2) return toast('Tick at least two trial columns.', true);
@@ -1574,6 +2221,7 @@ const App = (() => {
       return change(() => { const at = Math.max(...src.map(id => doc.columns.findIndex(o => o.id === id))); doc.columns.splice(at + 1, 0, m); });
     }
     if (!c) return;
+    if (act === 'col-working') return openWorking();
     if (act === 'col-left' || act === 'col-right') return change(() => { const i = doc.columns.indexOf(c), j = i + (act === 'col-left' ? -1 : 1); if (j < 0 || j >= doc.columns.length) return; doc.columns.splice(i, 1); doc.columns.splice(j, 0, c); });
     if (act === 'col-delete') {
       if (doc.columns.length <= 1) return toast('The table needs at least one column.', true);
@@ -1588,6 +2236,40 @@ const App = (() => {
         for (const g of doc.graphs) { if (g.x === c.id) { g.x = null; g.hand = null; g.view = null; } if (g.y === c.id) { g.y = null; g.hand = null; g.view = null; } }
       });
     }
+  }
+
+  // ---------- rows: insert, delete, sort ----------
+  let at = { row: null, col: null }; // the cell used last
+  function rowItems(row) {
+    const run = doc.runs[runIdx], has = row !== null && row < run.rows.length, blank = () => ({ v: {}, s: {}, off: false });
+    const c = Model.col(doc, at.col) || doc.columns[0], n = has ? ` ${row + 1}` : '';
+    const insert = (i) => { change(() => { run.rows.splice(i, 0, blank()); }); const first = doc.columns.find(o => o.kind === 'data'); if (first) focusCell(i, (Model.col(doc, at.col) || {}).kind === 'data' ? at.col : first.id); };
+    const sort = (dir) => change(() => {
+      const val = new Map(run.rows.map((r, i) => { const x = (C.vals[run.id][i] || {})[c.id]; return [r, x && x.v !== null && isFinite(x.v) ? x.v : null]; }));
+      run.rows.sort((a, b) => { const p = val.get(a), q = val.get(b); return p === null ? (q === null ? 0 : 1) : q === null ? -1 : dir * (p - q); }); // rows with no value go last
+    });
+    return [
+      { label: `Insert Row Above${n}`, disabled: !has, act: () => insert(row) },
+      { label: `Insert Row Below${n}`, disabled: !has, act: () => insert(row + 1) },
+      { label: `Delete Row${n}`, disabled: !has, act: () => { hiRow = null; change(() => { run.rows.splice(row, 1); trimRows(run); }); toast(`Row ${row + 1} deleted. Undo brings it back.`); } },
+      { sep: true },
+      { label: `Sort by ${c.sym}, Smallest First`, disabled: run.rows.length < 2, act: () => sort(1) },
+      { label: `Sort by ${c.sym}, Largest First`, disabled: run.rows.length < 2, act: () => sort(-1) },
+    ];
+  }
+
+  // ---------- a point's values, shown while the pointer is on it ----------
+  function hideTip() { $('#tip').hidden = true; }
+  function pointTip(ev) {
+    const pt = !drag && ev.target.closest && ev.target.closest('.pt'), box = pt && pt.closest('.gbox');
+    if (!pt) return hideTip();
+    const g = doc.graphs[+box.dataset.g], run = doc.runs.find(r => r.id === pt.dataset.run), i = +pt.dataset.row, vals = run && C.vals[run.id][i], tip = $('#tip');
+    if (!vals) return hideTip();
+    const line = (id) => { const c = Model.col(doc, id); return c ? Table.readout(c, run.rows[i], vals[id]) : ''; };
+    tip.innerHTML = `<b>${esc(doc.runs.length > 1 ? `${run.name}, ` : '')}Row ${i + 1}${run.rows[i].off ? ' (struck out)' : ''}</b><br>${esc(line(g.x))}<br>${esc(line(g.y))}`;
+    tip.hidden = false;
+    const r = pt.getBoundingClientRect(), left = r.right + 10 + tip.offsetWidth > window.innerWidth ? r.left - tip.offsetWidth - 10 : r.right + 10;
+    tip.style.left = `${Math.max(4, left)}px`; tip.style.top = `${Math.max(4, Math.min(window.innerHeight - tip.offsetHeight - 4, r.top - tip.offsetHeight / 2))}px`;
   }
 
   // ---------- graph interaction ----------
@@ -1609,6 +2291,9 @@ const App = (() => {
   let drag = null;
   function graphDown(ev) {
     const box = ev.target.closest('.gbox'); if (!box || ev.button !== 0) return;
+    // save a field that is still being typed in, so the drag starts from up-to-date data
+    const field = document.activeElement;
+    if (field && field.matches('input:not([type=checkbox])') && !field.closest('.gbox')) { pointerDown = false; field.blur(); }
     const gi = +box.dataset.g;
     if (gi !== doc.active) { doc.active = gi; renderGraphs(); return; }
     const t = ev.target;
@@ -1666,10 +2351,10 @@ const App = (() => {
       if (d.moved && d.nx !== undefined) change(() => { g.eqPos = { fx: (d.nx - o.M.l) / (o.W - o.M.l - o.M.r), fy: (d.ny - o.M.t) / (o.H - o.M.t - o.M.b) }; });
       else renderGraphs();
     } else if (d.kind === 'handle') {
-      undoStack.push(d.before); redoStack = []; changed();
+      if (JSON.stringify(doc) === d.before) renderGraphs(); else { undoStack.push(d.before); redoStack = []; changed(); }
     } else if (d.kind === 'range') {
       const p = svgPoint(d.gi, ev);
-      if (d.moved && p) { const o = geo[d.gi].S, x1 = Math.max(o.x0, Math.min(o.x1, p.x)), x0 = Math.max(o.x0, Math.min(o.x1, d.x0)); change(() => { g.range = [Math.min(x0, x1), Math.max(x0, x1)]; if (g.fit === 'hand') g.hand = null; }); if (g.fit === 'hand') change(() => { g.hand = initHand(g); }); }
+      if (d.moved && p) { const o = geo[d.gi].S, x1 = Math.max(o.x0, Math.min(o.x1, p.x)), x0 = Math.max(o.x0, Math.min(o.x1, d.x0)); change(() => { g.range = [Math.min(x0, x1), Math.max(x0, x1)]; if (g.fit === 'hand') g.hand = initHand(g); }); }
       else if (g.range) change(() => { g.range = null; });
       else renderGraphs();
     }
@@ -1677,7 +2362,7 @@ const App = (() => {
   function axisMenu(el) {
     const gi = +el.dataset.g, axis = el.dataset.axis, g = doc.graphs[gi];
     doc.active = gi;
-    menu(el, doc.columns.map(c => ({ label: axisTitle(c), on: g[axis] === c.id, act: () => change(() => { g[axis] = c.id; g.view = null; g.range = null; g.hand = null; if (g.fit === 'hand') g.fit = 'auto'; }) })));
+    menu(el, doc.columns.map(c => ({ label: axisTitle(c), on: g[axis] === c.id, act: () => change(() => { g[axis] = c.id; g.note = ''; g.view = null; g.range = null; g.hand = null; if (g.fit === 'hand') g.fit = 'auto'; }) })));
   }
 
   // ---------- files ----------
@@ -1697,21 +2382,34 @@ const App = (() => {
 
   async function openFile(file) {
     if (!file) return;
-    if (dirty && hasData() && !(await confirmBox('Open this file in place of the current data? Changes you have not saved will be lost.', 'Open'))) return;
+    if (dirty && hasWork() && !(await confirmBox('Open this file in place of the current data? Changes you have not saved will be lost.', 'Open'))) return;
     const text = await file.text(), base = file.name.replace(/\.[^.]+$/, '');
     try {
       let d;
-      if (/\.(csv|tsv|txt)$/i.test(file.name)) d = Files.fromCSV(text, base);
-      else { try { d = Files.fromJSON(text); } catch (e) { if (/[,\t]/.test(text.split('\n')[0])) d = Files.fromCSV(text, base); else throw e; } }
+      const csv = async () => { const kind = await commaFor(Files.splitRows(text)), made = Files.fromCSV(text, base, kind); if (kind) made.comma = kind; return made; };
+      if (/\.(csv|tsv|txt)$/i.test(file.name)) d = await csv();
+      else { try { d = Files.fromJSON(text); } catch (e) { const looksJSON = /\.(mvplot|json)$/i.test(file.name) || /^\s*[{[]/.test(text); if (!looksJSON && /[,\t]/.test(text.split('\n')[0])) d = await csv(); else throw e; } }
       if (!d.title || d.title === 'Untitled') d.title = base;
       load(d, file.name, null);
       toast(`Opened ${file.name}.`);
     } catch (e) { toast(e.message, true); }
   }
 
-  async function exportGraph(kind) {
-    const g = G(), an = Graph.analyse(doc, C, g), out = Graph.svg(doc, an, g, doc.active, { layout: 1, print: true });
+  function picture() {
+    const g = G(), out = Graph.svg(doc, Graph.analyse(doc, C, g), g, doc.active, { layout: 1, print: true });
     out.svg = Files.withFont(out.svg);
+    return out;
+  }
+  async function copyGraph() {
+    const out = picture();
+    try {
+      // the picture is handed over as a promise, because Safari only allows copying straight from the click
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': Files.png(out.svg, out.W, out.totalH, 3) })]);
+      toast('Graph copied. Paste it into Word or Google Docs.');
+    } catch (e) { toast('Copying a picture is blocked here. Use Export, then Graph as PNG Picture.', true); }
+  }
+  async function exportGraph(kind) {
+    const g = G(), out = picture();
     const name = `${Files.safeName(doc.title)} - ${graphTitle(g, doc.active).replace(/^Graph \d+: /, '')}`;
     try {
       if (kind === 'svg') return await Files.download(`${Files.safeName(name)}.svg`, new Blob([Files.svgText(out.svg)], { type: 'image/svg+xml' }));
@@ -1720,7 +2418,7 @@ const App = (() => {
   }
 
   async function newDoc(example) {
-    if (dirty && hasData() && !(await confirmBox('Start again? Changes you have not saved will be lost.', 'Start New'))) return;
+    if (dirty && hasWork() && !(await confirmBox('Start again? Changes you have not saved will be lost.', 'Start New'))) return;
     load(example ? exampleDoc() : Model.newDoc(), '', null);
   }
 
@@ -1733,7 +2431,7 @@ const App = (() => {
     const run = d.runs[0]; run.note = 'Pendulum: length and period (mean of 3 trials)';
     [['0.200', '0.901'], ['0.300', '1.093'], ['0.400', '1.274'], ['0.500', '1.416'], ['0.600', '1.560'], ['0.700', '1.674']].forEach(([l, t]) => { const row = { v: {}, s: {}, off: false }; Model.setCell(row, L.id, l); Model.setCell(row, T.id, t); run.rows.push(row); });
     d.graphs = [0, 1, 2, 3].map(() => Model.newGraph(L.id, T2.id));
-    d.graphs[0].quantity = { name: 'g', expr: '4π²/m', unit: 'm s⁻²' };
+    d.graphs[0].quantity = { name: 'g', expr: '4π²/m', unit: 'm s⁻²', known: '9.81' };
     return Model.normalise(d);
   }
 
@@ -1748,21 +2446,22 @@ const App = (() => {
       if (!b) return;
       if (b.classList.contains('axis-pick')) return axisMenu(b);
       if (b.matches('th.col-h')) { selCol = b.dataset.col; meanOpen = false; render(); const s = $('.panel .f-sym'); if (s) s.focus(); return; }
-      if (b.classList.contains('run-tab')) { runIdx = +b.dataset.run; hiRow = null; return render(); }
+      if (b.classList.contains('run-tab')) { runIdx = +b.dataset.run; hiRow = null; at.row = null; return render(); }
       if (b.classList.contains('run-add')) { change(() => { doc.runs.push(Model.newRun(doc.runs.length)); }); runIdx = doc.runs.length - 1; return render(); }
       if (b.classList.contains('rownum')) { const i = +b.dataset.row; return change(() => { const r = doc.runs[runIdx].rows[i]; r.off = !r.off; }); }
       if (b.dataset.act) return panelAct(b.dataset.act);
+      if (b.dataset.st) return useStraight(b.dataset.st);
       if (b.classList.contains('layout-btn')) return change(() => { doc.layout = +b.dataset.n; doc.active = Math.min(doc.active, doc.layout - 1); });
       if (b.classList.contains('line-btn')) {
         const k = b.dataset.line, g = G();
         return change(() => {
           if (g.fit !== 'hand') { g.show[k] = !g.show[k]; return; }
           if (!g.show[k]) { g.show[k] = true; g.handLine = k; }
-          else if (g.handLine !== k) g.handLine = k;
+          else if (Graph.handLine(Graph.analyse(doc, C, g), g) !== k) g.handLine = k;
           else g.show[k] = false;
         });
       }
-      if (b.classList.contains('eq-btn')) { const g = G(); return change(() => { g.eq = b.dataset.eq; }); }
+      if (b.classList.contains('gtab')) return openTool(b.dataset.tab);
       if (b.classList.contains('fit-btn')) {
         const f = b.dataset.fit, g = G();
         return change(() => { g.fit = f; if (f === 'hand' && !g.hand) g.hand = initHand(g); });
@@ -1770,13 +2469,22 @@ const App = (() => {
       switch (b.id) {
         case 'add-col': { const c = Model.newColumn(Model.freeSym(doc, 'c'), ''); selCol = c.id; meanOpen = false; change(() => { doc.columns.push(c); }); const s = $('.panel .f-sym'); if (s) { s.focus(); s.select(); } return; }
         case 'add-calc': { const c = Model.newColumn(Model.freeSym(doc, 'calc'), '', { kind: 'calc', unc: { kind: 'auto', val: 0, col: null } }); selCol = c.id; meanOpen = false; change(() => { doc.columns.push(c); }); const f = $('.panel .f-formula'); if (f) f.focus(); return; }
-        case 'add-mean': meanOpen = true; selCol = null; return render();
+        case 'add-mean': { meanOpen = true; selCol = null; render(); const s = $('.mean-form input'); if (s) s.focus(); return; }
         case 'run-delete': {
           const run = doc.runs[runIdx];
-          if (run.rows.length && !(await confirmBox(`Delete ${run.name} and its data?`, 'Delete Run'))) return;
-          change(() => { doc.runs.splice(runIdx, 1); doc.graphs.forEach(g => { if (g.fitRun === run.id) g.fitRun = null; }); });
-          runIdx = Math.max(0, runIdx - 1); return render();
+          if ((run.rows.length || run.note) && !(await confirmBox(`Delete ${run.name} and its data?`, 'Delete Run'))) return;
+          return change(() => {
+            doc.runs.splice(runIdx, 1);
+            if (!doc.runs.length) doc.runs.push(Model.newRun(0));
+            runIdx = Math.max(0, Math.min(runIdx, doc.runs.length - 1));
+            doc.graphs.forEach(g => { if (g.fitRun === run.id) g.fitRun = null; });
+          });
         }
+        case 'btn-undo': return undo();
+        case 'btn-redo': return redo();
+        case 'copy-graph': return copyGraph();
+        case 'row-menu': return menu(b, rowItems(at.row));
+        case 'eq-btn': { const g = G(); return menu(b, EQ_SHOW.map(([k, label]) => ({ label, checked: k === (g.eq || 'labels'), act: () => change(() => { g.eq = k; }) }))); }
         case 'strike': strike = !strike; return renderGraphs();
         case 'draw-lines': return change(() => { G().hand = initHand(G()); });
         case 'zoom-in': {
@@ -1791,19 +2499,27 @@ const App = (() => {
         case 'btn-open': return $('#file-in').click();
         case 'btn-save': return save();
         case 'btn-export': return menu(b, [
-          { label: 'Data as CSV (for Spreadsheets)', act: () => Files.download(`${Files.safeName(doc.title)}.csv`, new Blob([Files.toCSV(doc, C)], { type: 'text/csv' })).catch(e => toast(e.message, true)) },
+          { label: 'Data as CSV (for Spreadsheets)', act: () => Files.download(`${Files.safeName(doc.title)}.csv`, new Blob(['\uFEFF' + Files.toCSV(doc, C)], { type: 'text/csv' })).catch(e => toast(e.message, true)) },
           { label: 'Graph as PNG Picture', act: () => exportGraph('png') },
           { label: 'Graph as SVG Picture', act: () => exportGraph('svg') }]);
         case 'load-example': return newDoc(true);
         case 'btn-about': aboutOpener = b; $('#about').hidden = false; $('#about-close').focus(); return;
         case 'btn-install': if (desktopCap) desktopCap.install.request().catch(() => toast('MVPlot could not be installed here.', true)); return;
         case 'about-close': closeAbout(); return;
+        case 'working-close': closeWorking(); return;
+        case 'straighten-btn': return stOpen ? closeStraighten() : openStraighten();
+        case 'st-close': closeStraighten(); return;
+        case 'working-copy': navigator.clipboard.writeText($('#working-text').textContent).then(() => toast('Working copied. Paste it into your report.'), () => toast('Copying was blocked here. Select the text and copy it instead.', true)); return;
       }
     });
 
-    document.addEventListener('change', (ev) => {
+    window.addEventListener('pointerdown', () => { pointerDown = true; }, true);
+    for (const e of ['pointerup', 'pointercancel']) window.addEventListener(e, () => { pointerDown = false; if (waiting) setTimeout(() => { if (waiting) render(); }, 0); }, true);
+    document.addEventListener('change', (ev) => { saving = ev.target; try { fieldChanged(ev); } finally { saving = null; } });
+    const fieldChanged = (ev) => {
       const t = ev.target;
       if (t.classList.contains('cell')) return cellCommit(t);
+      if (t.id === 'working-row') return showWorking();
       if (t.closest('.panel:not(.mean-form)')) return panelChange(t);
       if (t.id === 'doc-title') return change(() => { doc.title = t.value.trim() || 'Untitled'; });
       if (t.id === 'run-name') return change(() => { doc.runs[runIdx].name = t.value.trim() || `Run ${runIdx + 1}`; });
@@ -1813,32 +2529,42 @@ const App = (() => {
       if (t.id === 'file-in') { const f = t.files[0]; t.value = ''; return openFile(f); }
       if (t.closest('.card.q')) {
         const gi = +t.closest('.card.q').dataset.g, g = doc.graphs[gi], cls = t.className.split(' ')[0];
-        return change(() => { g.quantity[{ 'q-name': 'name', 'q-expr': 'expr', 'q-unit': 'unit' }[cls]] = cls === 'q-unit' ? ibUnit(t.value) : t.value.trim(); });
+        return change(() => { g.quantity[{ 'q-name': 'name', 'q-expr': 'expr', 'q-unit': 'unit', 'q-known': 'known' }[cls]] = cls === 'q-unit' ? ibUnit(t.value) : t.value.trim(); });
       }
-    });
+    };
 
     document.addEventListener('keydown', (ev) => {
       const t = ev.target, mod = ev.metaKey || ev.ctrlKey;
       if (ev.key === 'Escape') {
         if ($('#menu')) closeMenu(true);
+        else if (!$('#confirm').hidden) { ev.preventDefault(); $('#confirm-cancel').click(); return; }
         else if (!$('#about').hidden) closeAbout();
-        else if (selCol && t.closest && t.closest('#panel')) { selCol = null; render(); }
-        else if (meanOpen && t.closest && t.closest('#panel')) { meanOpen = false; render(); }
+        else if (!$('#working').hidden) closeWorking();
+        else if (stOpen) closeStraighten();
+        else if ((selCol || meanOpen) && t.closest && (t.closest('#panel') || (meanOpen && t.id === 'add-mean'))) closePanel();
       }
-      if (ev.key === 'Tab' && !$('#about').hidden) {
-        const f = $$('#about a, #about button'), i = f.indexOf(document.activeElement);
+      const dlg = !$('#confirm').hidden ? '#confirm' : !$('#about').hidden ? '#about' : !$('#working').hidden ? '#working' : null;
+      if (ev.key === 'Tab' && dlg) {
+        const f = $$(`${dlg} a, ${dlg} button, ${dlg} select, ${dlg} pre`), i = f.indexOf(document.activeElement);
         if (f.length && ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); }
         else if (f.length && !ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); }
       }
+      if ($('#menu') && ev.key === 'Tab') closeMenu(true); // Tab then moves on from the menu's button
       if ($('#menu') && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) {
         ev.preventDefault();
         const f = $$('#menu button:not([disabled])'), i = f.indexOf(document.activeElement);
         f[(i + (ev.key === 'ArrowDown' ? 1 : f.length - 1)) % f.length].focus();
       }
+      if (t.classList && t.classList.contains('gtab') && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
+        ev.preventDefault();
+        const f = $$('.gtab'), next = f[(f.indexOf(t) + (ev.key === 'ArrowRight' ? 1 : f.length - 1)) % f.length];
+        openTool(next.dataset.tab); next.focus(); return;
+      }
       if ((ev.key === 'Enter' || ev.key === ' ') && t.classList && t.classList.contains('axis-pick')) { ev.preventDefault(); return axisMenu(t); }
-      if (mod && ev.key.toLowerCase() === 's') { ev.preventDefault(); if (t.classList && t.classList.contains('cell')) cellCommit(t); return save(); }
+      if (mod && ev.key.toLowerCase() === 's') { ev.preventDefault(); if (t.classList && t.classList.contains('cell')) cellCommit(t); else if (t.matches && t.matches('input:not([type=checkbox]), textarea') && t.value !== t.defaultValue) t.blur(); return save(); }
       if (mod && ev.key.toLowerCase() === 'o') { ev.preventDefault(); return $('#file-in').click(); }
-      const typing = t.matches && t.matches('input, select, textarea');
+      // undo works from inside a field unless it holds text that has not been committed yet
+      const typing = t.matches && t.matches('input, select, textarea') && !(t.matches('input:not([type=checkbox]), textarea') && t.value === t.defaultValue);
       if (mod && !typing && ev.key.toLowerCase() === 'z') { ev.preventDefault(); return ev.shiftKey ? redo() : undo(); }
       if (mod && !typing && ev.key.toLowerCase() === 'y') { ev.preventDefault(); return redo(); }
       if (t.classList && t.classList.contains('cell')) {
@@ -1849,18 +2575,21 @@ const App = (() => {
           if (cellCommit(t)) focusCell(next, col);
         }
       }
-      if (t.matches && t.matches('.panel input, .card.q input, #doc-title, #run-name, #run-note') && ev.key === 'Enter') { ev.preventDefault(); t.blur(); }
+      if (t.matches && t.matches('.panel input, .card.q input, #doc-title, #run-name, #run-note') && ev.key === 'Enter') { ev.preventDefault(); t.blur(); if (t.isConnected) t.focus(); } // saved, and still in the field
       if (t.matches && t.matches('th.col-h') && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); t.click(); }
     });
 
     document.addEventListener('paste', (ev) => {
       const t = ev.target; if (!t.classList || !t.classList.contains('cell')) return;
       const text = (ev.clipboardData || window.clipboardData).getData('text');
-      if (!/[\t\n,;]/.test(text.trim())) return; // one value: normal paste
+      if (!/[\t\n,;]/.test(text.trim()) || (!/[\t\n;]/.test(text.trim()) && Files.isNumCell(text.trim()))) return; // one value (even "0,25"): normal paste
       ev.preventDefault(); paste(t, text);
     });
 
+    document.addEventListener('focusin', (ev) => { const t = ev.target; if (t.classList && t.classList.contains('cell')) at = { row: +t.dataset.row, col: t.dataset.col }; });
+    document.addEventListener('contextmenu', (ev) => { const b = ev.target.closest && ev.target.closest('button.rownum'); if (b) { ev.preventDefault(); menu(b, rowItems(+b.dataset.row)); } });
     const gArea = $('#graphs');
+    gArea.addEventListener('pointermove', pointTip); gArea.addEventListener('pointerleave', hideTip); window.addEventListener('scroll', hideTip, true);
     gArea.addEventListener('pointerdown', graphDown);
     window.addEventListener('pointermove', graphMove);
     window.addEventListener('pointerup', graphUp);
@@ -1868,7 +2597,7 @@ const App = (() => {
     // drop a file anywhere to open it
     window.addEventListener('dragover', (ev) => { if (ev.dataTransfer && [...ev.dataTransfer.types].includes('Files')) ev.preventDefault(); });
     window.addEventListener('drop', (ev) => { if (ev.dataTransfer && ev.dataTransfer.files.length) { ev.preventDefault(); openFile(ev.dataTransfer.files[0]); } });
-    window.addEventListener('beforeunload', () => { Files.autosave(doc, fileName); });
+    window.addEventListener('beforeunload', () => { if (dirty) Files.autosave(doc, fileName); }); // a tab with no changes must not overwrite a newer one
   }
 
   // inside a Claude artifact: offer to install MVPlot as a desktop app, where the Claude app allows it
@@ -1885,7 +2614,7 @@ const App = (() => {
     Files.cap(); checkInstall();
     const r = Files.restore();
     wire();
-    if (r) { load(r.doc, r.name, null); status = r.name ? `${r.name} · restored from this browser` : (hasData() ? 'Restored from this browser' : ''); renderHeader(); }
+    if (r) { load(r.doc, r.name, null); dirty = hasWork(); status = r.name ? `${r.name} · restored from this browser` : (hasData() ? 'Restored from this browser' : ''); renderHeader(); }
     else load(Model.newDoc(), '', null);
   }
 
