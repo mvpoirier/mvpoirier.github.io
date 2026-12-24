@@ -74,28 +74,55 @@
     var frame = document.getElementById('player-frame');
     var title = document.getElementById('player-title');
     var full = document.getElementById('player-full');
-    var lastTile = null;
-    function closePlayer() {
-      player.hidden = true; frame.src = 'about:blank';
+    var lastTile = null, pushed = false;
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('a.tile'));
+    // Each sim has its own link, such as /sims-sketches/#projectileMotion, and the Back button closes the player
+    var simName = function (a) {
+      var parts = a.getAttribute('href').replace(/\.html$/, '').split('/');
+      var last = parts.pop();
+      while (last === 'index' || /^WEEK\d+$/.test(last)) last = parts.pop();
+      return last;
+    };
+    // Swap the frame's page without adding a step to the browser history
+    var show = function (url) { frame.contentWindow.location.replace(new URL(url, location.href).href); };
+    function hidePlayer() {
+      if (player.hidden) return;
+      player.hidden = true; show('about:blank');
       if (lastTile) lastTile.focus();
     }
-    document.querySelectorAll('a.tile').forEach(function (a) {
+    function closePlayer() {
+      if (pushed) history.back(); // popstate then hides the player
+      else { history.replaceState(null, '', location.pathname + location.search); hidePlayer(); }
+    }
+    function openPlayer(a) {
+      var name = a.querySelector('h3').textContent;
+      title.textContent = name;
+      frame.title = name;
+      show(a.getAttribute('href'));
+      full.href = a.getAttribute('href');
+      lastTile = a;
+      player.hidden = false;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      player.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      document.getElementById('player-close').focus({ preventScroll: true });
+    }
+    function fromLink() {
+      var hit = tiles.filter(function (a) { return '#' + simName(a) === location.hash; })[0];
+      pushed = !!(history.state && history.state.sim);
+      if (hit) openPlayer(hit); else hidePlayer();
+    }
+    tiles.forEach(function (a) {
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        var name = a.querySelector('h3').textContent;
-        title.textContent = name;
-        frame.title = name;
-        frame.src = a.getAttribute('href');
-        full.href = a.getAttribute('href');
-        lastTile = a;
-        player.hidden = false;
-        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        player.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-        document.getElementById('player-close').focus({ preventScroll: true });
+        if (player.hidden) { history.pushState({ sim: true }, '', '#' + simName(a)); pushed = true; }
+        else history.replaceState(history.state, '', '#' + simName(a));
+        openPlayer(a);
       });
     });
     document.getElementById('player-close').addEventListener('click', closePlayer);
+    window.addEventListener('popstate', fromLink);
+    if (location.hash) fromLink();
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !player.hidden) closePlayer();
     });

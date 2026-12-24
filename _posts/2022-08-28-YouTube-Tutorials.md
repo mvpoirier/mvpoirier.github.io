@@ -1,6 +1,7 @@
 ---
 published: true
 title: YouTube Tutorials for DP Physics & DP CompSci
+topic: DP Physics & Coding
 layout: post
 ---
 In October 2021 I decided to have a first attempt at making a YouTube screencast tutorial to help [DP Computer Science students create Graphical User Interfaces in Java](https://youtu.be/tQPgqTJ87Kc){:target="_blank"}. Since then, I recently created a second tutorial video this month in August 2022 to help my new [DP Physics students create Graphs using Logger Pro](https://youtu.be/PINQP8pR2lo){:target="_blank"}.

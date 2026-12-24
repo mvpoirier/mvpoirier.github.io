@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Gearing Up for the DP Physics FE2025 IA
+topic: DP Physics
 ---
 With the [newest revision to the IB DP Physics curriculum](https://www.ibo.org/university-admission/latest-curriculum-updates/physics-updates/) now well underway (First Exams 2025), we're beginning to introduce the new Internal Assessment (IA) to our students. Below are a few resources I've developed to support the new DP Physics FE2025 IA, and hopefully can help support your classes too.
 

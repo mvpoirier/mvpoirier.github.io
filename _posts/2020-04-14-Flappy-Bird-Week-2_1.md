@@ -1,6 +1,7 @@
 ---
 published: true
 title: Flappy Bird Clone > Week 2.1 Progress
+topic: Coding
 layout: post
 ---
 **Key Changes**

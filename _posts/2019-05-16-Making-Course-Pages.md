@@ -2,6 +2,7 @@
 published: true
 excerpt: "Develop a separate folder in posts, which will act as a category: 2019-ABA-CS"
 title: Making Course Pages in Jekyll
+topic: Website
 layout: post
 ---
 > **Note (2026):** this post describes how this site was first set up in 2019. The site has since been rebuilt, so some details here no longer apply.

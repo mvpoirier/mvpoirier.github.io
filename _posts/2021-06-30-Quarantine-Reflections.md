@@ -1,6 +1,7 @@
 ---
 published: true
 title: Quarantine Reflections
+topic: Teaching
 layout: post
 ---
 
