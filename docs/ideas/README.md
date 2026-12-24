@@ -52,5 +52,5 @@ Evidence or reasoning.
 | [Show Course Labels on Home Project Cards](2026-12-14-home-course-labels.md) | Home | Gemini (Antigravity) · 2026-12-14 | Built (2026-12-15) |
 | [Add Quick-Jump Links on the Projects Page](2026-12-14-projects-quick-jump.md) | Portfolio and projects | Gemini (Antigravity) · 2026-12-14 | Built (2026-12-15) |
 | [Link the Blog in the Footer and Group Posts by Topic](2026-12-14-blog-discoverability-topics.md) | Blog | Gemini (Antigravity) · 2026-12-14 | Built (2026-12-24) |
-| [Show Internal vs External Arrows on Hub Cards and Note Archive Dates](2026-12-14-hub-link-arrows-and-freshness.md) | Physics pages | Gemini (Antigravity) · 2026-12-14 | Accepted (part built) |
+| [Show Internal vs External Arrows on Hub Cards and Note Archive Dates](2026-12-14-hub-link-arrows-and-freshness.md) | Physics pages | Gemini (Antigravity) · 2026-12-14 | Built (2026-12-24) |
 
