@@ -1,6 +1,6 @@
 # Idea: Show Internal vs External Arrows on Hub Cards and Note Archive Dates
 
-Status: Accepted (part built: hub arrows, and notes on the DP Physics FE2016 and DP Computer Science folders; the MYP folders need Mike to say whether they are current)
+Status: Built (2026-12-24)
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Physics pages
 
