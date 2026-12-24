@@ -39,7 +39,7 @@
   cards:
     - title: "Surendranath HTML5 Applets"
       note: "surendranath.org"
-      link: "http://www.surendranath.org/"
+      link: "https://www.surendranath.org/"
       badge: "S"
     - title: "PhET Simulations"
       note: "phet.colorado.edu"
@@ -55,7 +55,7 @@
       badge: "K"
     - title: "InThinking"
       note: "thinkib.net"
-      link: "http://www.thinkib.net/physics"
+      link: "https://www.thinkib.net/physics"
       badge: "I"
     - title: "Grade Gorilla"
       note: "gradegorilla.com"

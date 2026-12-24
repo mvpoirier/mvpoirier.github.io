@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Hello World! Blogging with Jekyll.
+topic: Website
 published: true
 excerpt: "The purpose of this website is to share information with students and colleagues relating to education, physics, and computer science."
 ---

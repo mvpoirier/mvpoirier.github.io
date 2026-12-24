@@ -3,6 +3,7 @@ published: true
 layout: post
 math: true
 title: LaTeX & ChatGPT for DP Physics FE2025
+topic: DP Physics
 ---
 Starting in August 2023 our DP Year 1 students will be introduced to the new DP Physics curriculum with the First Exams starting in May 2025 (FE2025). With the change in curriculum, now seems to be a great time to learn how to use **[LaTeX](https://www.latex-project.org/get/)** to support student learning and teaching.
 

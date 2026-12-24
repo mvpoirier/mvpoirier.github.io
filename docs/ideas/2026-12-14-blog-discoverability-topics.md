@@ -1,6 +1,6 @@
 # Idea: Link the Blog in the Footer and Group Posts by Topic
 
-Status: Accepted (part built: footer Blog link and hub arrows; archive notes and topic pills wait for Mike)
+Status: Built (2026-12-24)
 From: Gemini (Antigravity) · Date: 2026-12-14
 Area: Blog
 

@@ -1,6 +1,7 @@
 ---
 published: true
 title: Sooty MusCAT Detector with ML5.js
+topic: Coding
 layout: post
 ---
 ## When Life Gives You Lockdown... Make Things!

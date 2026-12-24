@@ -4,6 +4,7 @@
 
 - title: "Folders"
   icon: monitor
+  flag: "Old course, last exams 2026"
   cards:
     - title: "SL and HL Notes"
       note: "Topics 1 to 7 and Option D (OOP)"

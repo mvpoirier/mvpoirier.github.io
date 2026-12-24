@@ -6,11 +6,21 @@ layout: mvp
       <div class="page-head">
         <p class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
         <h1>{{ page.title | escape }}</h1>
-        <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+        <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.topic %} <span class="flag">{{ page.topic | escape }}</span>{% endif %}</p>
       </div>
       <div class="prose">
 {% include prose.html content=content %}
       </div>
-      <p class="license">Free to use under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless noted otherwise. <a href="/blog/">More posts →</a></p>
+      <p class="license">Free to use under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless noted otherwise. <a href="/blog/">All posts →</a></p>
+      {%- if page.previous or page.next %}
+      <nav class="postnav" aria-label="More Posts">
+        {%- if page.previous %}
+        <a href="{{ page.previous.url }}"><span class="k">← Older</span>{{ page.previous.title | escape }}</a>
+        {%- endif %}
+        {%- if page.next %}
+        <a class="next" href="{{ page.next.url }}"><span class="k">Newer →</span>{{ page.next.title | escape }}</a>
+        {%- endif %}
+      </nav>
+      {%- endif %}
     </article>
   </div>
