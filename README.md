@@ -19,7 +19,7 @@ My website at <https://mvpoirier.github.io/>: physics and coding resources for s
 Plain HTML, CSS and a little JavaScript with my own design (no theme), put together by [Jekyll](https://jekyllrb.com/) on [GitHub Pages](https://pages.github.com/). Jekyll does the behind-the-scenes work: one shared layout, link cards from data files, the blog, the sitemap and the feed.
 
 - **One layout** for every page: `_layouts/mvp.html` (header, footer, link previews), with `page.html` (simple pages), `post.html` (blog posts) and `hub.html` (hubs, archives and Projects) on top of it.
-- **One stylesheet and one script:** `assets/site.css` and `assets/site.js`.
+- **One stylesheet and one script:** `assets/site.css` and `assets/site.js`. The fonts are served from `assets/fonts/`, not from Google.
 - **Link cards live in data files**, so adding a link doesn't mean touching HTML:
   - `_data/hubs/*.yml`: the cards on /physics/, /coding/ and the three archives.
   - `_data/projects.yml`: the apps on the home page and /projects/.

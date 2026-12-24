@@ -1,7 +1,7 @@
 Licensing for mvpoirier.github.io
 =================================
 
-This repository contains three kinds of material, under different terms.
+This repository contains four kinds of material, under different terms.
 
 1. MVPhysics Lab and MYPoirier Science Lab: all rights reserved
    Folders: physics-lab/, science-lab/, and the redirect pages in mvphysics/ and revision-lab/.
@@ -19,6 +19,9 @@ This repository contains three kinds of material, under different terms.
    The site first started from the Jekyll Now theme by Barry Clark
    (https://github.com/barryclark/jekyll-now), released under the MIT licence. Its files have
    since been replaced by my own design; this credit is kept for any part that remains.
+
+4. Fonts: SIL Open Font License 1.1
+   The fonts in assets/fonts/ belong to their authors. See assets/fonts/OFL.txt.
 
 Until 6 November 2026 this file contained the GNU GPL v3; copies obtained under it before then
 keep those terms.

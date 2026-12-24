@@ -41,24 +41,26 @@
       for (var x = 0; x <= w; x += 3) { var y = h * 0.55 + fn(x); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
       ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke(); ctx.globalAlpha = 1;
     };
+    var cA, cS, colours = function () { cA = tok('--accent'); cS = tok('--spark'); };
     var draw = function () {
       ctx.clearRect(0, 0, w, h);
       var k = 2 * Math.PI / 260, om = 0.9, A = Math.min(22, h * 0.18);
       var a = function (x) { return A * Math.sin(k * x - om * t); };
       var b = function (x) { return A * Math.sin(k * x + om * t); };
-      line(a, tok('--accent'), 1.5, 0.35); line(b, tok('--accent'), 1.5, 0.35);
-      line(function (x) { return a(x) + b(x); }, tok('--spark'), 2.5, 0.9);
+      line(a, cA, 1.5, 0.35); line(b, cA, 1.5, 0.35);
+      line(function (x) { return a(x) + b(x); }, cS, 2.5, 0.9);
     };
-    size(); draw();
+    var recolour = function () { colours(); draw(); };
+    size(); recolour();
     window.addEventListener('resize', function () { size(); draw(); });
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq.addEventListener) mq.addEventListener('change', draw);
-    document.addEventListener('mvp-theme', draw);
-    // Animate only while the hero is on screen (saves battery when scrolled away)
+    if (mq.addEventListener) mq.addEventListener('change', recolour);
+    document.addEventListener('mvp-theme', recolour);
+    // Same speed on every screen (60 or 120 Hz): move by the time passed. Animate only while the hero is on screen (saves battery when scrolled away)
     if (!reduce) {
-      var running = false, visible = true;
-      var loop = function () { if (!visible) { running = false; return; } t += 0.016; draw(); requestAnimationFrame(loop); };
-      var start = function () { if (!running) { running = true; requestAnimationFrame(loop); } };
+      var running = false, visible = true, last = 0;
+      var loop = function (now) { if (!visible) { running = false; return; } if (last) t += Math.min(now - last, 100) / 1000; last = now; draw(); requestAnimationFrame(loop); };
+      var start = function () { if (!running) { running = true; last = 0; requestAnimationFrame(loop); } };
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
       }

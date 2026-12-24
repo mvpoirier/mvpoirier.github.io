@@ -13,4 +13,5 @@ One line per finished Claude thread or session in this repo, newest at the botto
 | 2026-12-10 | Suggest website reviewer briefs | Claude Sonnet 5.5 | Medium | not shown to the session | ok |
 | 2026-12-14 | Check the website review queue | Claude Sonnet 5.5 | Medium | not shown to the session | ok |
 | 2026-12-15 | Use wrench emoji for tools headings | Claude Sonnet 5.5 | Medium | not shown to the session | ok |
-2026-12-18 | Add Hockey Survivors to Projects | Sonnet 5.5 | medium | cost not shown in session | no flag
+| 2026-12-18 | Add Hockey Survivors to Projects | Claude Sonnet 5.5 | Medium | not shown to the session | ok |
+| 2026-12-24 | Audit and polish my website | Claude Opus 5.6 | Medium | 2.51 (before release) | ok |
