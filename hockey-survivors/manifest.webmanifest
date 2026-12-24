@@ -1,0 +1,17 @@
+{
+  "name": "Hockey Survivors",
+  "short_name": "Hockey Survivors",
+  "description": "Survive the swarm on the frozen lake.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a1626",
+  "theme_color": "#0a1626",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
