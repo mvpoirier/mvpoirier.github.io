@@ -4648,7 +4648,7 @@ const BF3 = (() => {
 
   const keyOf = () => [st.mk, st.mrev, hand, S3D.dark()].join(), look = (now) => { if (view === 'free') return; const v = { ...VIEWS[st.mk][view] }; if (hand && st.mrev && !wire()) v.az = -v.az; G.view(v, now); }; /* the hand is at the N end: look from that end */
   const btn = (a, l, on) => `<button type="button" class="btn sm" data-b3="${a}" aria-pressed="${on}">${l}</button>`;
-  const tools = (s) => (s.mk === 'magnet' ? '' : btn('hand', 'Grip Rule', hand)) + btn('exam', 'Exam View', view === 'exam');
+  const tools = (s) => btn('exam', 'Exam View', view === 'exam') + (s.mk === 'magnet' ? '' : btn('hand', 'Grip Rule', hand));
   function act(b) { if (b.dataset.b3 === 'hand') { hand = !hand; if (hand && view !== 'exam') view = '3d'; if (G) look(); } else { view = view === 'exam' ? '3d' : 'exam'; if (G) look(); } }
   const caption = () => view === 'exam' ? (wire() ? 'Looking down on the page: this is the sketch you draw in an exam' : 'Looking straight at the page: this is the sketch you draw in an exam') : hand && st.mk !== 'magnet' ? (wire() ? 'Right hand: thumb along the current, fingers along the field' : 'Right hand: fingers along the current, thumb along the field') : wire() ? 'The same circles all the way along the wire' : 'The same pattern all the way round';
   function start() {
@@ -4878,4 +4878,186 @@ const CP3 = (() => {
   }
   function stop() { clearTimeout(due); if (G) { mq.removeEventListener('change', themeObs.redo); themeObs.disconnect(); G.dispose(); } G = SC = sEl = mq = themeObs = null; key = where = ''; shown = false; Object.assign(own, { view: '3d', hand: false, dr: null, streak: 0, best: 0, n: 0 }); }
   return { put, frame, tools, act, way, away, stop, _t: { state: () => ST, plates, helix, selector, wireF, pairF, newQ, right, stage: () => G, view: (v) => { ST.view = v; look(true); words(); } } };
+})();
+
+/* ======================================================================
+   Flux through a coil in 3D (D.4 HL): the 3D picture for the Rotating Coil tab of Generator (zz-gen.js has the physics, the graphs and the
+   flat drawing). Mike 25 Dec 2026. The coil turns about an upright axle between the poles; the field lines that pass through it are the
+   colour of the flux graph, and there are as many of them as Φ = BA cos θ asks for: their spacing follows B and the coil is drawn to scale
+   with A. Along the Field looks the way the field points: the area you see is A cos θ. From Above shows θ, as in an exam diagram.
+   Stage: B along x; θ is the angle from B to the coil's normal, turning anticlockwise seen from above; a coil of 400 cm² is 12 across.
+     GN3.put(el, s)  show it in el; s = { th, B, A (cm²), e (emf ÷ its peak), ask (a challenge is asking for the flux: no values) }
+     GN3.frame(dt)  one animation frame   GN3.tools()  its buttons   GN3.act(button)   GN3.away()  back to 2D   GN3.stop()  free everything
+   ====================================================================== */
+const GN3 = (() => {
+  const HALF = 7.6, TAU = 2 * Math.PI; /* the field fills 2R × 2R between poles at x = ±HALF; R grows a little with the coil, and the view with it */
+  let G = null, el = null, st = null, shown = false, key = '', view = '3d', P = null, was = '', clk = 0;
+  const VIEWS = { '3d': { az: 34, el: 19, h: 0.6, wide: 1 }, along: { az: -90, el: 0, h: 1, flat: 1 }, above: { az: 0, el: 89.9, h: 1.6, flat: 1 } }; /* h: on top of the field's height; wide: turn less and stand back for a big coil, or the S pole hides part of it */
+  const cols = () => S3D.dark() ? { flux: '#6ea0ff', pale: '#4b587a', cu: '#e08a4a', face: '#e08a3c', n: '#4ade80', cur: '#ff7b6b' } : { flux: '#1d4ed8', pale: '#b9c2d3', cu: '#d97a45', face: '#f0a868', n: '#15803d', cur: '#dc2626' };
+  const half = (A) => 6 * Math.sqrt(A / 400), size = (A) => 3.5 + half(A) * 0.55, gap = (B) => 1.5 * Math.sqrt(0.2 / B); /* half the coil's side; the distance between field lines, so that lines per area ∝ B */
+  const grid = (B, A) => { const d = gap(B), n = Math.max(1, Math.floor(size(A) / d + 0.5)), o = []; for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) o.push([(i + 0.5) * d, (j + 0.5) * d]); return o; }; /* [y, z] of each line */
+  const inside = (y, z, a, c) => Math.abs(y) < a && Math.abs(z) < a * Math.abs(c); /* does the line at (y, z) pass through the coil? c = cos θ */
+  const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  function build() {
+    G.clear(); const T = G.T, C = cols(), a = half(st.A), R = size(st.A), L = grid(st.B, st.A), n = L.length, M = new T.Matrix4(), Q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(1, 0, 0)), one = new T.Quaternion();
+    const many = (g, m, k = n) => { const x = G.keep(new T.InstancedMesh(G.keep(g), m, k)); x.frustumCulled = false; G.group.add(x); return x; };
+    const mk = (p = {}) => G.keep(new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.55, transparent: true, ...p }));
+    const lm = mk(), hm = mk(), dm = G.mat(C.flux, { roughness: 0.4, transparent: true }), sm = [true, false].map(into => G.keep(new T.MeshBasicMaterial({ map: symbol(into), transparent: true, depthTest: false, side: T.DoubleSide })));
+    const shaft = many(new T.CylinderGeometry(1, 1, 2 * HALF, 8), lm), tip = many(new T.ConeGeometry(1, 2.6, 12), hm), dot = many(new T.SphereGeometry(0.17, 12, 8), dm), sym = sm.map(m => { const x = many(new T.PlaneGeometry(1, 1), m); x.renderOrder = 6; return x; });
+    const flux = new T.Color(C.flux), pale = new T.Color(C.pale), side = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(-1, 0, 0)), v = new T.Vector3(), s = new T.Vector3(), wide = Math.min(0.85, gap(st.B) * 0.62);
+    /* the lines, coloured by whether they pass through the coil now */
+    const lines = (c, t) => L.forEach(([y, z], i) => {
+      const on = inside(y, z, a, c), r = on ? 0.075 : 0.035, k = on ? flux : pale;
+      shaft.setMatrixAt(i, M.compose(v.set(0, y, z), Q, s.set(r, 1, r))); tip.setMatrixAt(i, M.compose(v.set(HALF - 1.9, y, z), Q, s.setScalar(on ? 0.26 : 0.16)));
+      dot.setMatrixAt(i, M.compose(v.set(on ? z * t : 0, y, z), one, s.setScalar(on ? 1 : 0.0001)));
+      sym.forEach((x, j) => { x.setMatrixAt(i, M.compose(v.set(j ? HALF : -HALF, y, z), side, s.setScalar(wide))); x.setColorAt(i, k); }); shaft.setColorAt(i, k); tip.setColorAt(i, k);
+    });
+    /* the poles */
+    const pole = ['#d6453c', '#3a63d8'].map((k, i) => { const m = G.mat(k, { roughness: 0.5, transparent: true }), at = (i ? 1 : -1) * (HALF + 0.9), x = G.box(1.8, 2 * R + 0.6, 2 * R + 0.6, m, [at, 0, 0], false); x.receiveShadow = false; return [m, x, G.label(i ? 'S' : 'N', 'pole'), at]; });
+    /* the coil, in its own frame: its normal is x, its sides are at z = ±a */
+    const coil = new T.Group(), put = (x) => { coil.add(x); return x; }, cu = G.mat(C.cu, { roughness: 0.3, metalness: 0.25 }), q = 0.5, cor = [[1, 1], [-1, 1], [-1, -1], [1, -1]], ring = [];
+    cor.forEach(([y, z], i) => { for (let k = 0; k <= 6; k++) { const f = (i + k / 6) * TAU / 4; ring.push([0, y * (a - q) + q * Math.cos(f), z * (a - q) + q * Math.sin(f)]); } }); ring.push(ring[0], ring[1]);
+    const tb = put(G.tube(ring, 0.24, cu, 12)); tb.castShadow = false;
+    const face = put(G.mesh(new T.PlaneGeometry(2 * a, 2 * a), G.keep(new T.MeshBasicMaterial({ color: C.face, transparent: true, opacity: S3D.dark() ? 0.2 : 0.26, side: T.DoubleSide, depthWrite: false })), false)); face.rotation.y = Math.PI / 2;
+    const cur = [1, -1].map(z => { const x = put(G.mesh(new T.ConeGeometry(0.58, 1.5, 20), G.glow(C.cur, 0.3), false)); x.position.z = z * a; return x; });
+    G.group.add(coil); const ax = G.mat('#64748b', { roughness: 0.35, metalness: 0.4, transparent: true }); [1, -1].forEach(k => G.rod([0, k * a, 0], [0, k * (R + 1.4), 0], 0.13, ax));
+    /* the normal, the direction of B from the middle, and θ between them */
+    const nl = Math.max(4, a * 0.35 + 2.8), nor = G.arrow(C.n, 0.13), ref = G.rod([0, 0, 0], [nl, 0, 0], 0.05, G.glow(C.n, 0.3)), rad = nl * 0.52, arc = G.tube(Array.from({ length: 121 }, (_, i) => { const f = i * TAU / 120; return [rad * Math.cos(f), 0, -rad * Math.sin(f)]; }), 0.075, G.glow(C.n, 0.3), 8);
+    [ref, arc].forEach(x => { x.castShadow = false; }); const tn = G.label('normal', 'gn'), tt = G.label('θ', 'gn'), ta = G.label('A cos θ', 'gp').at(0, a + 0.9, 0), top = L.reduce((m, p) => Math.max(m, p[0]), 0), tb2 = G.label('<i>B</i>', 'gp', 14, -13).at(-HALF + 1.6, top, top);
+    G.tick((cam, c) => { /* looking along the field the poles would hide everything: they fade, and each line becomes a cross (or a dot, seen from the S side) */
+      const d = Math.sin(c.az * Math.PI / 180) * Math.cos(c.el * Math.PI / 180), o = smooth(0.8, 0.97, Math.abs(d)); pole.forEach(([m, x, l, at]) => { m.opacity = 1 - o; m.depthWrite = o < 0.4; x.visible = o < 0.99; l.on = o < 0.35; if (c.el > 50) l.at(at, R + 0.3, 0); else l.at(at, R * 0.45, R + 0.3); });
+      sm.forEach((m, i) => { m.opacity = (d < 0) === !i ? o : 0; m.visible = m.opacity > 0.01; }); [lm, hm, dm].forEach(m => { m.opacity = 1 - o; m.visible = o < 0.98; }); ta.on = o > 0.6; tb2.on = o < 0.4; ref.visible = arc.visible = tt.on = o < 0.7; tn.on = o < 0.7 || Math.abs(Math.sin(st.th)) > 0.3; });
+    P = { L, coil, cur, nor, arc, tn, tt, ta, lines, a, nl, rad, all: [shaft, tip, dot, ...sym] }; was = ''; clk++; place(); G.say();
+  }
+  function place() { /* the coil at θ, once per animation frame */
+    const th = ((st.th % TAU) + TAU) % TAU, c = Math.cos(th), s = Math.sin(th), now = P.L.map(([y, z]) => inside(y, z, P.a, c) ? 1 : 0).join('');
+    P.coil.rotation.y = th; P.nor.set([0, 0, 0], [c, 0, -s], P.nl); P.arc.upto(Math.round(th / TAU * 120)); P.tn.at(c * (P.nl + 1.1), 0, -s * (P.nl + 1.1)); const f = th < 0.65 ? -0.42 : th / 2; P.tt.at(Math.cos(f) * (P.rad + 1.5), 0, -Math.sin(f) * (P.rad + 1.5)); /* a small angle has no room for its letter: it goes on the other side of the line */
+    const deg = Math.round(th * 180 / Math.PI) % 360; P.tt.text(st.ask ? 'θ' : `θ = ${deg}°`); P.ta.text(st.ask ? 'A cos θ' : `A cos θ = ${String(Math.round(st.A * c)).replace('-', '−').replace(/^−0$/, '0')} cm²`);
+    const e = st.e; P.cur.forEach((x, i) => { x.visible = Math.abs(e) > 0.06; const up = (e > 0) === !!i; x.rotation.x = up ? 0 : Math.PI; }); /* the induced current: right-hand rule about the normal */
+    P.lines(c, s / (Math.abs(c) < 1e-6 ? 1e-6 : c)); P.all.forEach(x => { x.instanceMatrix.needsUpdate = true; if (now !== was && x.instanceColor) x.instanceColor.needsUpdate = true; }); was = now; G.need();
+  }
+  const syms = {};
+  function symbol(into) { /* white, so that each line can colour its own */
+    if (syms[into]) return syms[into]; const c = document.createElement('canvas'), g = c.getContext('2d'), n = 128; c.width = c.height = n; g.lineWidth = 11; g.strokeStyle = g.fillStyle = '#fff'; g.lineCap = 'round'; g.beginPath(); g.arc(n / 2, n / 2, 52, 0, 7); g.stroke();
+    g.beginPath(); if (into) { g.moveTo(36, 36); g.lineTo(92, 92); g.moveTo(92, 36); g.lineTo(36, 92); g.stroke(); } else { g.arc(n / 2, n / 2, 17, 0, 7); g.fill(); } const t = new G.T.CanvasTexture(c); t.colorSpace = G.T.SRGBColorSpace; return (syms[into] = t);
+  }
+
+  const keyOf = () => [st.B, st.A, S3D.dark()].join(), at = (v) => { const k = v.wide ? smooth(120, 400, st.A) : 0; return { ...v, h: 2 * (size(st.A) + v.h + 0.9 * k), az: v.az - 16 * k }; }, look = (now) => { if (view !== 'free') G.view(at(VIEWS[view]), now); };
+  const btn = (a, l) => `<button type="button" class="btn sm" data-g3="${a}" aria-pressed="${view === a}">${l}</button>`;
+  const tools = () => btn('along', 'Along the Field') + btn('above', 'From Above');
+  function act(b) { view = view === b.dataset.g3 ? '3d' : b.dataset.g3; if (G) look(); paint(); }
+  const caption = () => ({ along: 'Looking along the field: the more of the coil’s area you see, the more flux passes through it', above: 'From above: θ is the angle between the field and the normal to the coil' })[view] || 'The blue lines pass through the coil: they show its flux';
+  function paint() { document.querySelectorAll('[data-g3]').forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.g3))); if (el) { const c = el.querySelector('.c3-cap'); if (c.textContent !== caption()) c.textContent = caption(); } }
+  function start() { G = S3D.stage({ aspect: 1.5, aria: () => '3D picture: a square coil turning about an upright axle between the N pole on the left and the S pole on the right. The field lines that pass through the coil are blue. Drag, or use the arrow keys, to turn it.', moved: () => { if (view !== 'free') { view = 'free'; paint(); } } }); }
+  function put(box, s) {
+    st = s; if (!box) return; const first = !G; if (first) start();
+    if (!el) { el = document.createElement('div'); el.className = 'c3-stage gn-stage'; el.append(G.el); el.insertAdjacentHTML('beforeend', '<p class="c3-cap"></p>'); }
+    if (el.parentNode !== box) { box.textContent = ''; box.append(el); } shown = true;
+    if (key !== keyOf()) { const A = P && P.A; key = keyOf(); build(); P.A = st.A; if (first) { G.view(at({ az: 0, el: 0, h: 1, flat: 1 }), true); if (view === 'free') view = '3d'; look(); } else if (A !== st.A && !G.flying()) look(true); } else place(); /* it starts from the front, where the flat drawing is seen from */
+    paint();
+  }
+  let seen = 0;
+  function frame(dt) { if (!G || !shown) return; if ((seen += dt) > 0.5) { seen = 0; if (key !== keyOf()) { key = keyOf(); build(); } } G.frame(dt); }
+  const away = () => { shown = false; if (el) el.remove(); };
+  function stop() { if (G) { G.dispose(); Object.keys(syms).forEach(k => { syms[k].dispose(); delete syms[k]; }); } G = el = st = P = null; key = ''; view = '3d'; shown = false; }
+  return { put, frame, tools, act, away, stop, _t: { stage: () => G, view: () => view, builds: () => clk, grid, half, inside, size } };
+})();
+
+/* ======================================================================
+   Potential landscape (D.1 and D.2 HL): the 3D picture for the Potential (HL) tab of Fields & Potentials (zz-fields.js has the physics, the
+   map, the readings and the graphs). Mike 25 Dec 2026. Height is potential, so the surface is a graph over the map: the slope is the size of
+   the field, and the field points downhill. From Above it is the map with its equipotentials; Side View cuts it along the dashed line,
+   and the cut edge is the V–x graph.
+   Stage: map pixels ÷ 25, the middle of the map at the middle of the stage, down the map = towards you; a body's surface is TOP high.
+     VL3.put(el, s)  show it in el; s = { key, Q (bodies {x, y, q, u}), e (electric), pot(x, y), field(x, y), step, lim, zero (equipotentials: every
+                     step up to lim, with 0 if zero), ref (the potential of full colour), lines [[[x, y], …], …], cmap, a, b (A and B on the axis), lab(body) }
+     VL3.frame(dt)  one animation frame   VL3.tools()  its buttons   VL3.act(button)   VL3.away()  back to 2D   VL3.stop()  free everything
+   ====================================================================== */
+const VL3 = (() => {
+  const W = 640, H = 360, AX = 180, BR = 14, S = 25, TOP = 5, CELL = 4;
+  let G = null, el = null, st = null, shown = false, key = '', view = '3d', P = null, clk = 0;
+  const cols = () => S3D.dark() ? { base: '#1c2740', pos: '#a5302b', neg: '#2a4cab', line: ['#e8857e', '#86aef0', '#aab6cc'], field: '#8493b0', ink: '#f1f5f9', edge: '#7c8db0', tan: '#c4a1ff' } : { base: '#ccd5e6', pos: '#d92e27', neg: '#2458e6', line: ['#991b1b', '#1e40af', '#475569'], field: '#7f8da3', ink: '#0f172a', edge: '#94a3b8', tan: '#7c3aed' };
+  const X = (x) => (x - W / 2) / S, Z = (y) => (y - AX) / S;
+  /* the potential, held at its surface value inside a body, where the map has no reading */
+  function hold(x, y) { for (const c of st.Q) { const dx = x - c.x, dy = y - c.y, r = Math.hypot(dx, dy); if (r < BR) return st.pot(c.x + BR * (r ? dx / r : 1), c.y + BR * (r ? dy / r : 0)); } return st.pot(x, y); }
+  const tall = () => TOP / (st.ref * 60 / BR), up = (v) => v * tall(); /* ref is the potential 60 px from the larger body */
+  /* wells reach down and hills up: where the middle of the picture is */
+  const mid = () => { const s = st.Q.map(c => Math.sign(c.q)); return s.length && s.every(x => x > 0) ? 1.7 : s.length && s.every(x => x < 0) ? -1.7 : 0; };
+  const VIEWS = () => ({ '3d': { az: -24, el: 33, h: 16.4, at: [0.4, mid() * 0.7, 0] }, above: { az: 0, el: 89.9, h: 14.4, flat: 1, at: [0, 0, 0] }, side: { az: 0, el: 0, h: 14.4, flat: 1, at: [0, mid(), 0] } });
+  /* materials that can be cut: everything nearer than cut.value is left out, so that Side View shows the edge along the axis */
+  const cut = { value: 99 };
+  function cutting(m, name, more = {}) {
+    m.customProgramCacheKey = () => 'vl3-' + name; m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { uCut: cut }, more.uniforms || {});
+      sh.vertexShader = 'varying float vCz;\n' + (more.vHead || '') + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          vCz = (instanceMatrix * vec4(transformed, 1.0)).z;
+        #else
+          vCz = transformed.z;
+        #endif
+        ${more.v || ''}`);
+      sh.fragmentShader = 'varying float vCz;\nuniform float uCut;\n' + (more.fHead || '') + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        if (vCz > uCut) discard;
+        ${more.f || ''}`); }; return m;
+  }
+
+  function surface(C) {
+    const T = G.T, nx = W / CELL, ny = H / CELL, n = (nx + 1) * (ny + 1), p = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3), V = new Float32Array(n), I = new Uint32Array(nx * ny * 6), base = new T.Color(C.base), pos = new T.Color(C.pos), neg = new T.Color(C.neg), q = new T.Color(), h = tall(); let k = 0;
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+      let x = i * CELL, y = j * CELL, on = false; for (const c of st.Q) { const dx = x - c.x, dy = y - c.y, r = Math.hypot(dx, dy); if (r && Math.abs(r - BR) < CELL * 0.72) { x = c.x + dx * BR / r; y = c.y + dy * BR / r; } if (r < BR - CELL * 0.72) on = true; } /* points close to a body's edge move onto it, so that the edge is round */
+      const a = (j * (nx + 1) + i), v = hold(x, y), [ex, ey] = on ? [0, 0] : st.field(x, y), g = st.mpp * h * S; /* the slope in stage units: −E per map metre */
+      p[a * 3] = X(x); p[a * 3 + 1] = v * h; p[a * 3 + 2] = Z(y); V[a] = v; let nxx = ex * g, nz = ey * g; const l = Math.hypot(nxx, 1, nz) || 1; N[a * 3] = nxx / l; N[a * 3 + 1] = 1 / l; N[a * 3 + 2] = nz / l;
+      const t = Math.sqrt(Math.min(1, Math.abs(v) / st.ref / 1.6)); q.copy(base).lerp(v > 0 ? pos : neg, t * (st.cmap ? 0.9 : 0.5)); K[a * 3] = q.r; K[a * 3 + 1] = q.g; K[a * 3 + 2] = q.b;
+      if (i < nx && j < ny) { const b = a + 1, c = a + nx + 1, d = c + 1; I[k++] = a; I[k++] = c; I[k++] = b; I[k++] = b; I[k++] = c; I[k++] = d; }
+    }
+    const g = new T.BufferGeometry(); [['position', p], ['normal', N], ['color', K]].forEach(([s, a]) => g.setAttribute(s, new T.BufferAttribute(a, 3))); g.setAttribute('aV', new T.BufferAttribute(V, 1)); g.setIndex(new T.BufferAttribute(I, 1));
+    /* the equipotentials are drawn on the surface itself, so they are the same width at every slope */
+    const L = C.line.map(c => ({ value: new T.Color(c) }));
+    const m = cutting(G.keep(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, side: T.DoubleSide })), 'sheet', { uniforms: { uStep: { value: st.step || 1 }, uLim: { value: st.lim || 0 }, uZero: { value: st.zero ? 1 : 0 }, uP: L[0], uN: L[1], uO: L[2] }, vHead: 'attribute float aV;\nvarying float vV;\n', v: 'vV = aV;',
+      fHead: 'varying float vV;\nuniform float uStep, uLim, uZero;\nuniform vec3 uP, uN, uO;\n', f: `float lk = vV / uStep, ln = floor(lk + 0.5), lw = max(fwidth(lk), 1e-6), ld = abs(lk - ln) / lw;
+        if (abs(ln * uStep) <= uLim && (abs(ln) > 0.5 || uZero > 0.5) && lw < 1.0) diffuseColor.rgb = mix(diffuseColor.rgb, ln > 0.5 ? uP : ln < -0.5 ? uN : uO, 1.0 - smoothstep(0.7, 1.7, ld));` });
+    const x = G.mesh(g, m, false); x.frustumCulled = false; return x;
+  }
+  function build() {
+    G.clear(); const T = G.T, C = cols(), over = (x, y, d = 0.06) => [X(x), up(hold(x, y)) + d, Z(y)]; surface(C);
+    /* the edge of the sheet, and the level of zero potential */
+    const rim = []; for (let x = 0; x < W; x += 8) [0, H].forEach(y => rim.push([over(x, y, 0), over(x + 8, y, 0)])); for (let y = 0; y < H; y += 8) [0, W].forEach(x => rim.push([over(x, y, 0), over(x, y + 8, 0)]));
+    const edge = cutting(G.lines(rim, C.edge, 0.9).material, 'edge'); void edge;
+    const z0 = [[0, 0], [W, 0], [W, H], [0, H]].map(([x, y]) => [X(x) * 1.03, 0, Z(y) * 1.03]), zero = G.lines(z0.flatMap((p, i) => { const q = z0[(i + 1) % 4], o = []; for (let k = 0; k < 40; k += 2) o.push([p.map((a, j) => a + (q[j] - a) * k / 40), p.map((a, j) => a + (q[j] - a) * (k + 1) / 40)]); return o; }), C.ink, 0.55), sym = st.e ? '<i>V</i>' : '<i>V</i><sub>g</sub>', tz = G.label(el.clientWidth < 500 ? `${sym} = 0` : `${sym} = 0 far away`, 'gp');
+    /* field lines run straight down the slope */
+    if (st.lines.length) { const m = cutting(G.plain(C.field), 'line'), L = st.lines.map(l => l.map(p => over(p[0], p[1], 0.05))); G.tubes(L, 0.032, m, [0], 6).castShadow = false; G.heads(L.filter(l => l.length > 9).map(l => { const i = Math.min(10, l.length - 2); return [l[i], l[i + 1].map((a, j) => a - l[i - 1][j])]; }), 0.16, m).castShadow = false; }
+    /* the dashed line along the axis; Side View draws it solid, as the V–x graph */
+    const ax = []; for (let x = 0; x <= W; x += 2) ax.push(over(x, AX, 0.03)); const dash = [], md = G.plain(C.ink); for (let i = 0; i + 5 < ax.length; i += 9) dash.push(ax.slice(i, i + 6)); G.tubes(dash, 0.05, md, [0], 6); const curve = G.tube(ax, 0.085, G.glow(st.e ? '#dc2626' : '#2563eb', 0.4, { transparent: true }), 8);
+    /* the bodies */
+    const wells = []; st.Q.forEach(c => { const y = up(hold(c.x, c.y)), b = G.ball(BR / S, G.mat(!st.e ? '#64748b' : c.q > 0 ? '#dc2626' : '#2563eb', { roughness: 0.35 })); b.castShadow = false; b.position.set(X(c.x), y, Z(c.y)); const l = G.label(st.lab(c), 'gp'); wells.push((down) => { if (c.q > 0 || !down) { l.dy = c.q > 0 ? -26 : 26; l.at(X(c.x), y, Z(c.y)); } else { l.dy = 0; l.at(X(c.x), up(st.pot(c.x, c.y + 62)), Z(c.y + 62)); } }); }); /* seen at an angle, a well hides its body: the label stands in front of it */
+    /* A and B, the tangent at A and the field there */
+    const pin = (n) => { const b = G.ball(0.3, G.glow('#d97706', 0.35)); b.castShadow = false; return [b, G.label(n, 'vp', 0, -18)]; }, A = pin('A'), B = pin('B'), tan = G.rod([-2.3, 0, 0], [2.3, 0, 0], 0.09, G.glow(C.tan, 0.4)), arr = G.arrow(getComputedStyle(document.documentElement).getPropertyValue('--k-force').trim() || '#c2410c', 0.13, { quiet: true }); tan.castShadow = false;
+    P = { A, B, tan, arr, te: G.label(st.e ? 'E' : 'g', 'force') };
+    G.tick((cam, c) => { const f = Math.max(0, Math.min(1, (c.flat - 0.6) / 0.4)) * (c.el < 20 && Math.abs(c.az) < 20 ? 1 : 0), top = c.el > 70; wells.forEach(w => w(!top && !f)); if (f) tz.at(X(W) * 0.84, 0.5, 0); else tz.at(X(W) * 0.42, 0, Z(H) * 1.03); cut.value = f > 0 ? Z(H) * (1 - f) + 0.02 : 99; curve.material.opacity = f; curve.visible = f > 0.02; zero.visible = tz.on = !top; const a = top && c.flat > 0.5; P.arr.visible = P.te.on = !!P.ok && !f; P.tan.visible = !!P.ok && !a; });
+    clk++; place(); G.say();
+  }
+  function place() { /* A and B on the surface */
+    const q = (x) => [X(x), up(hold(x, AX)), 0], inside = (x) => st.Q.some(c => Math.hypot(x - c.x, AX - c.y) < BR + 2); [[P.A, st.a], [P.B, st.b]].forEach(([[b, l], x]) => { const p = q(x); b.position.set(...p); l.at(p[0], p[1] + 0.2, p[2]); });
+    P.ok = st.Q.length > 0 && !inside(st.a); if (P.ok) { const [ex] = st.field(st.a, AX), s = -ex * st.mpp * S * tall(), a = q(st.a), d = Math.sign(ex) || 1, n = 1.5 + 2.3 * Math.min(1, Math.abs(s) / 1.2), T = G.T; P.tan.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(1, s, 0).normalize()); P.tan.position.set(a[0], a[1] + 0.08, 0); P.arr.set([a[0], a[1] + 0.1, 0], [d, 0, 0], Math.abs(s) < 1e-4 ? 0 : n); P.te.at(a[0] + d * (n + 0.6), a[1] + 0.1, 0); } G.need();
+  }
+
+  const keyOf = () => st.key + S3D.dark(), look = (now) => { if (view !== 'free') G.view(VIEWS()[view], now); };
+  const btn = (a, l) => `<button type="button" class="btn sm" data-v3="${a}" aria-pressed="${view === a}">${l}</button>`;
+  const tools = () => btn('side', 'Side View') + btn('above', 'From Above');
+  function act(b) { view = view === b.dataset.v3 ? '3d' : b.dataset.v3; if (G) look(); paint(); }
+  const caption = () => ({ above: 'From above it is the map: each equipotential is a line of equal height', side: `Cut along the dashed line: the edge is the ${st.e ? 'V' : 'V<sub>g</sub>'}–x graph` })[view] || `Height is potential. The field points downhill, and it is strongest where the slope is steepest`;
+  function paint() { document.querySelectorAll('[data-v3]').forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.v3))); if (el) el.querySelector('.c3-cap').innerHTML = caption(); }
+  function start() { G = S3D.stage({ aspect: 16 / 9, aria: () => `3D picture: a surface over the map whose height is the ${st.e ? 'electric' : 'gravitational'} potential. ${st.e ? 'Positive charges make hills and negative charges make wells.' : 'Every mass makes a well.'} Drag, or use the arrow keys, to turn it.`, moved: () => { if (view !== 'free') { view = 'free'; paint(); } } }); }
+  function put(box, s) {
+    st = s; if (!box) return; const first = !G; if (first) start();
+    if (!el) { el = document.createElement('div'); el.className = 'c3-stage bf-stage'; el.append(G.el); el.insertAdjacentHTML('beforeend', '<p class="c3-cap"></p>'); }
+    if (el.parentNode !== box) { box.textContent = ''; box.append(el); } shown = true;
+    if (key !== keyOf()) { const m = P && P.m; key = keyOf(); build(); P.m = mid(); if (first) { G.view(VIEWS().above, true); if (view === 'free') view = '3d'; look(); } else if (m !== P.m) look(); } else place(); /* it rises out of the map */
+    paint();
+  }
+  let seen = 0;
+  function frame(dt) { if (!G || !shown) return; if ((seen += dt) > 0.5) { seen = 0; if (key !== keyOf()) { key = keyOf(); const m = P.m; build(); P.m = m; } } G.frame(dt); }
+  const away = () => { shown = false; if (el) el.remove(); };
+  function stop() { if (G) G.dispose(); G = el = st = P = null; key = ''; view = '3d'; shown = false; cut.value = 99; }
+  return { put, frame, tools, act, away, stop, _t: { stage: () => G, view: () => view, builds: () => clk, up: (v) => up(v), cut: () => cut.value } };
 })();
