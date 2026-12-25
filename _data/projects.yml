@@ -16,7 +16,7 @@
     - "Simulations and games"
   button: "Open MVPhysics Lab ↗"
 
-- name: "MYPoirier Science Lab"
+- name: "MYP Science Lab"
   tag: "MYP Science"
   group: students
   link: "/science-lab/"
