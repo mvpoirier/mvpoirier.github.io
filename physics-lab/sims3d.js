@@ -4493,7 +4493,8 @@ const S3D = (() => {
     function field(at, dir, len, s, r = 0.42, p = {}) {
       const pale = '#' + col(s).lerp(col(dark() ? '#11182a' : '#ffffff'), 0.62).getHexString(), h = r * 2.6, q = r * 1.35, parts = [];
       const add = (g, y, c0, ry = 0) => { if (ry) g.rotateY(ry); g.translate(0, y, 0); parts.push([g, c0]); };
-      add(new T.CylinderGeometry(r * 0.13, r * 0.13, len - h, 8), -h / 2, s); add(new T.ConeGeometry(r, h, 22), len / 2 - h / 2, pale); add(new T.SphereGeometry(r * 0.36, 12, 8), len / 2 - r * 0.05, s);
+      add(new T.CylinderGeometry(r * 0.13, r * 0.13, len - h, 8), -h / 2, s); add(new T.ConeGeometry(r, h, 22), len / 2 - h / 2, p.plain ? s : pale); /* plain: lines seen from the side, so a whole arrowhead in the line's colour; otherwise a ring and a dot when it points at you */
+      if (!p.plain) { add(new T.SphereGeometry(r * 0.36, 12, 8), len / 2 - r * 0.05, s); const rim = new T.TorusGeometry(r * 0.96, r * 0.13, 8, 26); rim.rotateX(Math.PI / 2); add(rim, len / 2 - h, s); }
       if (!p.plain) [45, 135].forEach(t => add(new T.BoxGeometry(r * 1.86, q, r * 0.24), -len / 2 + q / 2, s, t * D2R));
       const m = keep(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, transparent: true, opacity: p.op || 0.9 })), I = new T.InstancedMesh(join(parts), m, at.length), M = new T.Matrix4(), Q = new T.Quaternion().setFromUnitVectors(Y, tmp.set(...dir).normalize()), one = new T.Vector3(1, 1, 1);
       at.forEach((a, i) => I.setMatrixAt(i, M.compose(new T.Vector3(...a), Q, one))); I.castShadow = false; group.add(I); return I;
@@ -4725,7 +4726,7 @@ const CP3 = (() => {
     0: { '3d': { az: -34, el: 17, h: 17, at: [5, -0.4, -1] }, exam: { az: 0, el: 0, h: 12.6, at: [5.2, 0, 0], flat: 1 } },
     1: { '3d': { az: -38, el: 17, h: 33, at: [0, 0, -2] }, exam: { az: 0, el: 0, h: 32, at: [0, -1, 0], flat: 1 } },
     2: { '3d': { az: -34, el: 17, h: 17.5, at: [5.2, -0.4, -1] }, exam: { az: 0, el: 0, h: 12.6, at: [6, 0, 0], flat: 1 } },
-    3: { '3d': { az: -42, el: 22, h: 28.5, at: [0, -0.6, -1] }, exam: { az: 0, el: 0, h: 22.5, at: [0, 0, 0], flat: 1 } },
+    3: { '3d': { az: -42, el: 22, h: 28.5, at: [0, -0.6, -1] }, exam: { az: 0, el: 0, h: 26, at: [0, 0, 0], flat: 1 } },
     4: { '3d': { az: -38, el: 19, h: 23, at: [0, -0.6, -1] }, exam: { az: 0, el: 0, h: 18, at: [0, 0, 0], flat: 1 } } };
   function particle(z, r = 0.75) {
     const c = z > 0 ? POS : NEG, b = G.ball(r, G.glow(c, 0.35, { roughness: 0.28 }));
@@ -4751,7 +4752,7 @@ const CP3 = (() => {
     G.floor(26, 13, fl, [5, 1], P.bench, P.benchL); G.page(26, 15.5, zp, [5, -1.25], `E${ST.d}${ST.top}${ST.V > 0}`, (g, X, Y, s) => { sheet(g, X, Y, s, P, -8, 18, -9, 6.5); pagePlates(g, X, Y, s, P, ST.d, ST.top); if (ST.V) for (let x = 1; x < 10; x += 2) pArrow(g, X(x), Y((ST.top ? 1 : -1) * (ST.d / 2 - 0.1)), X(x), Y((ST.top ? -1 : 1) * (ST.d / 2 - 0.1)), P.soft, s * 0.07); });
     plateSet(ST.d, ST.top); gun(-4.6); if (ST.V > 0) eLines(ST.d, ST.top);
     G.box(0.3, 12, 7, G.mat(S3D.dark() ? '#22485a' : '#b9dfe4', { transparent: true, opacity: 0.55, roughness: 0.15 }), [16.2, 0, 0], false);
-    G.label(ST.top ? `+${ST.V} V` : '0 V', 'pos' + (ST.top ? '' : ' neg')).at(10.9, ST.d / 2 + 0.25, 3); G.label(ST.top ? '0 V' : `+${ST.V} V`, ST.top ? 'neg' : 'pos').at(10.9, -ST.d / 2 - 0.25, 3); if (ST.V > 0) G.label('E', 'e').at(-0.7, 0, 2.2);
+    G.label(ST.top ? `+${ST.V} V` : '0 V', 'pos' + (ST.top ? '' : ' neg')).at(10.9, ST.d / 2 + 0.25, 3); G.label(ST.top ? '0 V' : `+${ST.V} V`, ST.top ? 'neg' : 'pos').at(10.9, -ST.d / 2 - 0.25, 3); if (ST.V > 0) G.label('E', 'e').at(-0.7, ST.d / 4, 2.2);
     const pts = R.pts, tr = trail(pts, 0.11, zp), p = particle(z, 0.42), v = vec(kv(), 0.1, 'v', 'vel'), F = vec(kf(), 0.12, 'F', 'force');
     const spot = G.sprite(64, (g, n) => { const q = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); q.addColorStop(0, '#fff'); q.addColorStop(0.3, P.path); q.addColorStop(1, P.path + '00'); g.fillStyle = q; g.fillRect(0, 0, n, n); }, 2); spot.position.set(16, pts[pts.length - 1][1], 0); spot.visible = false;
     const dur = 3 * Math.max(0.5, Math.min(2, 15 / ST.v));
@@ -4780,10 +4781,10 @@ const CP3 = (() => {
     plateSet(4, true); gun(-4.6); const at = []; gx.forEach(x => gy.forEach(y => at.push([x, y, 0]))); if (ST.sB > 0) G.field(at, [0, 0, -1], 8.6, P.b, 0.24, { op: 0.85 });
     if (ST.sV > 0) G.field([[2, 0, 2.6], [4, 0, 2.6], [6, 0, 2.6], [8, 0, 2.6]], [0, -1, 0], 3.8, P.e, 0.17, { plain: true, op: 0.8 });
     const m = G.mat(S3D.dark() ? '#4a5872' : '#55617a', { roughness: 0.5, metalness: 0.2 }); G.box(0.3, 3.8, 6, m, [13, 2.1, 0]); G.box(0.3, 3.8, 6, m, [13, -2.1, 0]);
-    G.label(`+${ST.sV} V`, 'pos').at(-1.5, 2.2, 0); G.label('0 V', 'neg').at(-1.1, -2.2, 0); G.label('B', 'b').at(-0.3, 1, 4.4); G.label('slit', 'ink').at(13, 4.9, 0); if (ST.sV > 0) G.label('E', 'e').at(10.8, 0, 2.6);
-    const pts = R.pts, tr = trail(pts, 0.1, zp), p = particle(z, 0.4), v = vec(kv(), 0.09, 'v', 'vel'), fe = vec(kf(), 0.11, 'qE', 'force'), fb = vec(kf(), 0.11, 'qvB', 'force'), hd = handOn(0.23), n = pts.length - 1, D = 3.4 * Math.max(0.55, Math.min(2.2, 10 / ST.sv)) * Math.max(0.3, n * R.h / (0.23 / R.v));
+    G.label(`+${ST.sV} V`, 'pos').at(-1.5, 2.2, 0); G.label('0 V', 'neg').at(-1.1, -2.2, 0); G.label('B', 'b').at(-0.3, 1, 4.4); G.label('slit', 'ink').at(13, 4.9, 0); if (ST.sV > 0) G.label('E', 'e').at(10.8, 1, 2.6);
+    const pts = R.pts, tr = trail(pts, 0.1, zp), p = particle(z, 0.4), v = vec(kv(), 0.09, 'v', 'vel'), fe = vec(kf(), 0.11, 'qE', 'force'), fb = vec(kf(), 0.11, 'qvB', 'force'), hd = handOn(0.42), n = pts.length - 1, D = 3.4 * Math.max(0.55, Math.min(2.2, 10 / ST.sv)) * Math.max(0.3, n * R.h / (0.23 / R.v));
     return { pass: R.pass, draw: (t) => { const f = Math.min(1, (t % (D + 0.9)) / D), i = Math.floor(f * n), q = pts[i], end = i >= n; tr.upto(i); p.set(q); const u = unit(add(pts[Math.min(n, i + 1)], mul(pts[Math.max(0, i - 1)], -1))); if (end && !R.pass) v.hide(); else v.set(q, u, 2.4);
-      const ins = q[0] > 0 && q[0] < 10 && !(R.hit && end); if (ins) { const fB = mul(X3(u, [0, 0, -1]), Math.sign(z)), k = Math.min(2, R.fB / Math.max(R.fE, 1e-30)); if (R.fE > 0) fe.set(q, [0, -Math.sign(z), 0], 1.25); else fe.hide(); fb.set(q, fB, 1.25 * (R.fE > 0 ? k : 1)); if (ST.hand && R.fB > 0) hd.put(q, u, [0, 0, -1], unit(fB), 0.4); else hd.hide(); } else { fe.hide(); fb.hide(); hd.hide(); } } };
+      const ins = q[0] > 0 && q[0] < 10 && !(R.hit && end); if (ins) { const fB = mul(X3(u, [0, 0, -1]), Math.sign(z)), k = Math.min(2, R.fB / Math.max(R.fE, 1e-30)); if (R.fE > 0) fe.set(q, [0, -Math.sign(z), 0], 1.25); else fe.hide(); fb.set(q, fB, 1.25 * (R.fE > 0 ? k : 1)); if (ST.hand && R.fB > 0) hd.put(add(q, [0, 0, 4]), u, [0, 0, -1], unit(fB), 0.4); else hd.hide(); } else { fe.hide(); fb.hide(); hd.hide(); } } };
   }
 
   function sceneW() {
@@ -4801,6 +4802,7 @@ const CP3 = (() => {
     G.page(36, 24, zp, [0, -1.4], `P${ST.r}`, (g, X, Y, s) => { sheet(g, X, Y, s, P, -18, 18, -13, 11); for (let x = -15; x <= 15; x += 2.5) for (const y of [-6, -2, 2, 6]) if (Math.abs(x - x1) > 0.9 && Math.abs(x - x2) > 0.9) { const a = Math.min(1, 0.25 + 2.2 / Math.abs(x - x1)); g.globalAlpha = a; sym(g, X(x), Y(y), s * 0.34, x > x1, P.b); g.globalAlpha = 1; } [[x1, 1], [x2, s2]].forEach(([x, k]) => { g.strokeStyle = COPPER; g.lineWidth = s * 0.6; g.beginPath(); g.moveTo(X(x), Y(-9)); g.lineTo(X(x), Y(9)); g.stroke(); }); });
     [x1, x2].forEach(x => G.rod([x, -9, 0], [x, 9, 0], 0.4, cu)); const m1 = dots([x1, -9, 0], [x1, 9, 0], 8), m2 = dots([x2, -9, 0], [x2, 9, 0], 8);
     const bm = G.glow(P.b, 0.3, { transparent: true, opacity: 0.85 }); for (const y of [-5.5, 0, 5.5]) for (const q of y ? [r] : [r * 0.5, r]) { const R = G.ring(q, 0.09, bm); R.rotation.x = Math.PI / 2; R.position.set(x1, y, 0); for (const a of [0.9, 2.5, 4.1, 5.7]) { /* I₁ up: the field circles anticlockwise seen from above */ const c = G.mesh(new G.T.ConeGeometry(0.32, 0.9, 16), bm, false); c.position.set(x1 + q * Math.cos(a), y, -q * Math.sin(a)); c.quaternion.setFromUnitVectors(new G.T.Vector3(0, 1, 0), new G.T.Vector3(-Math.sin(a), 0, -Math.cos(a))); } }
+    G.tick((cam, c) => { const f = Math.max(0, Math.min(1, (c.flat - 0.55) / 0.45)); bm.opacity = 0.85 * (1 - f); bm.visible = f < 0.99; }); /* edge-on in Exam View the circles would look like lines across the wires: the dots and crosses carry the field */
     const I1 = vec('#d97706', 0.2, 'I₁', 'cur'), I2 = vec('#d97706', 0.2, 'I₂', 'cur'), F1 = vec(kf(), 0.24, 'F', 'force'), F2 = vec(kf(), 0.24, 'F', 'force'), Bv = vec(P.b, 0.2, 'B of wire 1', 'b'), hd = handOn(0.34), k = 1.6 + Math.min(3, 0.8 * Math.log10(1 + F * 1e6));
     return { draw: (t) => { m1(t, ST.I1 * 0.16, [0, 0, 0]); m2(t, s2 * ST.I2 * 0.16, [0, 0, 0]); I1.set([x1 - 1.3, 5.2, 0], [0, 1, 0], 2.6); I2.set([x2 + 1.3, s2 > 0 ? 5.2 : 7.8, 0], [0, s2, 0], 2.6); F1.set([x1, -2.4, 0], [att, 0, 0], k); F2.set([x2, 0, 0], [-att, 0, 0], k); Bv.set([x2, 0, 0], [0, 0, -1], 4); if (ST.hand) hd.put([x2, 0, 0], [0, s2, 0], [0, 0, -1], [-att, 0, 0], 0.4); else hd.hide(); } };
   }
@@ -4840,8 +4842,11 @@ const CP3 = (() => {
     sync(st, true); if (!ST.dr) ST.dr = newQ(null); const q = ST.dr, done = q.pick !== null, a = right(q), opts = q.ask === 'q' ? [['+', 'Positive'], ['−', 'Negative']] : [['up', '↑ Up'], ['down', '↓ Down'], ['to the left', '← Left'], ['to the right', '→ Right'], ['into the page', S3D.sym(true) + ' Into the Page'], ['out of the page', S3D.sym(false) + ' Out of the Page'], ...(q.ask === 'F' ? [['no force', 'No Force']] : [])];
     return `<div class="c3-q" data-sp="ctl"><p class="c3-ask">${askText(q)}</p><div class="c3-opts">${opts.map(([k, l]) => `<button type="button" class="btn${done && k === a ? ' ok' : done && k === q.pick ? ' no' : ''}" data-c3="ans" data-v="${k}"${done ? ' disabled' : ''}>${l}</button>`).join('')}</div>${done ? `<p class="c3-fb ${q.pick === a ? 'ok' : 'no'}" role="status">${q.pick === a ? '✓ Right.' : '✗ Not quite.'} ${whyText(q)}</p><button type="button" class="btn primary" data-c3="next">Next Question</button>` : '<p class="small muted">Stuck? Drag the picture to turn it.</p>'}<p class="c3-score"><b>Streak ${ST.streak}</b> · Best ${ST.best} · ${ST.n} answered</p></div>`;
   }
+  /* which hand it is, and what each part of it shows */
+  const handSays = () => { const way = ST.tab === 4, wire = way ? ST.dr.who === 'w' : ST.tab === 3; if (way ? !(len(ST.dr.F) > 0) : !ST.hand || (ST.tab === 1 && !ST.ang)) return ''; const z = wire ? 1 : way ? ST.dr.z : PART[ST.tab === 2 ? ST.spt : ST.pt].z; return `${z < 0 ? 'Left hand (negative charge)' : wire ? 'Right hand' : 'Right hand (positive charge)'}: thumb ${wire ? 'I' : 'v'}, fingers B, palm pushes F`; };
   function caption() {
-    if (ST.tab === 4) return ST.dr.pick === null ? 'The question as an exam draws it' : 'The same thing in 3D: drag to turn it';
+    if (ST.tab === 4) return ST.dr.pick === null ? 'The question as an exam draws it' : handSays() || 'The same thing in 3D: drag to turn it';
+    if (ST.tab > 0 && handSays()) return handSays();
     if (ST.view === 'exam') return ST.tab === 1 ? (ST.Bin ? 'Each cross is the tail of a field arrow going away from you' : 'Each dot is the tip of a field arrow coming towards you') + (ST.ang > 0 && ST.ang < 90 ? '. From here the helix looks like a circle' : '') : ST.tab === 2 ? 'E down, B into the page, v to the right' : ST.tab === 3 && !ST.wm ? 'The force points straight at you or straight away, so the diagram shows a dot or a cross' : 'This is the diagram you get in the exam';
     return ST.view === 'free' ? 'Drag to turn it' : 'Drag to turn it. The wall shows the exam diagram';
   }
@@ -4894,8 +4899,8 @@ const GN3 = (() => {
   let G = null, el = null, st = null, shown = false, key = '', view = '3d', P = null, was = '', clk = 0;
   const VIEWS = { '3d': { az: 34, el: 19, h: 0.6, wide: 1 }, along: { az: -90, el: 0, h: 1, flat: 1 }, above: { az: 0, el: 89.9, h: 1.6, flat: 1 } }; /* h: on top of the field's height; wide: turn less and stand back for a big coil, or the S pole hides part of it */
   const cols = () => S3D.dark() ? { flux: '#6ea0ff', pale: '#4b587a', cu: '#e08a4a', face: '#e08a3c', n: '#4ade80', cur: '#ff7b6b' } : { flux: '#1d4ed8', pale: '#b9c2d3', cu: '#d97a45', face: '#f0a868', n: '#15803d', cur: '#dc2626' };
-  const half = (A) => 6 * Math.sqrt(A / 400), size = (A) => 3.5 + half(A) * 0.55, gap = (B) => 1.5 * Math.sqrt(0.2 / B); /* half the coil's side; the distance between field lines, so that lines per area ∝ B */
-  const grid = (B, A) => { const d = gap(B), n = Math.max(1, Math.floor(size(A) / d + 0.5)), o = []; for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) o.push([(i + 0.5) * d, (j + 0.5) * d]); return o; }; /* [y, z] of each line */
+  const half = (A) => 6 * Math.sqrt(A / 400), size = (A) => 3.5 + half(A) * 0.55, gap = (B) => 1.8 * Math.sqrt(0.2 / B); /* half the coil's side; the distance between field lines, so that lines per area ∝ B */
+  const grid = (B, A) => { const d = gap(B), R = size(A), n = Math.ceil(R / d) + 1, o = []; for (let i = -n; i <= n; i++) { const f = i ? (i * 0.618 + 0.3) % 1 : Math.min(0.3, 0.5 * half(A) / d); for (let j = -n; j <= n; j++) { const y = i * d, z = (j + f) * d; if (Math.abs(y) <= R && Math.abs(z) <= R) o.push([y, z]); } } return o; }; /* [y, z] of each line. Each row is shifted by its own amount, so that a turning coil loses its lines a few at a time, as cos θ asks (review 255) */
   const inside = (y, z, a, c) => Math.abs(y) < a && Math.abs(z) < a * Math.abs(c); /* does the line at (y, z) pass through the coil? c = cos θ */
   const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -4905,12 +4910,12 @@ const GN3 = (() => {
     const mk = (p = {}) => G.keep(new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.55, transparent: true, ...p }));
     const lm = mk(), hm = mk(), dm = G.mat(C.flux, { roughness: 0.4, transparent: true }), sm = [true, false].map(into => G.keep(new T.MeshBasicMaterial({ map: symbol(into), transparent: true, depthTest: false, side: T.DoubleSide })));
     const shaft = many(new T.CylinderGeometry(1, 1, 2 * HALF, 8), lm), tip = many(new T.ConeGeometry(1, 2.6, 12), hm), dot = many(new T.SphereGeometry(0.17, 12, 8), dm), sym = sm.map(m => { const x = many(new T.PlaneGeometry(1, 1), m); x.renderOrder = 6; return x; });
-    const flux = new T.Color(C.flux), pale = new T.Color(C.pale), side = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(-1, 0, 0)), v = new T.Vector3(), s = new T.Vector3(), wide = Math.min(0.85, gap(st.B) * 0.62);
+    const flux = new T.Color(C.flux), pale = new T.Color(C.pale), side = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(-1, 0, 0)), v = new T.Vector3(), s = new T.Vector3(), wide = Math.min(0.85, gap(st.B) * 0.62), thin = Math.max(0.5, Math.min(1, gap(st.B) / 1.8)); /* close lines are thinner, so that the coil still shows */
     /* the lines, coloured by whether they pass through the coil now */
     const lines = (c, t) => L.forEach(([y, z], i) => {
-      const on = inside(y, z, a, c), r = on ? 0.075 : 0.035, k = on ? flux : pale;
-      shaft.setMatrixAt(i, M.compose(v.set(0, y, z), Q, s.set(r, 1, r))); tip.setMatrixAt(i, M.compose(v.set(HALF - 1.9, y, z), Q, s.setScalar(on ? 0.26 : 0.16)));
-      dot.setMatrixAt(i, M.compose(v.set(on ? z * t : 0, y, z), one, s.setScalar(on ? 1 : 0.0001)));
+      const on = inside(y, z, a, c), r = (on ? 0.075 : 0.035) * thin, k = on ? flux : pale;
+      shaft.setMatrixAt(i, M.compose(v.set(0, y, z), Q, s.set(r, 1, r))); tip.setMatrixAt(i, M.compose(v.set(HALF - 1.9, y, z), Q, s.setScalar((on ? 0.26 : 0.16) * thin)));
+      dot.setMatrixAt(i, M.compose(v.set(on ? z * t : 0, y, z), one, s.setScalar(on ? thin : 0.0001)));
       sym.forEach((x, j) => { x.setMatrixAt(i, M.compose(v.set(j ? HALF : -HALF, y, z), side, s.setScalar(wide))); x.setColorAt(i, k); }); shaft.setColorAt(i, k); tip.setColorAt(i, k);
     });
     /* the poles */
@@ -4925,6 +4930,7 @@ const GN3 = (() => {
     /* the normal, the direction of B from the middle, and θ between them */
     const nl = Math.max(4, a * 0.35 + 2.8), nor = G.arrow(C.n, 0.13), ref = G.rod([0, 0, 0], [nl, 0, 0], 0.05, G.glow(C.n, 0.3)), rad = nl * 0.52, arc = G.tube(Array.from({ length: 121 }, (_, i) => { const f = i * TAU / 120; return [rad * Math.cos(f), 0, -rad * Math.sin(f)]; }), 0.075, G.glow(C.n, 0.3), 8);
     [ref, arc].forEach(x => { x.castShadow = false; }); const tn = G.label('normal', 'gn'), tt = G.label('θ', 'gn'), ta = G.label('A cos θ', 'gp').at(0, a + 0.9, 0), top = L.reduce((m, p) => Math.max(m, p[0]), 0), tb2 = G.label('<i>B</i>', 'gp', 14, -13).at(-HALF + 1.6, top, top);
+    [nor, ref, arc, ...cur].forEach(x => x.traverse(m => { if (m.isMesh) { m.material.transparent = true; m.material.depthTest = false; m.renderOrder = 5; } })); /* seen through the field lines, however many there are */
     G.tick((cam, c) => { /* looking along the field the poles would hide everything: they fade, and each line becomes a cross (or a dot, seen from the S side) */
       const d = Math.sin(c.az * Math.PI / 180) * Math.cos(c.el * Math.PI / 180), o = smooth(0.8, 0.97, Math.abs(d)); pole.forEach(([m, x, l, at]) => { m.opacity = 1 - o; m.depthWrite = o < 0.4; x.visible = o < 0.99; l.on = o < 0.35; if (c.el > 50) l.at(at, R + 0.3, 0); else l.at(at, R * 0.45, R + 0.3); });
       sm.forEach((m, i) => { m.opacity = (d < 0) === !i ? o : 0; m.visible = m.opacity > 0.01; }); [lm, hm, dm].forEach(m => { m.opacity = 1 - o; m.visible = o < 0.98; }); ta.on = o > 0.6; tb2.on = o < 0.4; ref.visible = arc.visible = tt.on = o < 0.7; tn.on = o < 0.7 || Math.abs(Math.sin(st.th)) > 0.3; });
@@ -4947,9 +4953,9 @@ const GN3 = (() => {
   const btn = (a, l) => `<button type="button" class="btn sm" data-g3="${a}" aria-pressed="${view === a}">${l}</button>`;
   const tools = () => btn('along', 'Along the Field') + btn('above', 'From Above');
   function act(b) { view = view === b.dataset.g3 ? '3d' : b.dataset.g3; if (G) look(); paint(); }
-  const caption = () => ({ along: 'Looking along the field: the more of the coil’s area you see, the more flux passes through it', above: 'From above: θ is the angle between the field and the normal to the coil' })[view] || 'The blue lines pass through the coil: they show its flux';
+  const caption = () => ({ along: 'Looking along the field: the more of the coil’s area you see, the more flux passes through it' + (Math.cos(st.th) < -0.02 ? '. Negative: the field now goes through from the other side' : ''), above: 'From above: θ is the angle between the field and the normal to the coil' })[view] || 'The blue lines pass through the coil: they show its flux';
   function paint() { document.querySelectorAll('[data-g3]').forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.g3))); if (el) { const c = el.querySelector('.c3-cap'); if (c.textContent !== caption()) c.textContent = caption(); } }
-  function start() { G = S3D.stage({ aspect: 1.5, aria: () => '3D picture: a square coil turning about an upright axle between the N pole on the left and the S pole on the right. The field lines that pass through the coil are blue. Drag, or use the arrow keys, to turn it.', moved: () => { if (view !== 'free') { view = 'free'; paint(); } } }); }
+  function start() { G = S3D.stage({ aspect: 2, aria: () => '3D picture: a square coil turning about an upright axle between the N pole on the left and the S pole on the right. The field lines that pass through the coil are blue. Drag, or use the arrow keys, to turn it.', moved: () => { if (view !== 'free') { view = 'free'; paint(); } } }); }
   function put(box, s) {
     st = s; if (!box) return; const first = !G; if (first) start();
     if (!el) { el = document.createElement('div'); el.className = 'c3-stage gn-stage'; el.append(G.el); el.insertAdjacentHTML('beforeend', '<p class="c3-cap"></p>'); }
@@ -5038,14 +5044,14 @@ const VL3 = (() => {
   }
   function place() { /* A and B on the surface */
     const q = (x) => [X(x), up(hold(x, AX)), 0], inside = (x) => st.Q.some(c => Math.hypot(x - c.x, AX - c.y) < BR + 2); [[P.A, st.a], [P.B, st.b]].forEach(([[b, l], x]) => { const p = q(x); b.position.set(...p); l.at(p[0], p[1] + 0.2, p[2]); });
-    P.ok = st.Q.length > 0 && !inside(st.a); if (P.ok) { const [ex] = st.field(st.a, AX), s = -ex * st.mpp * S * tall(), a = q(st.a), d = Math.sign(ex) || 1, n = 1.5 + 2.3 * Math.min(1, Math.abs(s) / 1.2), T = G.T; P.tan.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(1, s, 0).normalize()); P.tan.position.set(a[0], a[1] + 0.08, 0); P.arr.set([a[0], a[1] + 0.1, 0], [d, 0, 0], Math.abs(s) < 1e-4 ? 0 : n); P.te.at(a[0] + d * (n + 0.6), a[1] + 0.1, 0); } G.need();
+    P.ok = st.Q.length > 0 && !inside(st.a); if (P.ok) { const [ex] = st.field(st.a, AX), s = -ex * st.mpp * S * tall(), a = q(st.a), d = Math.sign(ex) || 1, n = 0.6 + 3.2 * Math.min(1, Math.abs(s) / 1.2), T = G.T; P.tan.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(1, s, 0).normalize()); P.tan.position.set(a[0], a[1] + 0.08, 0); P.arr.set([a[0], a[1] + 0.1, 0], [d, 0, 0], Math.abs(s) < 1e-4 ? 0 : n); P.te.at(a[0] + d * (n + 0.6), a[1] + 0.1, 0); } G.need();
   }
 
   const keyOf = () => st.key + S3D.dark(), look = (now) => { if (view !== 'free') G.view(VIEWS()[view], now); };
   const btn = (a, l) => `<button type="button" class="btn sm" data-v3="${a}" aria-pressed="${view === a}">${l}</button>`;
   const tools = () => btn('side', 'Side View') + btn('above', 'From Above');
   function act(b) { view = view === b.dataset.v3 ? '3d' : b.dataset.v3; if (G) look(); paint(); }
-  const caption = () => ({ above: 'From above it is the map: each equipotential is a line of equal height', side: `Cut along the dashed line: the edge is the ${st.e ? 'V' : 'V<sub>g</sub>'}–x graph` })[view] || `Height is potential. The field points downhill, and it is strongest where the slope is steepest`;
+  const caption = () => ({ above: 'From above it is the map: each equipotential is a line of equal height', side: `Cut along the dashed line: the edge is the ${st.e ? 'V' : 'V<sub>g</sub>'}–x graph, drawn all the way to the surface of each ${st.e ? 'charge' : 'mass'}` })[view] || `Height is potential. The field points downhill, and it is strongest where the slope is steepest`;
   function paint() { document.querySelectorAll('[data-v3]').forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.v3))); if (el) el.querySelector('.c3-cap').innerHTML = caption(); }
   function start() { G = S3D.stage({ aspect: 16 / 9, aria: () => `3D picture: a surface over the map whose height is the ${st.e ? 'electric' : 'gravitational'} potential. ${st.e ? 'Positive charges make hills and negative charges make wells.' : 'Every mass makes a well.'} Drag, or use the arrow keys, to turn it.`, moved: () => { if (view !== 'free') { view = 'free'; paint(); } } }); }
   function put(box, s) {
