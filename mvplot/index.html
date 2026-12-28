@@ -33,7 +33,7 @@ button:hover { border-color: #9AA5B4; }
 button:focus-visible, input:focus-visible, select:focus-visible, th.col-h:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 button.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
 button.primary:hover { background: var(--blue-d); }
-button.on { background: var(--blue-l); border-color: var(--blue-b); color: var(--blue); font-weight: 600; }
+button.on { background: var(--blue-l); border-color: var(--blue-b); color: var(--blue-d); font-weight: 600; }
 button.ghost { border-color: transparent; background: transparent; }
 button.sm { padding: 4px 10px; min-height: 30px; font-size: 12.5px; }
 button.danger { color: var(--bad); }
@@ -50,7 +50,7 @@ input, select { border: 1px solid var(--line2); border-radius: 8px; padding: 6px
 .tabs { display: flex; gap: 4px; }
 .tab { font-size: 14px; font-weight: 600; padding: 8px 14px; border: 0; border-radius: 8px; background: none; color: var(--muted); white-space: nowrap; }
 .tab:not(.on):hover { background: var(--blue-xl); }
-.tab.on { background: var(--blue-l); color: var(--blue); }
+.tab.on { background: var(--blue-l); color: var(--blue-d); }
 .file { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .actions button { white-space: nowrap; }
 #doc-title { border-color: transparent; font-weight: 600; width: 220px; text-align: right; }
@@ -66,6 +66,7 @@ main { flex: 1; display: flex; gap: 16px; padding: 16px; align-items: flex-start
 .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 16px 14px; }
 
 /* runs and table */
+.run-tabs { display: contents; }
 .runs { display: flex; gap: 4px; padding: 10px 12px 0; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 .run-tab, .run-add { border: 0; border-radius: 8px 8px 0 0; min-height: 32px; padding: 6px 12px; background: transparent; color: var(--muted); }
 .run-tab.on { background: var(--blue-xl); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--blue); }
@@ -480,7 +481,7 @@ main.video { display: block; }
   <div id="report"></div>
 </main>
 
-<footer class="foot">MVPlot Beta 1.6 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
+<footer class="foot">MVPlot Beta 1.6.1 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
 
 <aside id="straighten" class="st-panel" hidden aria-labelledby="st-h" role="dialog">
   <div class="st-head"><h2 id="st-h">Straighten the Graph</h2><span class="grow"></span><button id="st-close" class="sm">Close</button></div>
@@ -512,7 +513,7 @@ main.video { display: block; }
     <li><b>Report:</b> your tables, your graphs and the equations of their lines, each with a <b>Copy</b> button for Word or Google Docs. Tick which lines to show and write your own captions there.</li>
     <li><b>Saving:</b> Save makes an <code>.mvplot</code> file you can open again. Your work is also kept in this browser in case the tab closes. On a shared computer, choose New, then Blank when you finish, to clear your work from this browser.</li>
   </ul>
-  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.6.</p>
+  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.6.1.</p>
   <div class="btn-row end"><button id="about-close" class="primary">Close</button></div>
 </div></div>
 
@@ -634,7 +635,7 @@ function parseNum(s) {
   t = t.replace(/\s+/g, '');
   if (!t) return null;
   if (THOUSANDS.test(t) && !oneComma(t)) t = t.replace(/,/g, ''); // "1,234,567" and "1,234.5" can only be thousands
-  if (/^[+-]?\d*,\d+$/.test(t)) t = t.replace(',', '.');
+  if (/^[+-]?\d*,\d+(?:[eE][+-]?\d+|[×x*·]10\^?[+-]?\d+)?$/.test(t)) t = t.replace(',', '.');
   const m = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[×x*·]10\^?([+-]?\d+))$/.exec(t);
   if (m) return +m[1] * 10 ** +m[2];
   if (/[a-df-z]/i.test(t)) return NaN; // "0x10" is not a measurement
@@ -2288,19 +2289,50 @@ const Frames = (() => {
       for (let i = 0, n = v.getUint32(stts.a + 4), p = stts.a + 8; i < n && p + 8 <= stts.b; i++, p += 8) for (let k = v.getUint32(p), d = v.getUint32(p + 4); k > 0; k--) { if (t.length >= LIMIT) return null; t.push(at); at += d; }
       // frames are stored in the order they are unpacked, with a delay until each is shown
       if (ctts) for (let i = 0, j = 0, n = v.getUint32(ctts.a + 4), p = ctts.a + 8; i < n && p + 8 <= ctts.b; i++, p += 8) for (let k = v.getUint32(p), d = v.getInt32(p + 4); k > 0 && j < t.length; k--) t[j++] += d;
-      // the part of the track that is played, and any wait before it
-      const elst = find(v, trak, 'edts', 'elst'); let start = 0, wait = 0;
-      if (elst) {
-        const long = v.getUint8(elst.a) === 1, step = long ? 20 : 12;
-        for (let i = 0, n = v.getUint32(elst.a + 4), p = elst.a + 8; i < n && p + step <= elst.b; i++, p += step) {
-          const dur = long ? v.getUint32(p) * 2 ** 32 + v.getUint32(p + 4) : v.getUint32(p), from = long ? v.getInt32(p + 8) * 2 ** 32 + v.getUint32(p + 12) : v.getInt32(p + 4);
-          if (from >= 0) { start = from; break; }
-          if (movieScale) wait += dur / movieScale;
-        }
-      }
+      const { start, wait } = edits(v, trak, movieScale);
       return sorted(t.filter(x => x >= start).map(x => (x - start) / scale + wait));
     }
     return null;
+  }
+  // the part of a track that is played, and any wait before it
+  function edits(v, trak, movieScale) {
+    const elst = find(v, trak, 'edts', 'elst'); let start = 0, wait = 0;
+    if (elst) {
+      const long = v.getUint8(elst.a) === 1, step = long ? 20 : 12;
+      for (let i = 0, n = v.getUint32(elst.a + 4), p = elst.a + 8; i < n && p + step <= elst.b; i++, p += step) {
+        const dur = long ? v.getUint32(p) * 2 ** 32 + v.getUint32(p + 4) : v.getUint32(p), from = long ? v.getInt32(p + 8) * 2 ** 32 + v.getUint32(p + 12) : v.getInt32(p + 4);
+        if (from >= 0) { start = from; break; }
+        if (movieScale) wait += dur / movieScale;
+      }
+    }
+    return { start, wait };
+  }
+
+  // MP4 files written in pieces (screen and browser recordings): the index is empty, and each "moof" box lists its own frames
+  function pieceTimes(moov, moofs) {
+    const v = new DataView(moov), all = { a: 0, b: moov.byteLength }, mvhd = find(v, all, 'mvhd'), movieScale = mvhd ? v.getUint32(mvhd.a + (v.getUint8(mvhd.a) === 1 ? 20 : 12)) : 0;
+    const trak = boxes(v, 0, moov.byteLength).filter(o => o.name === 'trak').find(o => { const h = find(v, o, 'mdia', 'hdlr'); return h && v.getUint32(h.a + 8) === 0x76696465; });
+    const tkhd = trak && find(v, trak, 'tkhd'), mdhd = trak && find(v, trak, 'mdia', 'mdhd'); if (!tkhd || !mdhd) return null;
+    const id = v.getUint32(tkhd.a + (v.getUint8(tkhd.a) === 1 ? 20 : 12)), scale = v.getUint32(mdhd.a + (v.getUint8(mdhd.a) === 1 ? 20 : 12)); if (!scale) return null;
+    const mvex = find(v, all, 'mvex'), trex = mvex && boxes(v, mvex.a, mvex.b).find(o => o.name === 'trex' && v.getUint32(o.a + 4) === id), usual = trex ? v.getUint32(trex.a + 12) : 0;
+    const t = []; let at = 0;
+    for (const buf of moofs) {
+      const w = new DataView(buf);
+      for (const traf of boxes(w, 0, buf.byteLength).filter(o => o.name === 'traf')) {
+        const tfhd = find(w, traf, 'tfhd'); if (!tfhd || w.getUint32(tfhd.a + 4) !== id) continue;
+        const f = w.getUint32(tfhd.a), each = f & 8 ? w.getUint32(tfhd.a + 8 + (f & 1 ? 8 : 0) + (f & 2 ? 4 : 0)) : usual, tfdt = find(w, traf, 'tfdt');
+        if (tfdt) at = w.getUint8(tfdt.a) === 1 ? w.getUint32(tfdt.a + 4) * 2 ** 32 + w.getUint32(tfdt.a + 8) : w.getUint32(tfdt.a + 4);
+        for (const run of boxes(w, traf.a, traf.b).filter(o => o.name === 'trun')) {
+          const g = w.getUint32(run.a), has = [0x100, 0x200, 0x400, 0x800].map(k => (g & k ? 4 : 0)), size = has.reduce((a, b) => a + b, 0);
+          for (let k = w.getUint32(run.a + 4), p = run.a + 8 + (g & 1 ? 4 : 0) + (g & 4 ? 4 : 0); k > 0 && p + size <= run.b; k--, p += size) {
+            if (t.length >= LIMIT) return null;
+            t.push(at + (has[3] ? w.getInt32(p + size - 4) : 0)); at += has[0] ? w.getUint32(p) : each;
+          }
+        }
+      }
+    }
+    const { start, wait } = edits(v, trak, movieScale);
+    return sorted(t.filter(x => x >= start).map(x => (x - start) / scale + wait));
   }
 
   // ---- WebM: elements of [id, size, content] ----
@@ -2327,13 +2359,18 @@ const Frames = (() => {
     try {
       const head = new DataView(await file.slice(0, 16).arrayBuffer());
       if (head.getUint32(0) === 0x1A45DFA3) return file.size < 6e8 ? webmTimes(await file.arrayBuffer()) : null;
+      let moov = null; const moofs = [];
       for (let p = 0; p + 8 <= file.size;) {
         const h = new DataView(await file.slice(p, p + 16).arrayBuffer()); let size = h.getUint32(0), skip = 8;
         if (size === 1) { size = h.getUint32(8) * 2 ** 32 + h.getUint32(12); skip = 16; } else if (size === 0) size = file.size - p;
-        if (size < skip) return null;
-        if (h.getUint32(4) === 0x6D6F6F76) return size < 1e8 ? mp4Times(await file.slice(p + skip, p + size).arrayBuffer()) : null; // "moov"
+        if (size < skip) break;
+        if (h.getUint32(4) === 0x6D6F6F76) { // "moov"
+          if (size >= 1e8) return null;
+          moov = await file.slice(p + skip, p + size).arrayBuffer(); const T = mp4Times(moov); if (T) return T;
+        } else if (h.getUint32(4) === 0x6D6F6F66 && size < 1e7 && moofs.length < 20000) moofs.push(await file.slice(p + skip, p + size).arrayBuffer()); // "moof"
         p += size;
       }
+      if (moov && moofs.length) return pieceTimes(moov, moofs);
     } catch (e) { /* an unusual or damaged file */ }
     return null;
   }
@@ -2556,9 +2593,9 @@ const Table = (() => {
   }
 
   function runTabs(doc, runIdx) {
-    let h = '<div class="runs" role="tablist">';
+    let h = '<div class="runs"><div class="run-tabs" role="tablist" aria-label="Runs">';
     doc.runs.forEach((r, i) => { h += `<button class="run-tab${i === runIdx ? ' on' : ''}" data-run="${i}" role="tab" aria-selected="${i === runIdx}"><span class="dot" style="background:${esc(r.color)}"></span>${esc(r.name)}</button>`; });
-    return h + '<button class="run-add" title="Add a run: the same columns, new data">+ New Run</button></div>';
+    return h + '</div><button class="run-add" title="Add a run: the same columns, new data">+ New Run</button></div>';
   }
 
   const opt = (v, cur, label) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`;
@@ -3015,20 +3052,26 @@ const VideoLab = (() => {
       close();
       throw new Error(e.message === 'slow' ? 'This video took too long to open. Try a shorter clip.' : 'This browser can’t show this video. On an iPhone, choose Settings › Camera › Formats › Most Compatible and film again, or try MVPlot in Safari.');
     }
-    const hasCb = 'requestVideoFrameCallback' in el;
+    const hasCb = 'requestVideoFrameCallback' in el; let slack = Infinity; // how far the picture's time may be from the time asked for
     // go to a time and wait for its picture; gives the picture's own time where the browser tells us
     const seek = (t) => new Promise(res => {
-      let m = null, done = false; const end = () => { clearTimeout(to); el.onseeked = null; if (hasCb) el.cancelVideoFrameCallback(cb); res(m); };
-      const to = setTimeout(end, 1500), cb = hasCb ? el.requestVideoFrameCallback((n, d) => { m = d.mediaTime; if (done) end(); }) : 0;
-      el.onseeked = () => { done = true; if (!hasCb) requestAnimationFrame(() => requestAnimationFrame(end)); else if (m !== null) end(); };
+      let m = null, done = false, late = 0, cb = 0; const right = () => m !== null && Math.abs(m - t) <= slack;
+      const end = () => { clearTimeout(to); clearTimeout(late); el.onseeked = null; if (hasCb) el.cancelVideoFrameCallback(cb); res(m); };
+      // an answer far from the time asked for can belong to the picture before: wait a moment for the right one
+      const heard = (n, d) => { m = d.mediaTime; if (right()) { if (done) end(); } else { cb = el.requestVideoFrameCallback(heard); late = late || setTimeout(end, 250); } };
+      const to = setTimeout(end, 1500); if (hasCb) cb = el.requestVideoFrameCallback(heard);
+      el.onseeked = () => { done = true; if (!hasCb) requestAnimationFrame(() => requestAnimationFrame(end)); else if (right()) end(); };
       if (Math.abs(el.currentTime - t) < 1e-6) { clearTimeout(to); setTimeout(end, 0); } else el.currentTime = t;
     });
-    let T = await Frames.read(file), warn = '';
+    let T = await Frames.read(file), warn = '', echo = false;
     if (T) { T = T.filter(t => t < el.duration + 0.002); if (T.length < 2) T = null; }
     if (T) { // check the times against what the browser shows, near the start, middle and end
-      const off = [];
-      for (const n of [...new Set([1, T.length >> 1, T.length - 2])].filter(n => n > 0 && n < T.length - 1)) { const m = await seek(Frames.inside(T, n)); if (m !== null) off.push(m - T[n]); }
-      if (off.some(d => Math.abs(d - off[0]) > Frames.gap(T) * 0.4)) warn = 'The times in this file don’t match its pictures, so times may be wrong by a frame or two. Try exporting the video again.';
+      const off = [], asked = [], tiny = Math.min(1e-3, Frames.gap(T) / 10); slack = Frames.gap(T) * 2;
+      for (const n of [...new Set([1, T.length >> 1, T.length - 2])].filter(n => n > 0 && n < T.length - 1)) { const t = Frames.inside(T, n), m = await seek(t); if (m !== null) { off.push(m - T[n]); asked.push(m - t); } }
+      // Firefox (and some others) only repeats the time it was asked for, which says nothing about the picture. The first answer can be left over from opening the file
+      echo = off.length > 0 && asked.slice(-2).every(d => Math.abs(d) < tiny);
+      if (echo) slack = tiny; // nothing to compare: the times in the file are used as they are
+      else if (off.some(d => Math.abs(d - off[0]) > Frames.gap(T) * 0.4)) warn = 'The times in this file don’t match its pictures, so times may be wrong by a frame or two. Try exporting the video again.';
       else if (off.length && Math.abs(off[0]) > 1e-4) T = T.map(t => t + off[0]);
     } else { // no list of frame times: measure the usual gap while it plays
       const seen = []; if (hasCb) { const cb = (n, d) => { seen.push(d.mediaTime); el.requestVideoFrameCallback(cb); }; el.requestVideoFrameCallback(cb); await el.play().catch(() => {}); await new Promise(r => setTimeout(r, 1200)); el.pause(); }
@@ -3043,7 +3086,7 @@ const VideoLab = (() => {
       // Gives the frame that is really on screen, so a point is never stored with another frame's time
       async show(x, n) {
         const near = (m) => m === null || Math.abs(m - T[n]) < Math.min(n ? T[n] - T[n - 1] : 1, n + 1 < T.length ? T[n + 1] - T[n] : 1) / 2, next = n + 1 < T.length ? T[n + 1] : T[n] + Frames.gap(T);
-        let m = await seek(Frames.inside(T, n));
+        let m = await seek(Frames.inside(T, n)); if (echo) m = null;
         if (!near(m)) m = await seek(m < T[n] ? T[n] + (next - T[n]) * 0.95 : T[n] + (next - T[n]) * 0.05);
         x.drawImage(el, 0, 0, w, h); return near(m) ? n : Frames.at(T, m + Frames.gap(T) * 0.1);
       },
@@ -4176,7 +4219,7 @@ const App = (() => {
     // drop a file anywhere to open it
     window.addEventListener('dragover', (ev) => { if (ev.dataTransfer && [...ev.dataTransfer.types].includes('Files')) ev.preventDefault(); });
     window.addEventListener('drop', (ev) => { if (ev.dataTransfer && ev.dataTransfer.files.length) { ev.preventDefault(); openFile(ev.dataTransfer.files[0]); } });
-    window.addEventListener('beforeunload', () => { if (dirty) Files.autosave(doc, fileName); }); // a tab with no changes must not overwrite a newer one
+    window.addEventListener('beforeunload', () => { const f = document.activeElement; if (f && f.classList.contains('cell') && f.value !== f.defaultValue) cellCommit(f); if (dirty) Files.autosave(doc, fileName); }); // a tab with no changes must not overwrite a newer one
   }
 
   // inside a Claude artifact: offer to install MVPlot as a desktop app, where the Claude app allows it
