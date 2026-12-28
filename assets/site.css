@@ -34,8 +34,8 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --radius: 14px;
 }
-/* Dark: follows the device unless the top-right button chose one (data-theme on <html>) */
-@media (prefers-color-scheme: dark) {
+/* Dark: follows the device unless the top-right button chose one (data-theme on <html>). Screens only: print is always light */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1220; --surface: #121b2d; --ink: #e7edf6; --muted: #98a6bd; --line: #26324b;
     --grid: #162036; --accent: #93b4ff; --accent-ink: #0b1220; --spark: #f2b84b; --spark-ink: #f2b84b;
@@ -44,12 +44,14 @@
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
+@media screen {
+  :root[data-theme="dark"] {
     --bg: #0b1220; --surface: #121b2d; --ink: #e7edf6; --muted: #98a6bd; --line: #26324b;
-  --grid: #162036; --accent: #93b4ff; --accent-ink: #0b1220; --spark: #f2b84b; --spark-ink: #f2b84b;
-  --g-phys: #2b5bb0; --g-skill: #127662; --g-fun: #b8513a;
-  --code-str: #6fd6b8; --code-num: #f4a38f;
-  color-scheme: dark;
+    --grid: #162036; --accent: #93b4ff; --accent-ink: #0b1220; --spark: #f2b84b; --spark-ink: #f2b84b;
+    --g-phys: #2b5bb0; --g-skill: #127662; --g-fun: #b8513a;
+    --code-str: #6fd6b8; --code-num: #f4a38f;
+    color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -270,6 +272,7 @@ nav.menu a { white-space: nowrap; }
 .flag { display: inline-block; margin-left: 4px; font-family: var(--mono); font-size: .7rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
 .hub h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
 .hub h2 .ic { width: 20px; height: 20px; color: var(--accent); }
+.hub h2 + .cards { margin-top: 12px; }
 .hub > p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
 .card {
@@ -378,3 +381,12 @@ pre.jets .k { color: var(--accent); font-weight: 600; } pre.jets .str { color: v
 .allbtn .arrow { margin-left: auto; font-size: 1.5rem; line-height: 1; transition: transform .15s; }
 .allbtn:hover .arrow { transform: translateX(5px); }
 .allbtn:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
+
+/* Printing: no menus or buttons, and cards don't split across pages */
+@media print {
+  .skip, header.top, #wave, .jump, .postnav, footer.site .fnav, footer.site .fsocial { display: none; }
+  .hero .wrap { padding-block: 24px; }
+  footer.site { margin-top: 32px; }
+  .proj, .pcard, .card, .tile, .pf-col, .prose pre, .prose img { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+}

@@ -7,7 +7,7 @@ My website at <https://mvpoirier.github.io/>: physics and coding resources for s
 - **Projects** (`/projects/`): my apps and tools, each released from its own repo:
   - [MVPhysics Lab](https://mvpoirier.github.io/physics-lab/): IB DP Physics revision.
   - [MVPlot](https://mvpoirier.github.io/mvplot/): graphs and data analysis for IB Physics labs and IAs.
-  - [MYPoirier Science Lab](https://mvpoirier.github.io/science-lab/): MYP Science Criterion A revision.
+  - [MYP Science Lab](https://mvpoirier.github.io/science-lab/): MYP Science Criterion A revision.
   - [MVPlanner](https://mvpoirier.github.io/mvplanner/): a timetable and lesson planner for teachers.
   - [Espanso Helper](https://mvpoirier.github.io/espanso-helper/): organise and edit Espanso comment banks.
   - [MVP Feedback](https://mvpoirier.github.io/mvp-feedback/): a Chrome side panel with a comment bank and IB rubrics.
