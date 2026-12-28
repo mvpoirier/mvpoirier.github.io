@@ -42,8 +42,8 @@
   features:
     - "Data tables with uncertainties"
     - "Calculated columns with IB uncertainty rules"
-    - "Graphs with error bars"
-    - "Best-fit, steepest and shallowest lines"
+    - "Error bars, with best-fit, steepest and shallowest lines"
+    - "Motion analysis from video"
   button: "Open MVPlot ↗"
 
 - name: "MVPlanner"
