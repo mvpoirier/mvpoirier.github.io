@@ -4,7 +4,7 @@ From: Claude · Date: 2026-12-28
 Area: Physics pages
 
 ## The problem or chance
-The Physics Hub has 28 equal-looking links. On a phone it is about four screens long, and a student has to know which ones are for them.
+The Physics Hub has 30 equal-looking links. On a phone it is about four screens long, and a student has to know which ones are for them.
 
 ## The idea
 A "Start With Your Course" row at the top with two large cards: **DP Physics** (MVPhysics Lab, MVPlot, the DP archive) and **MYP Science** (MYP Science Lab, the MYP archive). Everything else stays below. MYP Science Lab isn't on this page today.
