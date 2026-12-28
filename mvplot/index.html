@@ -275,7 +275,7 @@ table.rep { border-collapse: collapse; font-size: 13px; font-variant-numeric: ta
 table.rep th, table.rep td { border: 1px solid var(--line2); padding: 4px 13px; text-align: center; }
 table.rep th { background: var(--blue-xl); font-weight: 600; } table.rep small { display: block; color: var(--muted); font-weight: 500; font-size: 11.5px; }
 table.rep.words th, table.rep.words td { text-align: left; } table.rep.words td:nth-child(2) { white-space: nowrap; }
-.piece pre.working { max-height: 420px; margin: 0; font-size: 12.5px; }
+.rep-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; } .rep-tools label { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; }
 .rep-pic svg { width: 100%; height: auto; display: block; pointer-events: none; }
 .rep-cap { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; } .rep-cap label { white-space: nowrap; }
 .cap-in { flex: 1; min-width: 0; font-style: italic; min-height: 30px; padding: 3px 8px; border-color: var(--line); color: var(--ink); }
@@ -283,14 +283,13 @@ table.rep.words th, table.rep.words td { text-align: left; } table.rep.words td:
 .rep-empty { padding: 18px; }
 @media (max-width: 960px) { .rep-cols { grid-template-columns: minmax(0, 1fr); } .rep-head .muted { flex-basis: 100%; order: 3; } .piece { padding: 12px; } table.rep th, table.rep td { padding: 4px 9px; } }
 @media print {
-  .rep-head, .rep-copy, .cap-in, .toast, .menu, .tip { display: none !important; }
+  .rep-head, .rep-copy, .rep-tools, .graph-piece .piece-h, .rep-cap.blank, .cap-in, .toast, .menu, .tip { display: none !important; }
   main.report { padding: 0; }
   .rep-title, .cap-print { display: block; }
   .rep-cols { display: block; }
   .piece { border: 0; border-radius: 0; padding: 0; margin: 0 0 18px; }
   .rep-scroll { overflow: visible; max-height: none; }
-  .piece pre.working { max-height: none; overflow: visible; }
-  .rep-pic, table.rep tr, .rep-cap, .piece pre.working { break-inside: avoid; } .piece-h, .rep-sub { break-after: avoid; } .rep-cap, .rep-note { break-before: avoid; }
+  .rep-pic, table.rep tr, .rep-cap { break-inside: avoid; } .piece-h, .rep-sub { break-after: avoid; } .rep-cap, .rep-note { break-before: avoid; }
   table.rep tr:nth-child(-n+3) { break-after: avoid; } table.rep tr:nth-last-child(-n+2) { break-before: avoid; } /* no row or two alone at the edge of a page */
   .rep-pic svg { width: auto; max-width: 100%; max-height: 92mm; } /* two graphs to a page */
 }
@@ -308,7 +307,7 @@ table.rep.words th, table.rep.words td { text-align: left; } table.rep.words td:
 <body>
 <header class="top">
   <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#2563EB"/><path d="M6 19 L11 12 L15 15 L20 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MV<b>Plot</b></span></div>
-  <nav class="tabs" aria-label="Sections"><button class="tab on" data-view="data" aria-current="page">Data &amp; Graph</button><button class="tab" data-view="report" title="Your tables, sample calculations, graphs and results, ready to copy into your report">Report</button></nav>
+  <nav class="tabs" aria-label="Sections"><button class="tab on" data-view="data" aria-current="page">Data &amp; Graph</button><button class="tab" data-view="report" title="Your tables, graphs and line equations, ready to copy into your report">Report</button></nav>
   <div class="file">
     <input id="doc-title" aria-label="File name" maxlength="80" spellcheck="false">
     <span id="doc-status" class="muted" aria-live="polite"></span>
@@ -404,12 +403,12 @@ table.rep.words th, table.rep.words td { text-align: left; } table.rep.words td:
 <main id="view-report" class="report" hidden>
   <div class="rep-head">
     <h2>Report Pieces</h2><span class="muted">Copy each piece into your own document, where you write the rest.</span><span class="grow"></span>
-    <button id="rep-print" title="Choose Save as PDF in the print window to get a file">Print or Save as PDF</button><button id="rep-copy-all" class="primary">Copy Everything</button>
+    <button id="rep-print" class="primary" title="Choose Save as PDF in the print window to get a file">Print or Save as PDF</button>
   </div>
   <div id="report"></div>
 </main>
 
-<footer class="foot">MVPlot Beta 1.4 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
+<footer class="foot">MVPlot Beta 1.5 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
 
 <aside id="straighten" class="st-panel" hidden aria-labelledby="st-h" role="dialog">
   <div class="st-head"><h2 id="st-h">Straighten the Graph</h2><span class="grow"></span><button id="st-close" class="sm">Close</button></div>
@@ -437,10 +436,10 @@ table.rep.words th, table.rep.words td { text-align: left; } table.rep.words td:
     <li><b>Lines:</b> LOBF is the line of best fit. Max and Min are the steepest and shallowest lines that still pass through the error bars; the uncertainty in the gradient comes from them.</li>
     <li><b>Curve:</b> choose an equation or type your own, such as <code>A*exp(-t/tau)+C</code>. MVPlot finds the letters, each with its standard error. Try <b>Model by Hand</b> first, then compare. <b>Residuals</b> show how far each point is from the line or curve.</li>
     <li><b>Measure:</b> statistics, the area under the graph, and the gradient of a tangent, for the whole run or the part you select.</li>
-    <li><b>Report:</b> your tables, a sample calculation for each calculated column, your graphs and your results, each with a <b>Copy</b> button for Word or Google Docs. Type your own captions there.</li>
+    <li><b>Report:</b> your tables, your graphs and the equations of their lines, each with a <b>Copy</b> button for Word or Google Docs. Tick which lines to show and write your own captions there.</li>
     <li><b>Saving:</b> Save makes an <code>.mvplot</code> file you can open again. Your work is also kept in this browser in case the tab closes. On a shared computer, choose New, then Blank when you finish, to clear your work from this browser.</li>
   </ul>
-  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.4.</p>
+  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.5.</p>
   <div class="btn-row end"><button id="about-close" class="primary">Close</button></div>
 </div></div>
 
@@ -448,7 +447,7 @@ table.rep.words th, table.rep.words td { text-align: left; } table.rep.words td:
   <h2 id="working-h">Show Working</h2>
   <div class="fields"><label>Row <select id="working-row"></select></label></div>
   <pre id="working-text" class="working" tabindex="0"></pre>
-  <p class="muted small">Copy this into your report as a sample calculation. Check that the rounding matches your table.</p>
+  <p class="muted small">Check that the rounding matches your table.</p>
   <div class="btn-row end"><button id="working-copy">Copy</button><button id="working-close" class="primary">Close</button></div>
 </div></div>
 
@@ -491,6 +490,10 @@ function uncDp(u) {
   const up = Math.floor(Math.log10(u)), lead = Math.floor(u / 10 ** up + 1e-9);
   return -(up - (lead === 1 ? 1 : 0));
 }
+// an uncertainty typed as one figure (0.1, 2, 0.05): kept as typed, even when it starts with 1
+const isOneFigure = (u) => isFinite(u) && u > 0 && Math.abs(u - +u.toPrecision(1)) <= 1e-9 * u;
+// decimals for an uncertainty that may be typed (one figure kept) or worked out (the IB two-figure rule)
+const uncDpFor = (u, typed) => typed && isOneFigure(u) ? -Math.floor(Math.log10(u) + 1e-9) : uncDp(u);
 const roundUnc = (u) => { const dp = uncDp(u); return dp === null ? u : +fixedDp(u, dp); };
 
 // value ± uncertainty, IB style: the uncertainty to 1 s.f. (2 if it starts with 1), the value to the same decimal place
@@ -1018,7 +1021,7 @@ const Model = (() => {
   const text = (x, other) => typeof x === 'string' || typeof x === 'number' ? String(x) : other;
   function tidyColumn(c) {
     const kind = ['data', 'calc', 'mean'].includes(c.kind) ? c.kind : 'data', u = c.unc;
-    return Object.assign(c, { id: safeId(c.id) || uid(), sym: text(c.sym, '?'), unit: text(c.unit, ''), formula: text(c.formula, ''), kind, sources: c.sources.map(safeId).filter(Boolean),
+    return Object.assign(c, { id: safeId(c.id) || uid(), sym: text(c.sym, '?'), unit: text(c.unit, ''), formula: text(c.formula, ''), dp: dpOk(c.dp), kind, sources: c.sources.map(safeId).filter(Boolean),
       unc: Object.assign(u, { kind: ['none', 'abs', 'pct', 'col', 'auto'].includes(u.kind) ? u.kind : 'none', val: isFinite(u.val) ? +u.val : 0, col: safeId(u.col) }) });
   }
   function tidyRun(r, i) {
@@ -1030,7 +1033,15 @@ const Model = (() => {
     return { fn: Curve.LIST.some(l => l.k === o.fn) ? o.fn : '', expr: text(o.expr, ''), hand: h && nums(h.p) && nums(h.lo) && nums(h.hi) && h.p.length === h.lo.length && h.p.length === h.hi.length ? { p: h.p, lo: h.lo, hi: h.hi } : null,
       from: nums(o.from) ? o.from : null, quantity: Object.fromEntries(['name', 'expr', 'unit', 'known'].map(k => [k, text(q[k], '')])) };
   }
+  // settings with a few allowed values: anything else goes back to the usual one
+  const SHOWN = ['best', 'max', 'min', 'curve', 'model'], EQ_MODES = ['hidden', 'labels', 'graph', 'caption'];
+  const oneOf = (list, x, other) => list.includes(x) ? x : other;
+  const dpOk = (x) => (typeof x === 'number' || (typeof x === 'string' && x.trim() !== '')) && isFinite(x) ? Math.max(0, Math.min(12, Math.round(+x))) : null;
   function tidyGraph(g) {
+    // a line is hidden only by a real false: older files may lack the setting
+    g.show = Object.fromEntries(SHOWN.map(k => [k, g.show[k] !== false]));
+    g.eq = oneOf(EQ_MODES, g.eq, 'labels'); g.eqPos = numsOf(g.eqPos, ['fx', 'fy']); g.handLine = oneOf(['best', 'max', 'min'], g.handLine, 'best'); g.origin = !!g.origin;
+    g.quantity = Object.fromEntries(['name', 'expr', 'unit', 'known'].map(k => [k, text(g.quantity[k], '')]));
     const t = g.tools && typeof g.tools === 'object' ? g.tools : {};
     g.curve = tidyCurve(g.curve); g.tools = { stats: !!t.stats, area: !!t.area, tan: !!t.tan, x: typeof t.x === 'number' && isFinite(t.x) ? t.x : null }; g.resid = !!g.resid;
     const range = Array.isArray(g.range) && g.range.length === 2 && g.range.every(x => typeof x === 'number' && isFinite(x)) ? g.range : null;
@@ -1108,7 +1119,7 @@ const Model = (() => {
             else {
               const vs = xs.map(x => x.v), mean = vs.reduce((a, b) => a + b, 0) / vs.length;
               const half = (Math.max(...vs) - Math.min(...vs)) / 2, inst = Math.max(...xs.map(x => x.u || 0));
-              r = { v: mean, u: Math.max(half, inst), half };
+              r = { v: mean, u: Math.max(half, inst), half, typedUnc: inst >= half && inst > 0 && isOneFigure(inst) };
             }
           }
           // the column's own uncertainty setting (for a calculated column, "auto" keeps the propagated one)
@@ -2178,7 +2189,7 @@ const Table = (() => {
     if (!isFinite(r.v)) return '—';
     const noNegZero = (t) => t.replace(/^-(0(\.0+)?)$/, '$1'); // −0.0 reads as 0.0
     if (c.dp !== null && c.dp !== undefined && c.dp !== '') return noNegZero(fixedDp(r.v, Math.max(0, Math.min(12, +c.dp))));
-    const E = sharedExp(r), dp = uncDp(r.u / 10 ** E);
+    const E = sharedExp(r), dp = uncDpFor(r.u / 10 ** E, r.typedUnc);
     return dp === null ? fmt(r.v, 3) : noNegZero(fixedDp(r.v / 10 ** E, dp)) + (E ? `×10${sup(E)}` : '');
   }
   // the power of ten that a value and its uncertainty share, so 6.62×10⁻¹⁹ goes with ± 0.02×10⁻¹⁹ (0 for ordinary sizes)
@@ -2190,7 +2201,7 @@ const Table = (() => {
   function showUnc(c, r) {
     if (!r || r.v === null || !isFinite(r.u)) return '';
     if (r.u === 0) return '0';
-    const E = c.dp !== null && c.dp !== undefined && c.dp !== '' ? 0 : sharedExp(r), u = Math.abs(r.u) / 10 ** E, dp = uncDp(u);
+    const E = c.dp !== null && c.dp !== undefined && c.dp !== '' ? 0 : sharedExp(r), u = Math.abs(r.u) / 10 ** E, dp = uncDpFor(u, r.typedUnc);
     return dp > 12 || (!E && u >= 1e5) ? `± ${fmt(r.u, 2)}` : `± ${fixedDp(u, dp)}${E ? `×10${sup(E)}` : ''}`;
   }
 
@@ -2333,11 +2344,11 @@ const Table = (() => {
 })();
 
 // ===== 55-report.js =====
-// ---------- the Report page: tables, sample calculations, graphs and results, each ready to copy into a student's own document ----------
+// ---------- the Report page: data tables, graphs and the equations of their lines, each ready to copy into a student's own document ----------
 // pieces() works out what there is to show; page() makes the cards on the screen; html() and plain() make what is copied.
+// Sample calculations, derived results and captions are left for the student to write (Mike, 25 Dec 2026).
 const Report = (() => {
   const minus = (t) => String(t).replace(/^-/, '−');
-  const val = (v, u) => isFinite(u) && u > 0 ? pm(v, u) : minus(fmt(v, 4));
   // typed text as it should look in a report: "6.1e-19" becomes 6.1×10⁻¹⁹, with a true minus
   const tidy = (t) => minus(String(t).replace(/[eE]\+?(-?\d+)$/, (_, n) => `×10${sup(+n)}`));
   const has = (r, c) => { const x = r && r[c.id]; return !!x && x.v !== null && x.v !== undefined && isFinite(x.v); };
@@ -2365,91 +2376,59 @@ const Report = (() => {
     return out;
   }
 
-  // the results of one graph as rows: [what, value, where the ± comes from]
-  function resultRows(an, g) {
-    const rows = [], { xc, yc, L } = an, u = (t) => t ? ' ' + t : '', gu = umul(yc.unit, upow(xc.unit, -1));
-    const quantity = (Q, work, why) => {
-      if (!Q.expr) return;
-      let r; try { r = work(); } catch (e) { return; } // the card under the graph says what is wrong
-      if (!isFinite(r.v)) return;
-      const K = compareKnown(r.v, r.u, Q.known);
-      rows.push([`${Q.name || 'Quantity'} = ${Q.expr}`, val(r.v, r.u) + u(Q.unit), why]);
-      if (K) rows.push([`Difference from the known value, ${tidy(Q.known)}${u(Q.unit)}`, `${fmt(K.diff, 2)} %`, K.within === null ? '' : K.within ? 'Within the uncertainty' : 'Outside the uncertainty']);
-    };
-    if (g.fit === 'curve') {
-      const cv = an.curve;
-      if (cv && cv.R && g.show.curve) {
-        const R = cv.R, none = R.exact || R.free, why = none ? 'No ±: the curve goes exactly through the points' : 'Standard error from the fit';
-        rows.push(['Curve fit', cv.def.eq, cv.def.name]);
-        cv.def.params.forEach((n, i) => rows.push([n, val(R.p[i], R.free ? NaN : R.se[i]) + u(cv.def.units[i]), why]));
-        rows.push(['Typical distance of a point from the curve (RMSE)', fmt(R.rmse, 2) + u(yc.unit), R.poor ? 'Not a close fit' : '']);
-        quantity(g.curve.quantity, () => Curve.quantity(g.curve.quantity.expr, cv.def, R), why);
-      }
-      if (cv && cv.def && cv.hand && g.show.model) cv.def.params.forEach((n, i) => rows.push([`${n}, Model by Hand`, minus(+cv.hand[i].toPrecision(3)) + u(cv.def.units[i]), 'Set by hand']));
-    } else if (L && L.best && !an.msg) {
-      const F = Fit.facts(L), why = Graph.whyLine(an, g), E = Graph.sciE(F.b.m, F.dm);
-      rows.push(['Gradient', val(F.b.m, F.dm) + u(gu), why]);
-      if (F.mx && F.mn) for (const [n, l] of [['Max', F.mx], ['Min', F.mn]]) rows.push([`${n} gradient`, Graph.signedNum(l.m, F.dm, E) + u(gu), '']);
-      rows.push(['Intercept', val(F.b.c, F.dc) + u(yc.unit), why]);
-      quantity(g.quantity, () => Fit.quantity(g.quantity.expr, F), why);
-    }
-    const T = g.tools;
-    if (T.area && an.area) rows.push([`Area under the graph, ${xc.sym} = ${minus(+an.area.x0.toPrecision(4))} to ${minus(+an.area.x1.toPrecision(4))}${u(xc.unit)}`, val(an.area.v, an.area.u) + u(umul(yc.unit, xc.unit)), isFinite(an.area.u) ? '± is half the difference between the areas under the tops and the bottoms of the error bars' : 'No error bars, so no ±']);
-    if (T.tan && an.tan && !an.tan.error) rows.push([`Gradient of the tangent at ${Cards.at(xc, an.tan.x)}`, val(an.tan.v, an.tan.u) + u(gu), an.tan.how]);
-    if (T.stats) { const s = Measure.stats(an.FP.map(p => p.Y)); if (s) { rows.push([`Mean of ${yc.sym}`, minus(fmt(s.mean, 4)) + u(yc.unit), `${s.n} value${s.n > 1 ? 's' : ''}`]); if (s.n > 1) rows.push([`Standard deviation of ${yc.sym}`, fmt(s.sd, 3) + u(yc.unit), '']); } }
-    return rows;
+  // the equations of the lines that are ticked on one graph, as rows [name, equation], with the units as a note
+  function lineTable(an, g) {
+    const rows = [], eq = (an.curve ? an.curve.R : an.L && an.L.best && !an.msg) ? Graph.equations(an, g) : null;
+    if (eq && an.curve) {
+      if (g.show.curve) { rows.push(['Curve fit', eq.curve]); for (const t of eq.notes) { const i = t.indexOf(' = '); rows.push(i > 0 ? [t.slice(0, i), t.slice(i + 3)] : ['', t]); } }
+    } else if (eq) for (const l of Graph.LINES) if (eq[l.k] && g.show[l.k]) rows.push([l.name, eq[l.k]]);
+    const note = !eq || an.curve ? '' : eq.notes.filter(t => !/^Warning/.test(t)).join(' ');
+    return { head: [[an.curve ? 'Fit' : 'Line', ''], [an.curve ? 'Equation and constants' : 'Equation', '']], rows, note };
   }
 
-  // what a graph shows, as a first caption
-  function graphCaption(an, g) {
-    const base = `${an.yc.sym} against ${an.xc.sym}`;
-    if (an.curve && an.curve.R && g.show.curve) return `${base}, with a curve fit (${an.curve.def.name.toLowerCase()})`;
-    const on = !an.L ? [] : [['best', 'the line of best fit (LOBF)'], ['max', 'Max'], ['min', 'Min']].filter(([k]) => an.L[k] && g.show[k]).map(l => l[1]);
-    return on.length ? `${base}, with ${on.join(', ').replace(/, ([^,]*)$/, ' and $1')}` : base;
+  // the lines a student can tick on or off under a graph: the same settings as on Data & Graph
+  function ticks(an) {
+    if (an.curve) return [an.curve.R && { k: 'curve', name: 'Curve' }, an.curve.hand && { k: 'model', name: 'By Hand' }].filter(Boolean);
+    return Graph.LINES.filter(l => an.L && an.L[l.k]).map(l => ({ k: l.k, name: l.name }));
   }
 
-  // every piece in order: { key, kind: table | calc | graph, title, label ("Table 1"), first (caption to start with), caption, ... }
+  // every piece in order: { key, kind: table | graph, title, label ("Table 1"), caption (the student's own, or ''), ... }
   function pieces(doc, C) {
     const out = [], n = { Table: 0, Figure: 0 };
-    const add = (p) => { if (p.kind !== 'calc') p.label = `${p.kind === 'graph' ? 'Figure' : 'Table'} ${++n[p.kind === 'graph' ? 'Figure' : 'Table']}`; p.caption = doc.report.captions[p.key] || p.first; out.push(p); };
+    const add = (p) => { p.label = `${p.kind === 'graph' ? 'Figure' : 'Table'} ${++n[p.kind === 'graph' ? 'Figure' : 'Table']}`; p.caption = doc.report.captions[p.key] || ''; out.push(p); };
     const good = doc.columns.filter(c => !C.errors[c.id]), data = good.filter(c => c.kind === 'data' && doc.runs.some(run => (C.vals[run.id] || []).some(r => has(r, c)))), made = good.filter(c => c.kind !== 'data' && doc.runs.some(run => (C.vals[run.id] || []).some(r => has(r, c))));
-    if (data.length) add({ key: 'raw', kind: 'table', title: 'Raw Data', first: 'Raw data', tables: runTables(doc, C, data) });
+    if (data.length) add({ key: 'raw', kind: 'table', title: 'Raw Data', tables: runTables(doc, C, data) });
     if (made.length) {
       const x = data.find(c => c.id === doc.graphs[0].x) || data[0]; // the measured column that the rest go with
-      add({ key: 'processed', kind: 'table', title: 'Processed Data', first: 'Processed data', tables: runTables(doc, C, (x ? [x] : []).concat(made)) });
-    }
-    for (const c of made) {
-      let at = null;
-      for (const off of [false, true]) for (const run of doc.runs) if (!at) { const i = (C.vals[run.id] || []).findIndex((r, k) => has(r, c) && !!run.rows[k].off === off); if (i >= 0) at = [run, i]; }
-      const lines = Table.working(doc, C, c.id, at[0].id, at[1]).split('\n').slice(2);
-      add({ key: `calc_${c.id}`, kind: 'calc', title: `Sample Calculation: ${c.sym}`, first: `For ${doc.runs.length > 1 ? at[0].name + ', ' : ''}row ${at[1] + 1}`, text: lines.join('\n').trim() });
+      add({ key: 'processed', kind: 'table', title: 'Processed Data', tables: runTables(doc, C, (x ? [x] : []).concat(made)) });
     }
     const graphs = doc.graphs.slice(0, doc.layout).map((g, i) => ({ g, i, an: Graph.analyse(doc, C, g) })).filter(o => o.an.all.length);
     for (const { g, i, an } of graphs) {
       const pic = Graph.svg(doc, an, g, `r${i}`, { layout: 1, print: true });
-      add({ key: `graph_${g.id}`, kind: 'graph', title: `Graph of ${an.yc.sym} Against ${an.xc.sym}`, first: graphCaption(an, g), svg: pic.svg, w: pic.W, h: pic.totalH });
+      add({ key: `graph_${g.id}`, kind: 'graph', title: `Graph of ${an.yc.sym} Against ${an.xc.sym}`, svg: pic.svg, w: pic.W, h: pic.totalH, gi: i, ticks: ticks(an), show: g.show, eq: g.eq || 'labels' });
     }
     const res = graphs.map(({ g, an }) => {
       const runs = an.series.filter(s => s.P.length).length > 1 && an.fitRun ? an.fitRun.run.name : '', extra = [runs, g.range ? 'selected range' : ''].filter(Boolean).join(', ');
       const fig = out.find(p => p.key === `graph_${g.id}`).label; // two graphs may plot the same columns
-      return { title: graphs.length > 1 || extra ? `${graphs.length > 1 ? `${fig}: ` : ''}${an.yc.sym} against ${an.xc.sym}${extra ? ` (${extra})` : ''}` : '', head: [['Result', ''], ['Value', ''], ['Notes', '']], rows: resultRows(an, g), note: '' };
+      return Object.assign({ title: graphs.length > 1 || extra ? `${graphs.length > 1 ? `${fig}: ` : ''}${an.yc.sym} against ${an.xc.sym}${extra ? ` (${extra})` : ''}` : '' }, lineTable(an, g));
     }).filter(t => t.rows.length);
-    if (res.length) add({ key: 'results', kind: 'table', title: 'Results', first: `Results from the graph${res.length > 1 ? 's' : ''}`, tables: res, words: true });
+    if (res.length) add({ key: 'results', kind: 'table', title: 'Results', tables: res, words: true });
     return out;
   }
 
   // ---------- on the screen ----------
   const star = (t, i, j) => j === 0 && t.off && t.off.includes(i) ? '*' : '';
   const tableHTML = (t, words) => `${t.title ? `<div class="rep-sub">${esc(t.title)}</div>` : ''}<div class="rep-scroll"><table class="rep${words ? ' words' : ''}"><thead><tr>${t.head.map(([a, b]) => `<th scope="col">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${esc(c)}${star(t, i, j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<div class="muted small rep-note">${esc(t.note)}</div>` : ''}`;
+  const EQ = { hidden: 'Hidden', labels: 'Labels', graph: 'In Graph', caption: 'Caption' };
+  const controls = (p) => p.ticks.length ? `<div class="rep-tools">${p.ticks.map(l => `<label><input type="checkbox" class="rep-line" data-g="${p.gi}" data-line="${l.k}"${p.show[l.k] ? ' checked' : ''}> ${l.name}</label>`).join('')}<button class="sm rep-eq" data-g="${p.gi}" data-menu="1">Equations: ${EQ[p.eq]} ▾</button></div>` : '';
   function card(p) {
-    const body = p.kind === 'table' ? p.tables.map(t => tableHTML(t, p.words)).join('') : p.kind === 'calc' ? `<pre class="working">${esc(p.text)}</pre>` : `<div class="rep-pic">${p.svg}</div>`;
-    const cap = p.kind === 'calc' ? `<div class="rep-cap muted">${esc(p.caption)}</div>`
-      : `<div class="rep-cap"><label for="cap-${esc(p.key)}">${p.label}:</label><input class="cap-in" id="cap-${esc(p.key)}" data-key="${esc(p.key)}" value="${esc(p.caption)}" maxlength="300" title="Type your own caption"><span class="cap-print">${esc(p.caption)}</span></div>`;
-    return `<section class="card piece" data-k="${esc(p.key)}"><div class="piece-h"><h3>${esc(p.title)}</h3><button class="sm rep-copy" data-k="${esc(p.key)}" aria-label="Copy ${esc(p.title)}">Copy</button></div>${body}${cap}</section>`;
+    const body = p.kind === 'table' ? p.tables.map(t => tableHTML(t, p.words)).join('') : `<div class="rep-pic">${p.svg}</div>${controls(p)}`;
+    const cap = `<div class="rep-cap${p.caption ? '' : ' blank'}"><label for="cap-${esc(p.key)}">${p.label}:</label><input class="cap-in" id="cap-${esc(p.key)}" data-key="${esc(p.key)}" value="${esc(p.caption)}" maxlength="300" placeholder="Write your caption"><span class="cap-print">${esc(p.caption)}</span></div>`;
+    return `<section class="card piece${p.kind === 'graph' ? ' graph-piece' : ''}" data-k="${esc(p.key)}"><div class="piece-h"><h3>${esc(p.title)}</h3><button class="sm rep-copy" data-k="${esc(p.key)}" aria-label="Copy ${esc(p.title)}">Copy</button></div>${body}${cap}</section>`;
   }
   const notes = (doc) => doc.runs.filter(r => r.note).map(r => doc.runs.length > 1 ? `${r.name}: ${r.note}` : r.note);
   function page(doc, list) {
-    if (!list.length) return '<div class="card piece rep-empty">Nothing to show yet. <button class="link" id="rep-back">Type or paste your data</button> first, and your tables, graphs and results will appear here.</div>';
+    if (!list.length) return '<div class="card piece rep-empty">Nothing to show yet. <button class="link" id="rep-back">Type or paste your data</button> first, and your tables and graphs will appear here.</div>';
     const side = (right) => list.filter(p => (p.kind === 'graph' || p.key === 'results') === right).map(card).join('');
     return `<div class="rep-title"><h1>${esc(doc.title)}</h1>${notes(doc).map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="rep-cols"><div data-k="left">${side(false)}</div><div data-k="right">${side(true)}</div></div>`;
   }
@@ -2461,26 +2440,17 @@ const Report = (() => {
     const al = words ? 'text-align:left' : 'text-align:center';
     return `${t.title ? `<p><b>${esc(t.title)}</b></p>` : ''}<table width="${width.reduce((a, b) => a + b, 0)}" style="border-collapse:collapse"><thead><tr>${t.head.map(([a, b], j) => `<th width="${width[j]}" style="${CELL}${words ? '' : KEEP}${al};font-weight:bold">${esc(a)}${b ? `<br><span style="font-weight:normal">${esc(b)}</span>` : ''}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr>${r.map((c, j) => `<td width="${width[j]}"${!words || j === 1 ? ' nowrap' : ''} style="${CELL}${!words || j === 1 ? KEEP : ''}${al}">${esc(c)}${star(t, i, j)}</td>`).join('')}</tr>`).join('')}</tbody></table>${t.note ? `<p>${esc(t.note)}</p>` : ''}`;
   }
-  // pics: the graph pictures by key, as data addresses
-  function html(p, pics = {}, headed) {
-    const cap = p.kind === 'calc' ? '' : `<p><i>${esc(`${p.label}: ${p.caption}`)}</i></p>`;
-    const body = p.kind === 'table' ? p.tables.map(t => tableCopy(t, p.words)).join('<p></p>')
-      : p.kind === 'calc' ? `<p style="font-family:'Courier New',monospace">${esc(p.text).replace(/^ +/gm, s => '&nbsp;'.repeat(s.length)).replace(/\n/g, '<br>')}</p>`
-      : `<p><img src="${pics[p.key] || ''}" width="600" height="${Math.round(600 * p.h / p.w)}" alt="${esc(p.caption)}"></p>`;
-    return `${headed ? `<h3>${esc(p.title)}</h3>` : p.kind === 'calc' ? `<p><b>${esc(p.title)}</b> (${esc(p.caption.replace(/^For /, ''))})</p>` : ''}${headed && p.kind === 'calc' ? `<p>${esc(p.caption)}</p>` : ''}${body}${cap}`;
-  }
+  // a graph is copied as a picture, so these two are for the tables
+  const captioned = (p) => p.caption ? `${p.label}: ${p.caption}` : '';
+  const html = (p) => `${p.tables.map(t => tableCopy(t, p.words)).join('<p></p>')}${p.caption ? `<p><i>${esc(captioned(p))}</i></p>` : ''}`;
   // so a spreadsheet reads the numbers: 6.1×10⁻¹⁹ becomes 6.1e-19, with a plain minus
   const flat = (t) => String(t).replace(/×10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/, (_, e) => `e${[...e].map(ch => ch === '⁻' ? '-' : SUPR[ch]).join('')}`).replace(/−/g, '-');
   function plain(p) {
-    const cap = `${p.label}: ${p.caption}`;
-    if (p.kind === 'calc') return `${p.title} (${p.caption.replace(/^For /, '')})\n\n${p.text}`;
-    if (p.kind === 'graph') return cap;
-    return p.tables.map(t => [t.title, t.head.map(([a, b]) => b ? `${a} (${b})` : a).join('\t'), ...t.rows.map((r, i) => (p.words ? r : r.map(flat).concat(star(t, i, 0) || [])).join('\t')), t.note].filter(Boolean).join('\n')).join('\n\n') + `\n${cap}`;
+    const body = p.tables.map(t => [t.title, t.head.map(([a, b]) => b ? `${a} (${b})` : a).join('\t'), ...t.rows.map((r, i) => (p.words ? r : r.map(flat).concat(star(t, i, 0) || [])).join('\t')), t.note].filter(Boolean).join('\n')).join('\n\n');
+    return p.caption ? `${body}\n${captioned(p)}` : body;
   }
-  const allHTML = (doc, list, pics) => `<h2>${esc(doc.title)}</h2>${notes(doc).map(t => `<p>${esc(t)}</p>`).join('')}${list.map(p => html(p, pics, true)).join('')}`;
-  const allPlain = (doc, list) => [doc.title, ...notes(doc)].join('\n') + '\n\n' + list.map(p => p.kind === 'calc' ? plain(p) : `${p.title}\n${plain(p)}`).join('\n\n');
 
-  return { pieces, page, html, plain, allHTML, allPlain };
+  return { pieces, page, html, plain };
 })();
 
 // ===== 60-files.js =====
@@ -2890,7 +2860,7 @@ const App = (() => {
   function renderReport() {
     pieces = view === 'report' ? Report.pieces(doc, C) : [];
     patchHTML($('#report'), view === 'report' ? Report.page(doc, pieces) : '', saving);
-    $('#rep-print').disabled = $('#rep-copy-all').disabled = !pieces.length;
+    $('#rep-print').disabled = !pieces.length;
   }
   const pngOf = (p) => Files.png(Files.withFont(p.svg), p.w, p.h, 3);
   const dataURL = (blob) => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => rej(new Error('The picture could not be made.')); f.readAsDataURL(blob); });
@@ -2912,12 +2882,6 @@ const App = (() => {
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngOf(p) })]); toast('Graph copied. Paste it into Word or Google Docs.'); }
     catch (e) { toast('Copying a picture is blocked here. Use Export, then Graph as PNG Picture.', true); }
   }
-  function copyReport() {
-    if (waiting) render();
-    const list = pieces, graphs = list.filter(p => p.kind === 'graph'), d = doc;
-    const html = Promise.all(graphs.map(async p => [p.key, await dataURL(await pngOf(p))])).then(a => Report.allHTML(d, list, Object.fromEntries(a)));
-    return copyRich(html, Report.allPlain(d, list), `Everything copied. Paste it into your document.${graphs.length ? ' If a graph is missing there, copy it on its own.' : ''}`);
-  }
   function printReport() {
     if (waiting) render();
     const name = document.title; let opened = false;
@@ -2925,7 +2889,7 @@ const App = (() => {
     window.addEventListener('beforeprint', before); window.addEventListener('afterprint', after, { once: true });
     document.title = Files.safeName(doc.title); // the browser suggests this as the name of the PDF
     window.print();
-    setTimeout(() => { if (!opened) { window.removeEventListener('afterprint', after); after(); toast('Printing is blocked here. Use Copy Everything, or open MVPlot in its own browser tab.', true); } }, 500);
+    setTimeout(() => { if (!opened) { window.removeEventListener('afterprint', after); after(); toast('Printing is blocked here. Copy each piece, or open MVPlot in its own browser tab.', true); } }, 500);
   }
 
   // ---------- messages, menus and confirmations (no browser pop-ups) ----------
@@ -3372,6 +3336,7 @@ const App = (() => {
       }
       if (b.classList.contains('tab')) return openView(b.dataset.view);
       if (b.classList.contains('rep-copy')) return copyPiece(b.dataset.k);
+      if (b.classList.contains('rep-eq')) { const g = doc.graphs[+b.dataset.g]; return menu(b, EQ_SHOW.map(([k, label]) => ({ label, checked: k === (g.eq || 'labels'), act: () => change(() => { g.eq = k; }) }))); }
       if (b.classList.contains('gtab')) return openTool(b.dataset.tab);
       if (b.classList.contains('fit-btn')) {
         const f = b.dataset.fit, g = G();
@@ -3401,7 +3366,6 @@ const App = (() => {
         }
         case 'btn-undo': return undo();
         case 'btn-redo': return redo();
-        case 'rep-copy-all': return copyReport();
         case 'rep-print': return printReport();
         case 'rep-back': openView('data'); return focusCell(0, doc.columns[0].id);
         case 'copy-graph': return copyGraph();
@@ -3452,7 +3416,8 @@ const App = (() => {
       if (t.classList.contains('cell')) return cellCommit(t);
       if (t.id === 'working-row') return showWorking();
       if (t.closest('.panel:not(.mean-form)')) return panelChange(t);
-      if (t.classList.contains('cap-in')) return change(() => { const v = t.value.trim(), p = pieces.find(o => o.key === t.dataset.key); if (v && p && v !== p.first) doc.report.captions[t.dataset.key] = v; else delete doc.report.captions[t.dataset.key]; });
+      if (t.classList.contains('cap-in')) return change(() => { const v = t.value.trim(), p = pieces.find(o => o.key === t.dataset.key); if (v && p) doc.report.captions[t.dataset.key] = v; else delete doc.report.captions[t.dataset.key]; });
+      if (t.classList.contains('rep-line')) return change(() => { doc.graphs[+t.dataset.g].show[t.dataset.line] = t.checked; });
       if (t.id === 'doc-title') return change(() => { doc.title = t.value.trim() || 'Untitled'; });
       if (t.id === 'run-name') return change(() => { doc.runs[runIdx].name = t.value.trim() || `Run ${runIdx + 1}`; });
       if (t.id === 'run-note') return change(() => { doc.runs[runIdx].note = t.value.trim(); });
