@@ -87,7 +87,7 @@ th .h2 { display: block; font-weight: 400; color: var(--muted); font-size: 11px;
 th.calc .h2, th.delta .h2 { color: var(--blue); font-weight: 500; }
 th.gutter, td.gutter { width: 34px; text-align: center; padding: 0 2px; }
 table.data td { padding: 0; border-bottom: 1px solid #F1F3F6; text-align: right; }
-td.calc { background: var(--blue-xl); padding: 7px 10px 7px 6px; white-space: nowrap; }
+table.data td.calc { background: var(--blue-xl); padding: 7px 9px 7px 6px; white-space: nowrap; }
 td.calc.muted { color: var(--muted); }
 td.calc.bad { color: var(--bad); }
 input.cell { width: 100%; min-width: 0; max-width: 110px; margin-left: auto; display: block; border: 0; border-radius: 0; text-align: right; padding: 7px 10px; min-height: 0; background: transparent; font-variant-numeric: tabular-nums; }
@@ -146,7 +146,7 @@ div.wide { margin-bottom: 8px; }
 .graphs.l2 .gbox, .graphs.l4 .gbox { border-color: var(--line); cursor: pointer; }
 .graphs .gbox.active { border-color: var(--blue-b); cursor: default; }
 .gtitle { font-weight: 600; font-size: 13px; padding: 6px 8px 0; }
-.svgwrap svg { width: 100%; height: auto; display: block; user-select: none; touch-action: none; }
+.svgwrap svg { width: 100%; height: auto; display: block; user-select: none; touch-action: pan-y; } /* a swipe up or down scrolls the page; a drag across selects */
 .axis-pick { cursor: pointer; }
 .axis-pick:hover { fill: var(--blue); }
 .handle { cursor: grab; }
@@ -481,7 +481,7 @@ main.video { display: block; }
   <div id="report"></div>
 </main>
 
-<footer class="foot">MVPlot Beta 1.6.2 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
+<footer class="foot">MVPlot Beta 1.6.3 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
 
 <aside id="straighten" class="st-panel" hidden aria-labelledby="st-h" role="dialog">
   <div class="st-head"><h2 id="st-h">Straighten the Graph</h2><span class="grow"></span><button id="st-close" class="sm">Close</button></div>
@@ -513,7 +513,7 @@ main.video { display: block; }
     <li><b>Report:</b> your tables, your graphs and the equations of their lines, each with a <b>Copy</b> button for Word or Google Docs. Tick which lines to show and write your own captions there.</li>
     <li><b>Saving:</b> Save makes an <code>.mvplot</code> file you can open again. Your work is also kept in this browser in case the tab closes. On a shared computer, choose New, then Blank when you finish, to clear your work from this browser.</li>
   </ul>
-  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.6.2.</p>
+  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.6.3.</p>
   <div class="btn-row end"><button id="about-close" class="primary">Close</button></div>
 </div></div>
 
@@ -770,13 +770,17 @@ const Formula = (() => {
   const IDENT = /^[\p{L}_][\p{L}\p{N}_]*$/u;
   const plainId = (s) => IDENT.test(s) && !/[²³]/.test(s);
   const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // where a name can start: not in the middle of another name. The number in "2L" is not part of the name, but the one in "x2L" is
+  const START = '(?<![\\p{L}_][\\p{N}_]*)', startOf = (sym) => /^\p{N}/u.test(sym) ? '(?<![\\p{L}\\p{N}_.])' : START;
+  // "2πr" is 2 × π × r, unless a column is really called "πr"
+  const splitPi = (part, symbols) => part.replace(new RegExp(`${START}π(?=[\\p{L}\\p{N}_])`, 'gu'), (t, at) => symbols.some(x => x.length > 1 && part.startsWith(x, at)) ? t : 'π ');
   // symbols that are not plain names ("T²", "1/L", "v (avg)") are wrapped as [T²] so tidy() leaves them alone
   function protect(src, symbols) {
     const odd = symbols.filter(x => x && !plainId(x)).sort((a, b) => b.length - a.length);
-    if (!odd.length) return src;
     return String(src).split(/(\[[^\]]*\])/).map((part, i) => {
       if (i % 2) return part;
-      for (const sym of odd) part = part.replace(new RegExp(`(?<![\\p{L}\\p{N}_\\[])${escRe(sym)}(?![\\p{L}\\p{N}_\\]])`, 'gu'), `[${sym}]`);
+      part = splitPi(part, symbols);
+      for (const sym of odd) part = part.replace(new RegExp(`${startOf(sym)}(?<!\\[)${escRe(sym)}(?![\\p{L}\\p{N}_\\]])`, 'gu'), `[${sym}]`);
       return part;
     }).join('');
   }
@@ -819,9 +823,11 @@ const Formula = (() => {
       return a;
     }
     function term() {
-      let a = unary();
+      let a = unary(), last = '';
       for (;;) {
-        if (isOp('*') || isOp('/')) { const op = T[i++].v; a = { t: 'bin', op, a, b: unary() }; }
+        if (isOp('*') || isOp('/')) { last = T[i++].v; a = { t: 'bin', op: last, a, b: unary() }; }
+        // "T/2π": the student means T/(2π), but read strictly it is (T/2) × π
+        else if (last === '/' && startsPrimary(peek())) throw new Error('Put brackets to show what is divided by what, such as 1/(2x) or (1/2)x.');
         else if (startsPrimary(peek())) a = { t: 'bin', op: '*', a, b: unary() }; // 4pi^2, 2L, 2(L + 1)
         else return a;
       }
@@ -852,7 +858,8 @@ const Formula = (() => {
           return { t: 'fn', name: k.v, a };
         }
         if (k.v in CONSTS) return { t: 'num', v: CONSTS[k.v], c: k.v };
-        throw new Error(`There is no column called "${k.v}".`);
+        const pair = symbols.flatMap(a => k.v.startsWith(a) && symbols.includes(k.v.slice(a.length)) ? [`${a}*${k.v.slice(a.length)}`] : [])[0]; // "LT" with columns L and T
+        throw new Error(`There is no column called "${k.v}".${pair ? ` To multiply, type ${pair}.` : ''}`);
       }
       if (isOp('(')) { i++; const a = expr(); want(')'); return a; }
       throw new Error(`"${k.v}" is in the wrong place.`);
@@ -959,8 +966,7 @@ const Formula = (() => {
         if (n.op === '+' || n.op === '-') return a || b;
         if (n.op === '*') return umul(a, b);
         if (n.op === '/') return umul(a, upow(b, -1));
-        if (n.op === '^' && n.b.t === 'num') return upow(a, n.b.v);
-        if (n.op === '^' && n.b.t === 'neg' && n.b.a.t === 'num') return upow(a, -n.b.a.v);
+        if (n.op === '^' && !vars(n.b).size) return upow(a, evalU(n.b, {}).v); // also ^-1 and ^(1/2)
       }
       return '';
     };
@@ -971,13 +977,13 @@ const Formula = (() => {
   // the same formula after a column's symbol changes; "T²" means T squared unless a column is really called "T²"
   function rename(src, old, sym, symbols) {
     const to = plainId(sym) ? sym : `[${sym}]`, powers = ['²', '³'].filter(p => !symbols.includes(old + p));
-    const re = new RegExp(`(?<![\\p{L}\\p{N}_])${escRe(old)}(?=${powers.length ? `[${powers.join('')}]|` : ''}(?![\\p{L}\\p{N}_]))`, 'gu');
-    return String(src).split(/(\[[^\]]*\])/).map((part, i) => i % 2 ? (part.slice(1, -1).trim() === old ? to : part) : part.replace(re, to)).join('');
+    const re = new RegExp(`${startOf(old)}${escRe(old)}(?=${powers.length ? `[${powers.join('')}]|` : ''}(?![\\p{L}\\p{N}_]))`, 'gu');
+    return String(src).split(/(\[[^\]]*\])/).map((part, i) => i % 2 ? (part.slice(1, -1).trim() === old ? to : part) : splitPi(part, [old, ...symbols]).replace(re, to)).join('');
   }
 
-  // a column symbol from a formula: "T^2" → "T²", "sqrt(L)" → "√L", "1/L" stays
+  // a column symbol from a formula: "T^2" → "T²", "10^-9" → "10⁻⁹", "sqrt(L)" → "√L", "1/L" stays
   function pretty(src) {
-    return String(src).replace(/\s+/g, '').replace(/\^2(?![\d.])/g, '²').replace(/\^3(?![\d.])/g, '³').replace(/\^\(?-1\)?(?![\d.])/g, '⁻¹')
+    return String(src).replace(/\s+/g, '').replace(/\^(?:(-?\d+)(?![\d.])|\((-?\d+)\))/g, (_, a, b) => sup(+(a || b)))
       .replace(/sqrt\(([^()]+)\)/g, '√$1').replace(/\*/g, '·').replace(/\bpi\b/g, 'π').replace(/[\[\]]/g, '');
   }
 
@@ -1360,8 +1366,10 @@ const Fit = (() => {
   function misses(L, P) {
     if (!L || P.length < 2) return 0;
     const { m, c } = lineOf(L), yScale = Math.max(...P.map(p => Math.abs(p.Y) + (p.eY || 0) + Math.abs(m) * (p.eX || 0))) || 1;
+    // with a huge x (clock times), m × x + c is only good to about 16 figures, so a difference that small is rounding, not a miss
+    const noise = 1e-9 * yScale + 1e-14 * Math.abs(m) * Math.max(...P.map(p => Math.abs(p.X)));
     let n = 0;
-    for (const p of P) { const tol = (p.eY || 0) + Math.abs(m) * (p.eX || 0) + 1e-9 * yScale, y = m * p.X + c; if (y < p.Y - tol || y > p.Y + tol) n++; }
+    for (const p of P) { const tol = (p.eY || 0) + Math.abs(m) * (p.eX || 0) + noise, y = m * p.X + c; if (y < p.Y - tol || y > p.Y + tol) n++; }
     return n;
   }
 
@@ -1494,7 +1502,9 @@ const Curve = (() => {
   // Equations with e^(−x/τ) or ω x + φ are fitted with x measured from the first point, because the values at x = 0 can be astronomically
   // large, or impossible to pin down, when the data start far from zero. home() turns the result back into the equation the student sees:
   // the parameters, and how each one changes with the fitted ones (for the standard errors).
+  const TOOFAR = 'These points start too far from zero for this equation. Make a calculated column that starts near zero, and plot that instead.';
   const HOME = {
+    quad: ([A, B, C], x0) => ({ p: [A, B - 2 * A * x0, C - B * x0 + A * x0 * x0], J: [[1, 0, 0], [-2 * x0, 1, 0], [x0 * x0, -x0, 1]] }),
     decay: ([A, t, C], x0) => { const E = Math.exp(x0 / t); return { p: [A * E, t, C], J: [[E, -A * E * x0 / (t * t), 0], [0, 1, 0], [0, 0, 1]] }; },
     rise: ([A, t, C], x0) => { const E = Math.exp(x0 / t), g = -A * E * x0 / (t * t); return { p: [A * E, t, C + A - A * E], J: [[E, g, 0], [0, 1, 0], [1 - E, -g, 1]] }; },
     sine: ([A, w, h, C], x0) => ({ p: [A, w, h - w * x0, C], J: [[1, 0, 0, 0], [0, 1, 0, 0], [0, -x0, 1, 0], [0, 0, 0, 1]] }),
@@ -1608,16 +1618,25 @@ const Curve = (() => {
     const rmse = Math.sqrt(P.reduce((s, q) => s + (q.Y - def.f(q.X, p)) ** 2, 0) / n), exact = rmse < 1e-9 * top, k = n > m && !exact ? sumSq(P, w, def.f, p) / (n - m) : 0;
     if (!isFinite(rmse)) return no;
     let cov = S.cov.map(row => row.map(v => v * k));
-    if (exact) p = p.map((v, j) => Math.max(...P.map(q => Math.abs(slopes(def.f, q.X, p)[j] * v))) < 1e-8 * top ? 0 : v);
+    // a parabola far from x = 0: how much of A, B or C (its row of J) could be only the rounding of y, in the 16th figure
+    const noise = x0 && def.k === 'quad' ? (a) => 1e-15 * top * Math.sqrt(Math.max(0, a.reduce((s, u, i) => s + u * a.reduce((t, z, l) => t + z * S.cov[i][l], 0), 0))) + 1e-14 * a.reduce((s, u, i) => s + Math.abs(u * p0[i]), 0) : null, p0 = p;
+    if (exact && noise) { if (Math.abs(p[0]) < noise([1, 0, 0])) p = [0, p[1], p[2]]; } // the terms here belong to the shifted x, so a small one can matter
+    else if (exact) p = p.map((v, j) => Math.max(...P.map(q => Math.abs(slopes(def.f, q.X, p)[j] * v))) < 1e-8 * top ? 0 : v);
     // could a parameter really be very different? Only if a change as big as its ± would move the curve by a good part of the data's height
     // (in A x + B, a B of 0.01 ± 0.04 is simply about zero)
     const ys = P.map(q => q.Y), tall = Math.max(...ys) - Math.min(...ys) || top, moves = p.map((_, j) => Math.sqrt(cov[j][j]) * Math.max(...P.map(q => Math.abs(slopes(def.f, q.X, p)[j]))) > 0.1 * tall);
     const lag = p[1], near = { x0, p, cov }; // as fitted: drawing and gradients use these, because the parameters at x = 0 can be too big to give the curve back
     if (x0) {
       const H = home(p, x0); p = H.p;
+      // B and C of a perfect parabola are what is left when large numbers cancel: if that is no more than the rounding of y, it is zero
+      if (exact && noise && p.some((v, j) => v && Math.abs(v) < noise(H.J[j]))) {
+        const keep = [0, 1, 2].filter(j => Math.abs(p[j]) >= noise(H.J[j])), K = keep.length ? linear(points, w, keep.map(j => def.basis[j])) : null;
+        p = [0, 0, 0]; if (K) keep.forEach((j, i) => { p[j] = K.d[i]; }); // the terms that stay are fitted again without the others
+        if (Math.max(...points.map(q => Math.abs(def.f(q.X, p) - q.Y))) > 1e-6 * tall) return { error: TOOFAR };
+      }
       if (def.k === 'sine' || def.k === 'damped') p[p.length - 2] = spin(p[p.length - 2]);
       cov = H.J.map(a => H.J.map(b => a.reduce((s, u, i) => s + (u ? u * b.reduce((t, v, l) => t + (v ? v * cov[i][l] : 0), 0) : 0), 0)));
-      if (!p.every(isFinite) || !cov.every(row => row.every(isFinite))) return { error: 'These points start too far from zero for this equation. Make a calculated column that starts near zero, and plot that instead.' };
+      if (!p.every(isFinite) || !cov.every(row => row.every(isFinite))) return { error: TOOFAR };
     }
     const far = x0 && ((def.k === 'decay' || def.k === 'rise') ? Math.abs(x0 / lag) : def.k === 'damped' ? Math.abs(x0 * lag) : 0) > 7 ? x0 : 0; // A is more than 1000 times anything measured
     const se = cov.map((row, i) => Math.sqrt(row[i]));
@@ -1719,7 +1738,7 @@ const Graph = (() => {
   function nice(span) { const p = 10 ** Math.floor(Math.log10(span)), f = span / p; return (f <= 1.5 ? 0.2 : f <= 3 ? 0.5 : f <= 7 ? 1 : 2) * p; }
   // a common power of ten in the axis label for very large or small values, IB style: "λ / 10⁻⁹ m"
   const axisExp = (a, b) => { const e = Math.floor(Math.log10(Math.max(Math.abs(a), Math.abs(b)) || 1)); return e >= 4 || e <= -3 ? e : 0; };
-  const tick = (v, st, E) => { const k = 10 ** E, d = Math.max(0, -Math.floor(Math.log10(st / k) + 1e-9)); const t = (Math.round(v / st) * st / k).toFixed(d); return t.replace(/^-(0(\.0+)?)$/, '$1'); };
+  const tick = (v, st, E) => { const k = 10 ** E, d = Math.max(0, -Math.floor(Math.log10(st / k) + 1e-9)); const t = (Math.round(v / st) * st / k).toFixed(d); return t.replace(/^-(0(\.0+)?)$/, '$1').replace(/^-/, '−'); };
 
   function scale(all, g) {
     if (g.view) { const v = g.view; return withSteps(v.x0, v.x1, v.y0, v.y1, false); }
@@ -1818,7 +1837,7 @@ const Graph = (() => {
     const named = (c, v) => c && (c.unit || c.sym !== v) ? `${v} = ${c.sym}${c.unit ? ' in ' + c.unit : ''}` : '';
     out.notes = [[named(yc, 'y'), named(xc, 'x')].filter(Boolean).join(', ')].filter(Boolean).map(t => t + '.');
     if (g.fit === 'hand' && an.FP && !(an.A && an.A.noBars) && ['best', 'max', 'min'].some(k => L[k] && Fit.misses(L[k], an.FP))) out.notes.push('Warning: a line misses some error bars.');
-    if (gu || cu) out.notes.push(`Gradient in ${gu || '(no unit)'}, intercept in ${cu || '(no unit)'}.`);
+    if (gu || cu) out.notes.push(`${gu ? `Gradient in ${gu}` : 'Gradient has no unit'}, ${cu ? `intercept in ${cu}` : 'intercept has no unit'}.`);
     return out;
   }
 
@@ -1950,14 +1969,18 @@ const Graph = (() => {
     if (tan) items.push([22 + 9 + 7 * 7.5 + 8, `<line x1="0" y1="-4" x2="22" y2="-4" stroke="${TAN}" stroke-width="2"/><text x="28" y="0">Tangent</text>`]);
     const shown = series.filter(x => x.P.length);
     if (shown.length > 1) for (const { run } of shown) items.push([24 + 7 * run.name.length, `${mark(shapeOf(run), 6, -4, 4.5, `fill="${run.color}"`)}<text x="16" y="0">${esc(run.name)}</text>`]);
-    let legendBottom = M.t + 6;
+    let legendBottom = M.t + 6, legendBox = null;
     if (items.length) {
-      const x0 = M.l + 10, maxX = W - M.r - 10, pos = [];
-      let lx = x0, ly = M.t + 20, w = 0;
-      for (const [iw] of items) { if (lx > x0 && lx + iw > maxX) { lx = x0; ly += 18; } pos.push([lx, ly]); lx += iw; w = Math.max(w, lx - x0); }
-      s += `<rect x="${x0 - 6}" y="${M.t + 6}" width="${w + 4}" height="${ly - M.t + 4}" rx="4" fill="#fff" fill-opacity="0.85"/>`;
-      items.forEach(([, it], i) => { s += `<g transform="translate(${pos[i][0]} ${pos[i][1]})" fill="${col.ink}">${it}</g>`; });
-      legendBottom = ly + 8;
+      const room = plotW - 20, pos = [];
+      let lx = 0, ly = 14, w = 0;
+      for (const [iw] of items) { if (lx > 0 && lx + iw > room) { lx = 0; ly += 18; } pos.push([lx, ly]); lx += iw; w = Math.max(w, lx); }
+      // top left, unless points are there (a falling graph starts in that corner): then the corner that hides the fewest
+      const bw = w + 4, bh = ly + 10, R = W - M.r - bw - 4, B = H - M.b - bh - 6, P = all.map(p => [X(p.X), Y(p.Y)]);
+      const hides = ([x, y]) => P.reduce((n, [px, py]) => n + (px > x - 5 && px < x + bw + 5 && py > y - 5 && py < y + bh + 5), 0);
+      const [bx, by] = [[M.l + 4, M.t + 6], [R, M.t + 6], [M.l + 4, B], [R, B]].reduce((a, b) => hides(b) < hides(a) ? b : a);
+      s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#fff" fill-opacity="0.85"/>`;
+      items.forEach(([, it], i) => { s += `<g transform="translate(${bx + 6 + pos[i][0]} ${by + pos[i][1]})" fill="${col.ink}">${it}</g>`; });
+      if (by < B) legendBottom = by + bh - 2; else legendBox = [bx, by, bw, bh];
     }
     const resH = g.resid && an.fn && an.FP.length && W >= 500 ? RESID_H : 0;
     if (resH) s += residuals(an, S, X, W, H, col);
@@ -1975,7 +1998,7 @@ const Graph = (() => {
       // until it is dragged, the box sits in the corner that hides the fewest points
       const yTop = Math.max(M.t + 10, legendBottom + 2), yLow = H - M.b - bh - 10, xR = W - M.r - bw - 10;
       const onCurve = drawn.flatMap(([, f]) => Array.from({ length: 40 }, (_, i) => { const x = S.x0 + (S.x1 - S.x0) * i / 39; return { X: x, Y: f(x) }; }));
-      const hides = ([x, y]) => all.concat(onCurve).filter(p => { const px = X(p.X), py = Y(p.Y); return px > x - 6 && px < x + bw + 6 && py > y - 6 && py < y + bh + 6; }).length;
+      const hides = ([x, y]) => all.concat(onCurve).filter(p => { const px = X(p.X), py = Y(p.Y); return px > x - 6 && px < x + bw + 6 && py > y - 6 && py < y + bh + 6; }).length + (legendBox && x < legendBox[0] + legendBox[2] && x + bw > legendBox[0] && y + bh > legendBox[1] ? 1e6 : 0);
       const spot = pos ? null : [[M.l + 10, yTop], [xR, yLow], [xR, yTop], [M.l + 10, yLow]].reduce((a, b) => hides(b) < hides(a) ? b : a);
       const bx = Math.max(M.l + 2, Math.min(W - M.r - bw - 2, pos ? M.l + pos.fx * plotW : spot[0])), by = Math.max(M.t + 2, Math.min(H - M.b - bh - 2, pos ? M.t + pos.fy * (H - M.t - M.b) : spot[1]));
       s += `<g class="eqbox" data-g="${gi}" data-x="${bx}" data-y="${by}" data-w="${bw}" data-h="${bh}" transform="translate(${bx} ${by})" font-size="${fs}"${print ? '' : ' style="cursor:move"'}><rect width="${bw}" height="${bh}" rx="6" fill="#fff" fill-opacity="0.82" stroke="#CBD2DB"/>`;
@@ -2476,7 +2499,9 @@ const Motion = (() => {
       doc.columns = doc.columns.filter(c => !(c.kind === 'data' && !c.unit && c.unc.kind === 'none' && !Model.usedBy(doc, c.id).length));
     }
     const column = (sym, unit, u) => {
-      const same = doc.columns.find(c => c.sym === sym && c.unit === unit && c.kind === 'data' && c.unc.kind === u.kind && (u.kind === 'none' || +c.unc.val === u.val) && (c.dp === null || c.dp >= (sym === 't' ? tdp : dp)));
+      // "x", or "x2" from an earlier video. A numbered column the student made, such as trial t2, is never used
+      const sent = (c) => c.sym.startsWith(sym) && /^\d+$/.test(c.sym.slice(sym.length)) && doc.runs.some(r => /^Video: /.test(r.note || '') && r.rows.some(row => c.id in row.v));
+      const same = doc.columns.find(c => (c.sym === sym || sent(c)) && c.unit === unit && c.kind === 'data' && c.unc.kind === u.kind && (u.kind === 'none' || +c.unc.val === u.val) && (c.dp === null || c.dp >= (sym === 't' ? tdp : dp)));
       if (same) return same;
       const c = Model.newColumn(Model.freeSym(doc, sym), unit, { unc: Object.assign({ col: null }, u) }); doc.columns.push(c); return c;
     };
@@ -2991,6 +3016,16 @@ const Files = (() => {
     return { title, heads, body };
   }
 
+  // cells that hold something other than a number come in blank: say how many, so data never goes missing without a word
+  function unread(body) {
+    const bad = body.flat().filter(c => !isNumCell(c));
+    return bad.length ? ` ${bad.length} cell${bad.length === 1 ? ' isn’t a number, so it is' : 's aren’t numbers, so they are'} blank, such as “${bad[0].slice(0, 24)}”.` : '';
+  }
+  function unreadCSV(text) {
+    const { heads, body } = takeHead(splitRows(text).filter(r => r.some(c => c !== ''))), runCol = heads ? heads.findIndex(p => /^run$/i.test(p.sym)) : -1;
+    return unread(body.map(r => r.filter((_, i) => i !== runCol)));
+  }
+
   // a new document from a CSV or pasted table
   function fromCSV(text, title, comma) {
     const all = splitRows(text).filter(r => r.some(c => c !== '')), rows = comma === 'thousands' ? asThousands(all) : all;
@@ -3062,7 +3097,7 @@ const Files = (() => {
   }
   const isAutosave = (ev) => ev.key === AUTOSAVE_KEY && !!ev.newValue;
 
-  return { takeHead, headUnc, commaKind, asThousands, cap, toJSON, fromJSON, toCSV, fromCSV, splitRows, parseHead, isNumCell, download, safeName, svgText, withFont, png, autosave, keepOwn, isAutosave, restore, get shared() { return shared; } };
+  return { unread, unreadCSV, takeHead, headUnc, commaKind, asThousands, cap, toJSON, fromJSON, toCSV, fromCSV, splitRows, parseHead, isNumCell, download, safeName, svgText, withFont, png, autosave, keepOwn, isAutosave, restore, get shared() { return shared; } };
 })();
 
 // ===== 65-video.js =====
@@ -3270,11 +3305,16 @@ const VideoLab = (() => {
     h += `<div class="v-gh"><b>${axis} against t</b><span class="muted small">Click a point to see its frame</span><div class="seg" role="group" aria-label="Which graph"><button class="sm${axis === 'x' ? ' on' : ''}" data-act="v-axis" data-k="x" aria-pressed="${axis === 'x'}">x</button><button class="sm${axis === 'y' ? ' on' : ''}" data-act="v-axis" data-k="y" aria-pressed="${axis === 'y'}">y</button></div></div>`;
     patchHTML($('#v-steps'), h, app.saving());
     const why = $('#v-reason'); if (why && (why !== document.activeElement || app.saving() === why) && why.value !== v.reason) why.value = v.reason; if (why) why.defaultValue = v.reason;
-    const other = Motion.otherUnc(app.doc(), v);
-    $('#v-send').disabled = !!miss.length; $('#v-send').textContent = `Send ${v.pts.length} Point${v.pts.length === 1 ? '' : 's'} to a New Run`;
-    $('#v-miss').textContent = miss.length ? `Still to do: ${miss.join(', ')}.` : other ? `Run ± ${other} m is already in the table. A different uncertainty gets its own columns.` : 'Your other runs stay as they are.';
+    ready(v);
     $('#v-none').hidden = !!s; $('#v-none-t').textContent = `${v.example ? 'Open the example' : `Open ${v.name}`} again to see the pictures. Your points are kept.`;
   }
+  // the Send button and what is still to do. Also while the reason is being typed, so that Send works on the first click
+  function ready(v) {
+    const miss = Motion.missing(v), other = Motion.otherUnc(app.doc(), v);
+    $('#v-send').disabled = !!miss.length; $('#v-send').textContent = `Send ${v.pts.length} Point${v.pts.length === 1 ? '' : 's'} to a New Run`;
+    $('#v-miss').textContent = miss.length ? `Still to do: ${miss.join(', ')}.` : other ? `Run ± ${other} m is already in the table. A different uncertainty gets its own columns.` : 'Your other runs stay as they are.';
+  }
+  const typing = (t) => { if (t.id === 'v-reason' && V()) ready(Object.assign({}, V(), { reason: t.value })); };
   function answer(v, c) {
     const a = parseNum(v.answer); if (a === null || Number.isNaN(a)) return '<p class="help">The true value appears after you type yours.</p>';
     const pct = Math.abs(a - c.answer) / c.answer * 100;
@@ -3424,7 +3464,7 @@ const VideoLab = (() => {
   const isVideo = (f) => /^video\//.test(f.type) || /\.(mp4|m4v|mov|webm)$/i.test(f.name);
   // a different document was opened: its video (if any) starts at its first frame
   function reset() { stop(); browse = false; shown = -1; cur = V() ? V().start : 0; step = V() && V().pts.length ? 'mark' : 'time'; }
-  return { init, render, click, changed, key, openFile, isVideo, stop, reset, debug: { get src() { return src(); }, get shown() { return shown; }, get busy() { return moving || busyOpen; }, goTo } };
+  return { init, render, click, changed, typing, key, openFile, isVideo, stop, reset, debug: { get src() { return src(); }, get shown() { return shown; }, get busy() { return moving || busyOpen; }, goTo } };
 })();
 
 // ===== 70-app.js =====
@@ -3495,8 +3535,9 @@ const App = (() => {
   }
   function focusKey() {
     const a = document.activeElement; if (!a || a === document.body) return null;
-    const k = { sel: [a.selectionStart, a.selectionEnd] };
+    const k = { el: a, sel: [a.selectionStart, a.selectionEnd] };
     if (a.classList.contains('cell')) k.cell = [a.dataset.row, a.dataset.col];
+    else if (a.closest && a.closest('.panel') && a.dataset.act) k.act = a.dataset.act;
     else if (a.closest && a.closest('.panel') && a.className) k.panel = a.className.split(' ')[0];
     else if (a.closest && a.closest('.card.q')) k.q = [a.closest('.card.q').dataset.g, a.className.split(' ')[0]];
     else if (a.id) k.id = a.id;
@@ -3505,11 +3546,13 @@ const App = (() => {
     return k;
   }
   function restoreFocus(k) {
-    if (!k) return;
+    if (!k || (k.el.isConnected && k.el === document.activeElement && !k.el.disabled)) return; // still in place
     let el = null;
     if (k.cell) el = $(`.cell[data-row="${k.cell[0]}"][data-col="${k.cell[1]}"]`);
+    else if (k.act) el = $(`.panel [data-act="${k.act}"]:not([disabled])`) || $('.panel [data-act="col-close"]'); // a column that has reached the end can't move further
     else if (k.panel) el = $(`.panel .${k.panel}`);
     else if (k.q) el = $(`.card.q[data-g="${k.q[0]}"] .${k.q[1]}`);
+    else if (k.id === 'btn-undo' || k.id === 'btn-redo') el = $('#btn-undo:not([disabled])') || $('#btn-redo:not([disabled])');
     else if (k.id) el = document.getElementById(k.id);
     else if (k.tool) el = $(`.tool-btn[data-tool="${k.tool}"]`);
     if (el && el !== document.activeElement) { el.focus(); try { if (k.sel[0] !== null && el.setSelectionRange) el.setSelectionRange(k.sel[0], k.sel[1]); } catch (e) { /* not a text field */ } }
@@ -3800,7 +3843,8 @@ const App = (() => {
       });
       trimRows(run);
     });
-    toast(`Pasted ${body.length} row${body.length === 1 ? '' : 's'}.`);
+    const lost = Files.unread(body);
+    toast(`Pasted ${body.length} row${body.length === 1 ? '' : 's'}.${lost}`, !!lost, lost ? 9000 : undefined);
   }
   const symOk = (s) => !!s && s.length <= 24 && !/[[\]]/.test(s) && !Formula.FUNCS.includes(s) && !['pi', 'e', 'π'].includes(s);
 
@@ -3857,7 +3901,8 @@ const App = (() => {
       const unit = $('.mean-form .m-unit').value.trim() || first.unit;
       const m = Model.newColumn(sym, unit, { kind: 'mean', sources: src, unc: { kind: 'auto', val: 0, col: null } });
       meanOpen = false; selCol = m.id;
-      return change(() => { const at = Math.max(...src.map(id => doc.columns.findIndex(o => o.id === id))); doc.columns.splice(at + 1, 0, m); });
+      change(() => { const at = Math.max(...src.map(id => doc.columns.findIndex(o => o.id === id))); doc.columns.splice(at + 1, 0, m); });
+      return $('.panel .f-sym').focus();
     }
     if (!c) return;
     if (act === 'col-working') return openWorking();
@@ -3868,6 +3913,7 @@ const App = (() => {
       const used = Model.usedBy(doc, c.id);
       const ok = await confirmBox(`Delete the column ${c.sym}${used.length ? `? ${used.map(o => o.sym).join(', ')} use${used.length === 1 ? 's' : ''} it and will stop working` : ' and its data'}?`, 'Delete Column');
       if (!ok) return;
+      const next = doc.columns.indexOf(c);
       selCol = null;
       change(() => {
         doc.columns = doc.columns.filter(o => o.id !== c.id);
@@ -3875,6 +3921,7 @@ const App = (() => {
         for (const r of doc.runs) for (const row of r.rows) { delete row.v[c.id]; if (row.s) delete row.s[c.id]; }
         for (const g of doc.graphs) { if (g.x === c.id) { g.x = null; g.hand = null; g.view = null; } if (g.y === c.id) { g.y = null; g.hand = null; g.view = null; } }
       });
+      $(`th.col-h[data-col="${doc.columns[Math.min(next, doc.columns.length - 1)].id}"]`).focus();
     }
   }
 
@@ -4032,13 +4079,13 @@ const App = (() => {
     if (dirty && hasWork() && !(await confirmBox('Open this file in place of the current data? Changes you have not saved will be lost.', 'Open'))) return;
     const text = await file.text(), base = file.name.replace(/\.[^.]+$/, '');
     try {
-      let d;
-      const csv = async () => { const kind = await commaFor(Files.splitRows(text)), made = Files.fromCSV(text, base, kind); if (kind) made.comma = kind; return made; };
+      let d, lost = '';
+      const csv = async () => { const kind = await commaFor(Files.splitRows(text)), made = Files.fromCSV(text, base, kind); if (kind) made.comma = kind; lost = Files.unreadCSV(text); return made; };
       if (/\.(csv|tsv|txt)$/i.test(file.name)) d = await csv();
       else { try { d = Files.fromJSON(text); } catch (e) { const looksJSON = /\.(mvplot|json)$/i.test(file.name) || /^\s*[{[]/.test(text); if (!looksJSON && /[,\t]/.test(text.split('\n')[0])) d = await csv(); else throw e; } }
       if (!d.title || d.title === 'Untitled') d.title = base;
       load(d, file.name, null);
-      toast(`Opened ${file.name}.`);
+      toast(`Opened ${file.name}.${lost}`, !!lost, lost ? 9000 : undefined);
     } catch (e) { toast(e.message, true); }
   }
 
@@ -4076,7 +4123,7 @@ const App = (() => {
     const T2 = Model.newColumn('T²', 's²', { kind: 'calc', formula: 'T^2', unc: { kind: 'auto', val: 0, col: null } });
     d.columns = [L, T, T2]; d.title = 'Pendulum example';
     const run = d.runs[0]; run.note = 'Pendulum: length and period (mean of 3 trials)';
-    [['0.200', '0.901'], ['0.300', '1.093'], ['0.400', '1.274'], ['0.500', '1.416'], ['0.600', '1.560'], ['0.700', '1.674']].forEach(([l, t]) => { const row = { v: {}, s: {}, off: false }; Model.setCell(row, L.id, l); Model.setCell(row, T.id, t); run.rows.push(row); });
+    [['0.200', '0.90'], ['0.300', '1.09'], ['0.400', '1.27'], ['0.500', '1.42'], ['0.600', '1.56'], ['0.700', '1.67']].forEach(([l, t]) => { const row = { v: {}, s: {}, off: false }; Model.setCell(row, L.id, l); Model.setCell(row, T.id, t); run.rows.push(row); });
     d.graphs = [0, 1, 2, 3].map(() => Model.newGraph(L.id, T2.id));
     d.graphs[0].quantity = { name: 'g', expr: '4π²/m', unit: 'm s⁻²', known: '9.81' };
     return Model.normalise(d);
@@ -4132,12 +4179,13 @@ const App = (() => {
         case 'run-delete': {
           const run = doc.runs[runIdx];
           if ((run.rows.length || run.note) && !(await confirmBox(`Delete ${run.name} and its data?`, 'Delete Run'))) return;
-          return change(() => {
+          change(() => {
             doc.runs.splice(runIdx, 1);
             if (!doc.runs.length) doc.runs.push(Model.newRun(0));
             runIdx = Math.max(0, Math.min(runIdx, doc.runs.length - 1));
             doc.graphs.forEach(g => { if (g.fitRun === run.id) g.fitRun = null; });
           });
+          return $('.run-tab.on').focus();
         }
         case 'btn-undo': return undo();
         case 'btn-redo': return redo();
@@ -4178,7 +4226,8 @@ const App = (() => {
 
     // a slider redraws the graph as it moves, and becomes one step for Undo when it is let go
     document.addEventListener('input', (ev) => {
-      const t = ev.target; if (!t.classList.contains('m-slide')) return;
+      const t = ev.target; if (t.closest('#view-video')) VideoLab.typing(t);
+      if (!t.classList.contains('m-slide')) return;
       if (!sliding) sliding = JSON.stringify(doc);
       doc.graphs[+t.closest('.model').dataset.g].curve.hand.p[+t.dataset.k] = +(+t.value).toPrecision(4);
       renderGraphs();
@@ -4257,7 +4306,7 @@ const App = (() => {
       if (mod && ev.key.toLowerCase() === 's') { ev.preventDefault(); if (t.classList && t.classList.contains('cell')) cellCommit(t); else if (t.matches && t.matches('input:not([type=checkbox]), textarea') && t.value !== t.defaultValue) t.blur(); return save(); }
       if (mod && ev.key.toLowerCase() === 'o') { ev.preventDefault(); return $('#file-in').click(); }
       // undo works from inside a field unless it holds text that has not been committed yet
-      const typing = t.matches && t.matches('input, select, textarea') && !(t.matches('input:not([type=checkbox]), textarea') && t.value === t.defaultValue);
+      const typing = t.matches && t.matches('input:not([type=checkbox]):not([type=range]), textarea') && t.value !== t.defaultValue; // lists, ticks and sliders have no undo of their own
       if (mod && !typing && ev.key.toLowerCase() === 'z') { ev.preventDefault(); return ev.shiftKey ? redo() : undo(); }
       if (mod && !typing && ev.key.toLowerCase() === 'y') { ev.preventDefault(); return redo(); }
       if (t.classList && t.classList.contains('cell')) {
@@ -4284,8 +4333,10 @@ const App = (() => {
     const gArea = $('#graphs');
     gArea.addEventListener('pointermove', pointTip); gArea.addEventListener('pointerleave', hideTip); window.addEventListener('scroll', hideTip, true);
     gArea.addEventListener('pointerdown', graphDown);
+    gArea.addEventListener('touchmove', (ev) => { if (drag && drag.kind !== 'range') ev.preventDefault(); }, { passive: false }); // moving a line or the equation box doesn't scroll the page
     window.addEventListener('pointermove', graphMove);
     window.addEventListener('pointerup', graphUp);
+    window.addEventListener('pointercancel', (ev) => { if (drag && drag.kind === 'range') { drag = null; renderGraphs(); } else graphUp(ev); }); // the page started to scroll: that is not a selection
 
     // drop a file anywhere to open it
     window.addEventListener('dragover', (ev) => { if (ev.dataTransfer && [...ev.dataTransfer.types].includes('Files')) ev.preventDefault(); });
