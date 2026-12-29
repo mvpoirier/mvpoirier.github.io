@@ -24,14 +24,14 @@ Unsure how to begin writing a specific equation in LaTeX, or need a head start? 
   
 Here's an example I made using the ChatGPT code generated with the popular online LaTeX editor [Overleaf](https://www.overleaf.com/project):
 
-<iframe loading="lazy" title="Google Drive file" src="https://drive.google.com/file/d/12X0Y7cuawFceaNP-BkE5EVV53xjChXgI/preview" frameBorder="0" width="100%" height="100%" style="min-height:400px"></iframe>
-*Source code can be found [here](https://www.overleaf.com/read/xkhpyjdpctws)*
+<iframe loading="lazy" title="Example LaTeX document made with ChatGPT and Overleaf" src="https://drive.google.com/file/d/12X0Y7cuawFceaNP-BkE5EVV53xjChXgI/preview" frameBorder="0" width="100%" height="100%" style="min-height:400px"></iframe>
+*[Source code can be found here (Overleaf)](https://www.overleaf.com/read/xkhpyjdpctws)*
 
 ## 2. Generating LaTeX Equations and Graphs with Mathcha
 Using the online editor [Mathcha](https://www.mathcha.io) each equation, graph, or diagram can be easily exported as a transparent SVG or PNG file, or into LaTeX source code, which can then be copy/pasted into presentations, documents, websites, or other editors:
 
 <iframe loading="lazy" title="Mathcha example" frameBorder="0" width="100%" height="100%" style="min-height:400px" src="https://www.mathcha.io/editor/nZeKei7QSeWt1d2xDviJmPMzPUdx3yZMTYvvep?embedded=true" ></iframe>
-*Source code can be found [here](https://www.mathcha.io/editor/nZeKei7QSeWt1d2xDviJmPMzPUdx3yZMTYvvep)*
+*[Source code can be found here (Mathcha)](https://www.mathcha.io/editor/nZeKei7QSeWt1d2xDviJmPMzPUdx3yZMTYvvep)*
 
 ## 3. Using MathJax with Markdown for LaTeX Code Display in Jekyll
 
