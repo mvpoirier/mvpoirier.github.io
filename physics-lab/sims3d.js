@@ -4691,7 +4691,7 @@ const CP3 = (() => {
   let ST = null, G = null, SC = null, sEl = null, themeObs = null, mq = null, key = '', where = '', shown = false, due = 0; /* key: the settings the scene was built from; where: the tab it belongs to */
   /* the sim's settings under the names used here, plus this picture's own view and the challenge */
   const own = { view: '3d', hand: false, dr: null, streak: 0, best: 0, n: 0 };
-  const sync = (st, way) => { ST = Object.assign(own, { tab: way ? 4 : st.tab, pt: st.pt, v: st.v, V: st.V, d: st.d, top: st.top, B: st.Bm, Bin: st.Bin, ang: st.ang, spt: st.spt, sv: st.sv, sV: st.sV, sB: st.sB, wm: st.wm, I: st.I, Bw: st.B, L: st.L, th: st.th, Irev: st.Irev, I1: st.I1, I2: st.I2, same: st.same, r: st.r, t: st.t }); };
+  const sync = (st, way) => { ST = Object.assign(own, { tab: way ? 4 : st.tab, pt: st.pt, p1: st.p1, v: st.v, V: st.V, d: st.d, top: st.top, B: st.Bm, Bin: st.Bin, ang: st.ang, spt: st.spt, sv: st.sv, sV: st.sV, sB: st.sB, wm: st.wm, I: st.I, Bw: st.B, L: st.L, th: st.th, Irev: st.Irev, I1: st.I1, I2: st.I2, same: st.same, r: st.r, t: st.t }); };
   const keyOf = () => JSON.stringify([ST.tab, ...(ST.tab === 4 ? [ST.dr] : ST.tab === 0 ? [ST.pt, ST.v, ST.V, ST.d, ST.top] : ST.tab === 1 ? [ST.pt, ST.v, ST.B, ST.Bin, ST.ang] : ST.tab === 2 ? [ST.spt, ST.sv, ST.sV, ST.sB] : [ST.wm, ST.I, ST.Bw, ST.L, ST.th, ST.Irev, ST.I1, ST.I2, ST.same, ST.r])]);
   const X3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mul = (a, k) => a.map(x => x * k), add = (a, b) => a.map((x, i) => x + b[i]), len = (a) => Math.hypot(...a), unit = (a) => { const l = len(a) || 1; return a.map(x => x / l); };
 
@@ -4752,7 +4752,7 @@ const CP3 = (() => {
     G.floor(26, 13, fl, [5, 1], P.bench, P.benchL); G.page(26, 15.5, zp, [5, -1.25], `E${ST.d}${ST.top}${ST.V > 0}`, (g, X, Y, s) => { sheet(g, X, Y, s, P, -8, 18, -9, 6.5); pagePlates(g, X, Y, s, P, ST.d, ST.top); if (ST.V) for (let x = 1; x < 10; x += 2) pArrow(g, X(x), Y((ST.top ? 1 : -1) * (ST.d / 2 - 0.1)), X(x), Y((ST.top ? -1 : 1) * (ST.d / 2 - 0.1)), P.soft, s * 0.07); });
     plateSet(ST.d, ST.top); gun(-4.6); if (ST.V > 0) eLines(ST.d, ST.top);
     G.box(0.3, 12, 7, G.mat(S3D.dark() ? '#22485a' : '#b9dfe4', { transparent: true, opacity: 0.55, roughness: 0.15 }), [16.2, 0, 0], false);
-    G.label(ST.top ? `+${ST.V} V` : '0 V', 'pos' + (ST.top ? '' : ' neg')).at(10.9, ST.d / 2 + 0.25, 3); G.label(ST.top ? '0 V' : `+${ST.V} V`, ST.top ? 'neg' : 'pos').at(10.9, -ST.d / 2 - 0.25, 3); if (ST.V > 0) G.label('E', 'e').at(-0.7, ST.d / 4, 2.2);
+    G.label(ST.top && ST.V ? `+${ST.V} V` : '0 V', 'pos' + (ST.top ? '' : ' neg')).at(10.9, ST.d / 2 + 0.25, 3); G.label(ST.top || !ST.V ? '0 V' : `+${ST.V} V`, ST.top ? 'neg' : 'pos').at(10.9, -ST.d / 2 - 0.25, 3); if (ST.V > 0) G.label('E', 'e').at(-0.7, ST.d / 4, 2.2);
     const pts = R.pts, tr = trail(pts, 0.11, zp), p = particle(z, 0.42), v = vec(kv(), 0.1, 'v', 'vel'), F = vec(kf(), 0.12, 'F', 'force');
     const spot = G.sprite(64, (g, n) => { const q = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); q.addColorStop(0, '#fff'); q.addColorStop(0.3, P.path); q.addColorStop(1, P.path + '00'); g.fillStyle = q; g.fillRect(0, 0, n, n); }, 2); spot.position.set(16, pts[pts.length - 1][1], 0); spot.visible = false;
     const dur = 3 * Math.max(0.5, Math.min(2, 15 / ST.v));
@@ -4771,7 +4771,7 @@ const CP3 = (() => {
     const ringAt = G.ring(1.2, 0.13, G.mat('#8b97ab', { metalness: 0.7, roughness: 0.3 })); ringAt.position.set(...pts[0]); ringAt.quaternion.setFromUnitVectors(new G.T.Vector3(0, 0, 1), new G.T.Vector3(H.sn, 0, H.b * H.cs).normalize());
     return { draw: (t) => { const real = t * slow, all = H.dur, hold = 0.9 * slow, tt = H.closed ? real : real % (all + hold), i = H.closed ? Math.floor(((tt % all) / all) * n) : Math.min(n, Math.floor(tt / all * n)), q = pts[i];
       tr.upto(H.closed && tt > all ? n : i); p.set(q); const u = H.closed ? [Math.cos(tt / H.T * 2 * Math.PI), H.up * Math.sin(tt / H.T * 2 * Math.PI), 0] : unit(add(pts[Math.min(n, i + 1)], mul(pts[Math.max(0, i - 1)], -1))), inside = i < H.nIn - 1 || H.closed; v.set(q, u, 5);
-      if (inside && H.F > 0) { const f = unit(mul(X3(u, bd), Math.sign(H.q))), vp = unit([u[0], u[1], 0]); F.set(q, f, 1.5 + 3.4 * H.sn); Bv.set(q, bd, 4.4); if (ST.hand) hd.put(q, vp, bd, f, 0.75); else hd.hide(); } else { F.hide(); if (inside) Bv.set(q, bd, 4.4); else Bv.hide(); hd.hide(); } } };
+      if (inside && H.F > 0 && !(t === 0 && ST.p1 === null)) { const f = unit(mul(X3(u, bd), Math.sign(H.q))), vp = unit([u[0], u[1], 0]); F.set(q, f, 1.5 + 3.4 * H.sn); Bv.set(q, bd, 4.4); if (ST.hand) hd.put(q, vp, bd, f, 0.75); else hd.hide(); } else { F.hide(); if (inside) Bv.set(q, bd, 4.4); else Bv.hide(); hd.hide(); } } };
   }
 
   function sceneS() {
@@ -4781,7 +4781,7 @@ const CP3 = (() => {
     plateSet(4, true); gun(-4.6); const at = []; gx.forEach(x => gy.forEach(y => at.push([x, y, 0]))); if (ST.sB > 0) G.field(at, [0, 0, -1], 8.6, P.b, 0.24, { op: 0.85 });
     if (ST.sV > 0) G.field([[2, 0, 2.6], [4, 0, 2.6], [6, 0, 2.6], [8, 0, 2.6]], [0, -1, 0], 3.8, P.e, 0.17, { plain: true, op: 0.8 });
     const m = G.mat(S3D.dark() ? '#4a5872' : '#55617a', { roughness: 0.5, metalness: 0.2 }); G.box(0.3, 3.8, 6, m, [13, 2.1, 0]); G.box(0.3, 3.8, 6, m, [13, -2.1, 0]);
-    G.label(`+${ST.sV} V`, 'pos').at(-1.5, 2.2, 0); G.label('0 V', 'neg').at(-1.1, -2.2, 0); G.label('B', 'b').at(-0.3, 1, 4.4); G.label('slit', 'ink').at(13, 4.9, 0); if (ST.sV > 0) G.label('E', 'e').at(10.8, 1, 2.6);
+    G.label(ST.sV ? `+${ST.sV} V` : '0 V', 'pos').at(-1.5, 2.2, 0); G.label('0 V', 'neg').at(-1.1, -2.2, 0); G.label('B', 'b').at(-0.3, 1, 4.4); G.label('slit', 'ink').at(13, 4.9, 0); if (ST.sV > 0) G.label('E', 'e').at(10.8, 1, 2.6);
     const pts = R.pts, tr = trail(pts, 0.1, zp), p = particle(z, 0.4), v = vec(kv(), 0.09, 'v', 'vel'), fe = vec(kf(), 0.11, 'qE', 'force'), fb = vec(kf(), 0.11, 'qvB', 'force'), hd = handOn(0.42), n = pts.length - 1, D = 3.4 * Math.max(0.55, Math.min(2.2, 10 / ST.sv)) * Math.max(0.3, n * R.h / (0.23 / R.v));
     return { pass: R.pass, draw: (t) => { const f = Math.min(1, (t % (D + 0.9)) / D), i = Math.floor(f * n), q = pts[i], end = i >= n; tr.upto(i); p.set(q); const u = unit(add(pts[Math.min(n, i + 1)], mul(pts[Math.max(0, i - 1)], -1))); if (end && !R.pass) v.hide(); else v.set(q, u, 2.4);
       const ins = q[0] > 0 && q[0] < 10 && !(R.hit && end); if (ins) { const fB = mul(X3(u, [0, 0, -1]), Math.sign(z)), k = Math.min(2, R.fB / Math.max(R.fE, 1e-30)); if (R.fE > 0) fe.set(q, [0, -Math.sign(z), 0], 1.25); else fe.hide(); fb.set(q, fB, 1.25 * (R.fE > 0 ? k : 1)); if (ST.hand && R.fB > 0) hd.put(add(q, [0, 0, 4]), u, [0, 0, -1], unit(fB), 0.4); else hd.hide(); } else { fe.hide(); fb.hide(); hd.hide(); } } };
