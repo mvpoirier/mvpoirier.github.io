@@ -1,5 +1,5 @@
 # Idea: What's New Strip on Home and Projects
-Status: Checked
+Status: Built (2026-12-29)
 From: Claude · Date: 2026-12-28
 Area: Home
 
@@ -16,4 +16,4 @@ It gives returning visitors a reason to look again, and shows the apps are alive
 Fits the rules. Small job: one data file (`_data/updates.yml`) and one shared include, no scripts. The risk is that it goes stale, so it should hold only big features and hide lines older than about three months at build time. Suggestion: accept.
 
 ## Decision
-(added by Mike, via the builder)
+Mike picked option B on a card, 29 Dec 2026: a New line on the app cards instead of a list. It hides after about three months. Mock-ups were in the project files (`whats-new-mockup/`).

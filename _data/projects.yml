@@ -1,4 +1,6 @@
 # The apps on the home page (Current Projects) and on /projects/, in this order.
+# new and new_since (optional): one line about a big new feature on the home page card. It hides itself
+# at the first site build more than 92 days after new_since.
 # short: the one line on the home page. who, about and features: the Projects page card.
 
 - name: "MVPhysics Lab"
@@ -7,6 +9,8 @@
   link: "/physics-lab/"
   icon: "/images/icons/mvphysics-lab.png"
   short: "Revision for IB DP Physics, SL and HL"
+  new: "The first virtual practical, on pendulums"
+  new_since: 2026-12-27
   who: "IB DP Physics · SL and HL"
   about: "A revision site for the DP Physics course (first exams 2025). Practice questions are generated fresh each time, so there is always a new one to try."
   features:
@@ -37,6 +41,8 @@
   link: "/mvplot/"
   icon: "/images/icons/mvplot.svg"
   short: "Graphs and data analysis for IB Physics"
+  new: "Analyse motion from your own video"
+  new_since: 2026-12-28
   who: "IB Physics · Graphs and data analysis"
   about: "A free graphing and analysis app for IB Physics labs and IAs. Your data stays on your computer."
   features:
@@ -52,6 +58,8 @@
   link: "/mvplanner/"
   icon: "/images/icons/mvplanner.png"
   short: "A ring-binder lesson planner for teachers"
+  new: "A list of the lessons you still need to plan"
+  new_since: 2026-12-29
   who: "Lesson planning"
   about: "A lesson planner that looks and feels like a ring binder, built around rotating school timetables."
   features:

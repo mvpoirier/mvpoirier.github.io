@@ -1,5 +1,5 @@
 # Idea: Start With Your Course on the Physics Hub
-Status: Checked
+Status: Built (2026-12-29)
 From: Claude · Date: 2026-12-28
 Area: Physics pages
 
@@ -16,4 +16,4 @@ Students reach the right app in one tap, and teachers still find the full list.
 Fits the rules. Small to medium job: the hub layout, its data file and some CSS. It changes the look of a main page, so do a mock-up first. Suggestion: accept, starting with a mock-up.
 
 ## Decision
-(added by Mike, via the builder)
+Mike picked option B on a card, 29 Dec 2026: one strip of quick links for each course. Mock-ups were in the project files (`physics-hub-mockup/`).

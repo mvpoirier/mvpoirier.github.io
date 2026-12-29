@@ -14,11 +14,26 @@ layout: mvp
     {%- for section in site.data.hubs[page.hub] %}
     <section class="hub">
       <h2>{% include icon.html name=section.icon %}{{ section.title | escape }}{% if section.flag %}<span class="flag">{{ section.flag | escape }}</span>{% endif %}</h2>
+      {%- if section.courses %}
+      <div class="quick">
+        {%- for course in section.courses %}
+        <div class="line">
+          <h3 id="course-{{ forloop.index }}">{{ course.name | escape }}</h3>
+          <ul aria-labelledby="course-{{ forloop.index }}">
+            {%- for l in course.links %}
+            <li><a href="{{ l.link | escape }}">{% if l.image %}<img src="{{ l.image }}" alt="" width="28" height="28">{% else %}<span class="dot">{% include icon.html name=l.icon %}</span>{% endif %}{{ l.title | escape }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+      {%- else %}
       <div class="cards">
         {%- for card in section.cards %}
         <a class="card{% if card.icon == 'folder' %} folder{% endif %}" href="{{ card.link | escape }}"><span class="badge">{% if card.icon %}{% include icon.html name=card.icon %}{% else %}{{ card.badge | escape }}{% endif %}</span><span class="txt"><span class="t">{{ card.title | escape }}</span><span class="s">{{ card.note | escape }}</span></span><span class="go" aria-hidden="true">{% if card.link contains "://" %}↗{% else %}→{% endif %}</span></a>
         {%- endfor %}
       </div>
+      {%- endif %}
     </section>
     {%- endfor %}
 {{ content }}

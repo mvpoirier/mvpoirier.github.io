@@ -2,28 +2,38 @@
 # Each section: title, icon (a name from _includes/icon.html), optional flag, and cards.
 # Each card: title, note (the small grey line), link, and either icon (a name) or badge (1 to 3 letters).
 
+# A section can have courses instead of cards: a strip of quick links, one line per course.
+# Each link: title, link, and either image (an app icon) or icon (a name).
+
+- title: "Start With Your Course"
+  icon: cap
+  courses:
+    - name: "DP Physics"
+      links:
+        - title: "MVPhysics Lab"
+          link: "/physics-lab/"
+          image: "/images/icons/mvphysics-lab.png"
+        - title: "MVPlot"
+          link: "/mvplot/"
+          image: "/images/icons/mvplot.svg"
+        - title: "DP Physics Archive"
+          link: "/physics_dp/"
+          icon: book
+    - name: "MYP Science"
+      links:
+        - title: "MYP Science Lab"
+          link: "/science-lab/"
+          image: "/images/icons/science-lab.svg"
+        - title: "MYP Physics Archive"
+          link: "/physics_myp/"
+          icon: book
+
 - title: "My Resources"
   icon: star
   cards:
-    - title: "DP Physics Archive"
-      note: "Notes, SSP and labs, FE2025 and FE2016"
-      link: "/physics_dp/"
-      icon: book
-    - title: "MYP Physics Archive"
-      note: "Years 4 and 5 notes and labs"
-      link: "/physics_myp/"
-      icon: cap
     - title: "Sims & Sketches"
       note: "Simulations and question generators"
       link: "/sims-sketches/"
-      icon: wave
-    - title: "MVPhysics Lab"
-      note: "Revision for DP Physics"
-      link: "/physics-lab/"
-      icon: atom
-    - title: "MVPlot"
-      note: "Graphs and data analysis for IB labs"
-      link: "/mvplot/"
       icon: wave
     - title: "DP Command Terms"
       note: "Quizlet flashcards"
