@@ -332,6 +332,14 @@ main.video { display: block; }
 @media (max-width: 1100px) { .v-start, .v-lab { flex-direction: column; align-items: stretch; } .v-own, .v-side { width: auto; } }
 @media (max-width: 700px) { .v-head, .v-trans { padding-left: 8px; padding-right: 8px; } .v-hold { padding: 0 8px; } #v-loupe { width: 96px; height: 96px; } .tab { padding: 8px 10px; } }
 
+/* Draw Prediction */
+.pred-picks { flex-basis: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 128px)); gap: 8px; margin-top: 4px; }
+.toolbar .pred-pick { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; font-size: 12px; line-height: 1.25; color: var(--muted); }
+.pred-pick svg { max-width: 100%; } .pred-pick span { color: var(--ink); min-height: 2.5em; display: flex; align-items: center; text-align: center; }
+.toolbar .pred-pick.on { border-color: var(--blue); background: var(--blue-xl); color: var(--blue); box-shadow: 0 0 0 1px var(--blue); } .pred-pick.on span { color: var(--blue-d); font-weight: 600; }
+.pred-card { line-height: 1.5; }
+@media (max-width: 700px) { .pred-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 </style>
 <style id="svg-fonts" media="not all">
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -393,7 +401,7 @@ main.video { display: block; }
     </div>
     <div class="gtabs">
       <div role="tablist" aria-label="Graph tools">
-        <button class="gtab" role="tab" id="gtab-fit" data-tab="fit" aria-controls="tools-fit">Fit</button><button class="gtab" role="tab" id="gtab-curve" data-tab="curve" aria-controls="tools-curve">Curve</button><button class="gtab" role="tab" id="gtab-measure" data-tab="measure" aria-controls="tools-measure">Measure</button><button class="gtab" role="tab" id="gtab-points" data-tab="points" aria-controls="tools-points">Points</button><button class="gtab" role="tab" id="gtab-view" data-tab="view" aria-controls="tools-view">View</button>
+        <button class="gtab" role="tab" id="gtab-fit" data-tab="fit" aria-controls="tools-fit">Fit</button><button class="gtab" role="tab" id="gtab-curve" data-tab="curve" aria-controls="tools-curve">Curve</button><button class="gtab" role="tab" id="gtab-measure" data-tab="measure" aria-controls="tools-measure">Measure</button><button class="gtab" role="tab" id="gtab-predict" data-tab="predict" aria-controls="tools-predict">Predict</button><button class="gtab" role="tab" id="gtab-points" data-tab="points" aria-controls="tools-points">Points</button><button class="gtab" role="tab" id="gtab-view" data-tab="view" aria-controls="tools-view">View</button>
       </div>
       <button id="straighten-btn" class="accent" title="Re-plot a curve seven ways to find a straight-line graph" aria-controls="straighten" aria-expanded="false">Straighten Graph…</button>
     </div>
@@ -422,6 +430,12 @@ main.video { display: block; }
       <button class="tool-btn" data-tool="tan" title="The gradient of the graph at one place">Tangent</button>
       <select class="fit-run" id="fit-run-m" aria-label="Run to measure"></select>
       <span class="muted small" id="measure-hint"></span>
+    </div>
+    <div class="toolbar" role="tabpanel" id="tools-predict" aria-labelledby="gtab-predict" hidden>
+      <span class="lbl" id="pred-lbl">I expect:</span>
+      <button id="pred-hide">Hide My Data</button>
+      <span class="muted small" id="pred-hint"></span>
+      <div id="pred-picks" class="pred-picks" role="group" aria-labelledby="pred-lbl"></div>
     </div>
     <div class="toolbar" role="tabpanel" id="tools-points" aria-labelledby="gtab-points" hidden>
       <button id="strike">Strike Out Points</button>
@@ -487,7 +501,7 @@ main.video { display: block; }
   <div id="report"></div>
 </main>
 
-<footer class="foot">MVPlot Beta 1.7 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
+<footer class="foot">MVPlot Beta 1.8 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
 
 <aside id="straighten" class="st-panel" hidden aria-labelledby="st-h" role="dialog">
   <div class="st-head"><h2 id="st-h">Straighten the Graph</h2><span class="grow"></span><button id="st-close" class="sm">Close</button></div>
@@ -515,11 +529,12 @@ main.video { display: block; }
     <li><b>Lines:</b> LOBF is the line of best fit. Max and Min are the steepest and shallowest lines that still pass through the error bars; the uncertainty in the gradient comes from them.</li>
     <li><b>Curve:</b> choose an equation or type your own, such as <code>A*exp(-t/tau)+C</code>. MVPlot finds the letters, each with its standard error. Try <b>Model by Hand</b> first, then compare. <b>Residuals</b> show how far each point is from the line or curve.</li>
     <li><b>Measure:</b> statistics, the area under the graph, and the gradient of a tangent, for the whole run or the part you select. The tangent can be <b>Automatic</b>, or drawn <b>By Hand</b>: drag it until it touches the curve, then drag the steepest (Max) and shallowest (Min) ones you could still accept.</li>
+    <li><b>Predict:</b> pick the shape you expect before you look at your data. The points stay hidden until you press <b>Show My Data</b>, then you compare. Pick the same shape again to take your prediction away.</li>
     <li><b>Video:</b> open a video of a moving object, set the scale and origin, and click the object in each frame. MVPlot sends t, x and y to a new run. The example videos are drawn by MVPlot and have known answers.</li>
     <li><b>Report:</b> your tables, your graphs and the equations of their lines, each with a <b>Copy</b> button for Word or Google Docs. Tick which lines to show and write your own captions there.</li>
     <li><b>Saving:</b> Save makes an <code>.mvplot</code> file you can open again. Your work is also kept in this browser in case the tab closes. On a shared computer, choose New, then Blank when you finish, to clear your work from this browser.</li>
   </ul>
-  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.7.</p>
+  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.8.</p>
   <div class="btn-row end"><button id="about-close" class="primary">Close</button></div>
 </div></div>
 
@@ -1103,8 +1118,8 @@ const Model = (() => {
   // a curve fit: fn is its place in Curve.LIST; hand holds the sliders of Model by Hand; from is where the student asked the fit to start
   const newCurve = () => ({ fn: '', expr: '', hand: null, from: null, quantity: { name: '', expr: '', unit: '', known: '' } });
   function newGraph(x, y) {
-    return { id: uid(), x: x || null, y: y || null, fit: 'auto', eq: 'labels', eqPos: null, hand: null, show: { best: true, max: true, min: true, curve: true, model: true }, handLine: 'best', fitRun: null, range: null, view: null, origin: true, quantity: { name: '', expr: '', unit: '', known: '' },
-      curve: newCurve(), tools: { stats: false, area: false, tan: false, x: null, hand: false, line: 'best', lines: null }, resid: false };
+    return { id: uid(), x: x || null, y: y || null, fit: 'auto', eq: 'labels', eqPos: null, hand: null, show: { best: true, max: true, min: true, curve: true, model: true, predict: true }, handLine: 'best', fitRun: null, range: null, view: null, origin: true, quantity: { name: '', expr: '', unit: '', known: '' },
+      curve: newCurve(), tools: { stats: false, area: false, tan: false, x: null, hand: false, line: 'best', lines: null }, resid: false, predict: { shape: '', hide: false } };
   }
   function newDoc() {
     const x = newColumn('x', ''), y = newColumn('y', '');
@@ -1139,7 +1154,7 @@ const Model = (() => {
       from: nums(o.from) ? o.from : null, quantity: Object.fromEntries(['name', 'expr', 'unit', 'known'].map(k => [k, text(q[k], '')])) };
   }
   // settings with a few allowed values: anything else goes back to the usual one
-  const SHOWN = ['best', 'max', 'min', 'curve', 'model'], EQ_MODES = ['hidden', 'labels', 'graph', 'caption'];
+  const SHOWN = ['best', 'max', 'min', 'curve', 'model', 'predict'], EQ_MODES = ['hidden', 'labels', 'graph', 'caption'];
   const oneOf = (list, x, other) => list.includes(x) ? x : other;
   const dpOk = (x) => (typeof x === 'number' || (typeof x === 'string' && x.trim() !== '')) && isFinite(x) ? Math.max(0, Math.min(12, Math.round(+x))) : null;
   function tidyGraph(g) {
@@ -1149,6 +1164,8 @@ const Model = (() => {
     g.quantity = Object.fromEntries(['name', 'expr', 'unit', 'known'].map(k => [k, text(g.quantity[k], '')]));
     const t = g.tools && typeof g.tools === 'object' ? g.tools : {};
     g.curve = tidyCurve(g.curve); g.tools = { stats: !!t.stats, area: !!t.area, tan: !!t.tan, x: typeof t.x === 'number' && isFinite(t.x) ? t.x : null, hand: !!t.hand, line: tanLinesOk(t.lines) ? oneOf(['best', 'max', 'min'], t.line, 'best') : 'best', lines: tanLinesOk(t.lines) }; g.resid = !!g.resid;
+    const pr = g.predict && typeof g.predict === 'object' ? g.predict : {}, shape = oneOf(Predict.SHAPES.map(s => s.k), pr.shape, '');
+    g.predict = { shape, hide: !!shape && !!pr.hide };
     const range = Array.isArray(g.range) && g.range.length === 2 && g.range.every(x => typeof x === 'number' && isFinite(x)) ? g.range : null;
     return Object.assign(g, { id: safeId(g.id) || uid(), x: safeId(g.x), y: safeId(g.y), fitRun: safeId(g.fitRun), fit: ['none', 'auto', 'hand'].includes(g.fit) || (g.fit === 'curve' && Curve.LIST.some(o => o.k === g.curve.fn)) ? g.fit : 'auto', range, view: viewOk(g.view), hand: handOk(g.hand) });
   }
@@ -1160,7 +1177,7 @@ const Model = (() => {
     doc.runs = objs(d.runs).map((r, i) => Object.assign(newRun(i), r, { rows: objs(r.rows).map(row => ({ v: Object.assign({}, objs([row.v])[0] || {}), s: Object.assign({}, objs([row.s])[0] || {}), off: !!row.off })) }));
     if (!doc.runs.length) doc.runs = [newRun(0)];
     doc.graphs = (objs(d.graphs).length ? objs(d.graphs) : [newGraph(doc.columns[0] && doc.columns[0].id, doc.columns[1] && doc.columns[1].id)])
-      .map(g => Object.assign(newGraph(), g, { quantity: Object.assign({ name: '', expr: '', unit: '', known: '' }, objs([g.quantity])[0] || {}), show: Object.assign({ best: true, max: true, min: true, curve: true, model: true }, objs([g.show])[0] || {}), handLine: ['best', 'max', 'min'].includes(g.handLine) ? g.handLine : 'best', eq: ['hidden', 'labels', 'graph', 'caption'].includes(g.eq) ? g.eq : 'labels', eqPos: g.eqPos && isFinite(g.eqPos.fx) && isFinite(g.eqPos.fy) ? { fx: +g.eqPos.fx, fy: +g.eqPos.fy } : null }));
+      .map(g => Object.assign(newGraph(), g, { quantity: Object.assign({ name: '', expr: '', unit: '', known: '' }, objs([g.quantity])[0] || {}), show: Object.assign({ best: true, max: true, min: true, curve: true, model: true, predict: true }, objs([g.show])[0] || {}), handLine: ['best', 'max', 'min'].includes(g.handLine) ? g.handLine : 'best', eq: ['hidden', 'labels', 'graph', 'caption'].includes(g.eq) ? g.eq : 'labels', eqPos: g.eqPos && isFinite(g.eqPos.fx) && isFinite(g.eqPos.fy) ? { fx: +g.eqPos.fx, fy: +g.eqPos.fy } : null }));
     doc.columns.forEach(tidyColumn); doc.runs.forEach(tidyRun); doc.graphs.forEach(tidyGraph);
     doc.title = text(doc.title, 'Untitled'); doc.angle = doc.angle === 'rad' ? 'rad' : 'deg'; doc.comma = ['decimal', 'thousands'].includes(doc.comma) ? doc.comma : null;
     // captions the student has typed on the Report page, by piece
@@ -1774,6 +1791,7 @@ const LINE = Object.fromEntries(LINES.map(l => [l.k, l]));
 const CURVES = [{ k: 'curve', name: 'Curve', color: '#C2410C', dash: '', width: 2.5 }, { k: 'model', name: 'By Hand', color: '#17202B', dash: '6 5', width: 2 }];
 
 const Graph = (() => {
+  const PRED = '#8A94A3'; // grey and wide, so a prediction never looks like a fit
   const SIZES = { 1: [760, 440], 2: [760, 300], 4: [400, 300] };
   const M = { l: 66, r: 16, t: 14, b: 46 };
 
@@ -1787,7 +1805,7 @@ const Graph = (() => {
     if (!all.length) return withSteps(0, 1, 0, 1, true);
     let x0 = Math.min(...all.map(p => p.X - p.eX)), x1 = Math.max(...all.map(p => p.X + p.eX));
     let y0 = Math.min(...all.map(p => p.Y - p.eY)), y1 = Math.max(...all.map(p => p.Y + p.eY));
-    if (g.origin) { x0 = Math.min(0, x0); x1 = Math.max(0, x1); y0 = Math.min(0, y0); y1 = Math.max(0, y1); }
+    if (g.origin || (g.predict && g.predict.shape === 'origin' && Predict.drawn(g))) { x0 = Math.min(0, x0); x1 = Math.max(0, x1); y0 = Math.min(0, y0); y1 = Math.max(0, y1); }
     return withSteps(x0, x1, y0, y1, true);
   }
   function withSteps(x0, x1, y0, y1, round) {
@@ -1809,6 +1827,9 @@ const Graph = (() => {
     const xc = Model.col(doc, g.x), yc = Model.col(doc, g.y);
     const series = xc && yc ? doc.runs.map(run => ({ run, P: Model.points(doc, C, run, g.x, g.y) })) : [];
     const all = series.flatMap(s => s.P);
+    const pred = xc && yc && Predict.drawn(g) ? Predict.line(g, all) : null;
+    // while the student predicts, nothing drawn or worked out from the data is given to the page
+    if (Predict.hides(g)) return { angle: doc.angle, xc, yc, series: [], all: [], fitRun: null, FP: [], A: null, L: null, msg: '', curve: null, fn: null, S: scale(all, g), area: null, tan: null, pred, hidden: true };
     let fitRun = series.find(s => s.run.id === g.fitRun && s.P.length) || series.find(s => s.P.filter(p => !p.off).length >= 2);
     const inRange = (p) => !g.range || (p.X >= Math.min(...g.range) && p.X <= Math.max(...g.range));
     const FP = fitRun ? fitRun.P.filter(p => !p.off && inRange(p)) : [];
@@ -1824,7 +1845,7 @@ const Graph = (() => {
       }
     }
     if (L && L.best) { const l = Fit.lineOf(L.best); fn = (x) => l.m * x + l.c; }
-    const an = { angle: doc.angle, xc, yc, series, all, fitRun, FP, A, L, msg, curve, fn, S: scale(all, g), area: null, tan: null }, T = g.tools;
+    const an = { angle: doc.angle, xc, yc, series, all, fitRun, FP, A, L, msg, curve, fn, S: scale(all, g), area: null, tan: null, pred }, T = g.tools;
     if (T.area) { an.area = Measure.area(FP); if (an.area && fn) { const v = Curve.area(fn, an.area.x0, an.area.x1); if (isFinite(v)) an.area.fitted = v; } }
     if (T.tan && T.x !== null && FP.length) an.tan = T.hand ? handTangent(an, T) : tangentAt(an, T.x);
     return an;
@@ -1921,13 +1942,14 @@ const Graph = (() => {
 
   // the graph in words, for screen readers
   function describe(an, g) {
-    const n = an.all.length; if (!n || !an.xc || !an.yc) return ', no points yet';
+    const mine = an.pred ? `. My prediction: ${an.pred.name}` : ''; if (an.hidden) return `${mine}. The data is hidden`;
+    const n = an.all.length; if (!n || !an.xc || !an.yc) return ', no points yet' + mine;
     const short = (v) => String(+v.toPrecision(4)).replace('-', '−'), xs = an.all.map(p => p.X), ys = an.all.map(p => p.Y), r = (c, a) => `${c.sym} from ${short(Math.min(...a))} to ${short(Math.max(...a))}${c.unit ? ' ' + c.unit : ''}`;
     let t = `. ${n} point${n > 1 ? 's' : ''}, ${r(an.xc, xs)}, ${r(an.yc, ys)}`;
     if (an.curve && an.curve.R && g.show.curve) t += `. Curve fit ${an.curve.def.eq}: ${Cards.params(an.curve).join(', ')}`;
     else if (!an.curve && an.L && an.L.best) { const F = Fit.facts(an.L); t += `. Line of best fit: gradient ${Cards.val(F.b.m, F.dm, 3)}, intercept ${Cards.val(F.b.c, F.dc, 3)}`; }
     if (an.tan && !an.tan.error && !(an.tan.hand && !an.tan.set.best)) t += `. Tangent${an.tan.hand ? ' drawn by hand' : ''} at ${Cards.at(an.xc, an.tan.x)}: gradient ${Cards.val(an.tan.v, an.tan.u)}`;
-    return t + (g.range ? '. Part of the graph is selected' : '');
+    return t + mine + (g.range ? '. Part of the graph is selected' : '');
   }
 
   // the SVG for graph g; o: { layout, print }
@@ -1947,7 +1969,7 @@ const Graph = (() => {
     if (S.x0 < 0 && S.x1 > 0) s += `<line x1="${X(0)}" y1="${Y(S.y0)}" x2="${X(0)}" y2="${Y(S.y1)}" stroke="${col.axis}" stroke-width="1.2"/>`;
     if (S.y0 < 0 && S.y1 > 0) s += `<line x1="${X(S.x0)}" y1="${Y(0)}" x2="${X(S.x1)}" y2="${Y(0)}" stroke="${col.axis}" stroke-width="1.2"/>`;
     s += `<rect x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}" fill="none" stroke="${col.axis}"/>`;
-    if (g.range) {
+    if (g.range && !an.hidden) {
       const a = Math.max(S.x0, Math.min(...g.range)), b = Math.min(S.x1, Math.max(...g.range));
       if (b > a) s += `<rect class="range-band" x="${X(a)}" y="${M.t}" width="${X(b) - X(a)}" height="${H - M.t - M.b}" fill="${col.band}" fill-opacity="0.07" stroke="${col.band}" stroke-opacity="0.35" stroke-dasharray="4 3"/>`;
     }
@@ -1959,6 +1981,10 @@ const Graph = (() => {
     const seg = (l, color, dash, width) => { const { m, c } = Fit.lineOf(l); return `<line x1="${X(S.x0)}" y1="${Y(m * S.x0 + c)}" x2="${X(S.x1)}" y2="${Y(m * S.x1 + c)}" stroke="${color}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`; };
     const hand = g.fit === 'hand' && !print, moving = handLine(an, g);
     const show = g.show || { best: true, max: true, min: true };
+    if (an.pred) { // the student's prediction lies under everything else
+      const x0 = Math.max(S.x0, an.pred.x0), x1 = Math.min(S.x1, an.pred.x1);
+      if (x1 > x0) s += `<path class="prediction" d="${trace(an.pred.f, { x0, x1 }, X, Y)}" fill="none" stroke="${PRED}" stroke-opacity="0.65" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
     if (an.area) { // the area is shaded under the straight lines between the points
       const Q = an.area.Q, y0 = Y(0), poly = Q.map(q => `${X(q.X).toFixed(1)},${Y(q.Y).toFixed(1)}`).join(' '), c = an.fitRun.run.color;
       s += `<polygon class="area" points="${X(Q[0].X).toFixed(1)},${y0.toFixed(1)} ${poly} ${X(Q[Q.length - 1].X).toFixed(1)},${y0.toFixed(1)}" fill="${c}" fill-opacity="0.15"/>`;
@@ -2023,7 +2049,7 @@ const Graph = (() => {
     // legend (names only, "Labels Only"), equation box ("In Graph") or equation caption ("Caption")
     const eqLines = an.curve ? drawn.map(z => z[0]) : L ? LINES.filter(ln => L[ln.k]) : [];
     const mode = g.eq || 'labels', eq = eqLines.length ? equations(an, g) : null, plotW = W - M.l - M.r;
-    const items = [];
+    const items = [], sketch = an.pred ? Array.from({ length: 12 }, (_, i) => { const x = an.pred.x0 + (an.pred.x1 - an.pred.x0) * i / 11; return { X: x, Y: an.pred.f(x) }; }) : [];
     if (mode === 'labels') for (const ln of eqLines) {
       if (print && !show[ln.k]) continue;
       const off = !show[ln.k], iw = 22 + 9 + ln.name.length * 7.5 + 8;
@@ -2034,6 +2060,10 @@ const Graph = (() => {
       const name = ln.k === 'best' ? 'Tangent' : L && L.max ? `Tangent ${ln.name}` : ln.name;
       items.push([22 + 9 + name.length * 7.5 + 8, `<line x1="0" y1="-4" x2="22" y2="-4" stroke="${ln.color}" stroke-width="2"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="28" y="0">${name}</text>`]);
     }
+    if (an.pred || (Predict.of(g) && xc && yc && !print)) { // a click hides it or brings it back, like the names of the lines
+      const iw = 22 + 9 + 13 * 7.5 + 8, off = !an.pred, name = `<line x1="2" y1="-4" x2="20" y2="-4" stroke="${PRED}" stroke-opacity="0.65" stroke-width="7" stroke-linecap="round"/><text x="28" y="0">My Prediction</text>`;
+      items.push([iw, print || an.hidden ? name : `<g class="legend-line" data-g="${gi}" data-line="predict"${off ? ' opacity="0.4"' : ''}><rect x="-4" y="-14" width="${iw - 4}" height="18" fill="transparent"/>${name}</g>`]);
+    }
     const shown = series.filter(x => x.P.length);
     if (shown.length > 1) for (const { run } of shown) items.push([24 + 7 * run.name.length, `${mark(shapeOf(run), 6, -4, 4.5, `fill="${run.color}"`)}<text x="16" y="0">${esc(run.name)}</text>`]);
     let legendBottom = M.t + 6, legendBox = null;
@@ -2042,7 +2072,7 @@ const Graph = (() => {
       let lx = 0, ly = 14, w = 0;
       for (const [iw] of items) { if (lx > 0 && lx + iw > room) { lx = 0; ly += 18; } pos.push([lx, ly]); lx += iw; w = Math.max(w, lx); }
       // top left, unless points are there (a falling graph starts in that corner): then the corner that hides the fewest
-      const bw = w + 4, bh = ly + 10, R = W - M.r - bw - 4, B = H - M.b - bh - 6, P = all.map(p => [X(p.X), Y(p.Y)]);
+      const bw = w + 4, bh = ly + 10, R = W - M.r - bw - 4, B = H - M.b - bh - 6, P = all.concat(sketch).map(p => [X(p.X), Y(p.Y)]);
       const hides = ([x, y]) => P.reduce((n, [px, py]) => n + (px > x - 5 && px < x + bw + 5 && py > y - 5 && py < y + bh + 5), 0);
       const [bx, by] = [[M.l + 4, M.t + 6], [R, M.t + 6], [M.l + 4, B], [R, B]].reduce((a, b) => hides(b) < hides(a) ? b : a);
       s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#fff" fill-opacity="0.85"/>`;
@@ -2089,12 +2119,13 @@ const Graph = (() => {
       eq.notes.forEach((t, i) => { s += `<text x="${M.l + 10}" y="${cy + 20 + rows.length * 20 + i * 15}" fill="${col.muted}" font-size="${nfs}">${esc(t)}</text>`; });
       s += '</g>';
     }
-    if (!all.length && !print) s += `<text x="${(M.l + W - M.r) / 2}" y="${(M.t + H - M.b) / 2}" text-anchor="middle" fill="${col.muted}" font-size="14">${xc && yc ? 'Type or paste data into the table to plot it.' : 'Click an axis label to choose what to plot.'}</text>`;
+    if (!all.length && !print && !an.hidden) s += `<text x="${(M.l + W - M.r) / 2}" y="${(M.t + H - M.b) / 2}" text-anchor="middle" fill="${col.muted}" font-size="14">${xc && yc ? 'Type or paste data into the table to plot it.' : 'Click an axis label to choose what to plot.'}</text>`;
     return { svg: s.replace(/@@HT@@/g, H + resH + capH) + '</svg>', X, Y, S, W, H, M, totalH: H + resH + capH };
   }
 
   // one line with the results, for the small graphs in the four-graph view (HTML)
-  function summary(an, g) {
+  function summary(an, g, gi) {
+    if (an.hidden) return Predict.hiddenNote(gi);
     const { xc, yc, L, msg } = an;
     if (g.fit === 'none') return '';
     if (an.curve && an.curve.R && !g.show.curve) return '<p class="note">The computer’s curve is hidden.</p>';
@@ -2109,7 +2140,7 @@ const Graph = (() => {
   }
 
   // every card under a graph (HTML)
-  const results = (doc, an, g) => (g.fit === 'curve' ? Cards.curve(doc, an, g) : lineCards(doc, an, g)) + Cards.measure(doc, an, g);
+  const results = (doc, an, g) => an.hidden ? Predict.hiddenNote(doc.graphs.indexOf(g)) : (g.fit === 'curve' ? Cards.curve(doc, an, g) : lineCards(doc, an, g)) + Cards.measure(doc, an, g) + Predict.card(an, g);
   // where the ± of the gradient and intercept comes from, in words
   function whyLine({ L, A, FP }, g) {
     if (A && A.noBars) return 'No error bars, so no Max and Min lines';
@@ -2285,6 +2316,50 @@ const Cards = (() => {
   }
 
   return { curve, measure, column, params, val, at };
+})();
+
+// ===== 43-predict.js =====
+// ---------- Draw Prediction: the shape a student expects, picked before the data is shown ----------
+// Only a shape: it is stretched to fill the graph, so it predicts no gradient or value, and MVPlot never marks it.
+const Predict = (() => {
+  // f gives the height (0 to 1) of the shape from the left (0) to the right (1)
+  const SHAPES = [
+    { k: 'origin', name: 'Straight, Through the Origin', f: (u) => u },
+    { k: 'line', name: 'Straight, With an Intercept', f: (u) => 0.3 + 0.65 * u },
+    { k: 'fall', name: 'Straight, Falling', f: (u) => 0.95 - 0.75 * u },
+    { k: 'steeper', name: 'Curve Getting Steeper', f: (u) => u * u },
+    { k: 'level', name: 'Curve Levelling Off', f: (u) => (1 - Math.exp(-3.5 * u)) / (1 - Math.exp(-3.5)) },
+    { k: 'decay', name: 'Curve, Falling', f: (u) => 0.05 + 0.95 * Math.exp(-3.2 * u) },
+  ];
+  const of = (g) => g.predict && SHAPES.find(s => s.k === g.predict.shape) || null;
+  const hides = (g) => !!(of(g) && g.predict.hide); // the data is out of sight until Show My Data
+  const seen = (g) => hides(g) ? Object.assign({}, g, { predict: Object.assign({}, g.predict, { hide: false }) }) : g; // the same graph with its data
+  const drawn = (g) => !!of(g) && (hides(g) || !g.show || g.show.predict !== false);
+  const clear = (g) => { const had = !!of(g); g.predict = { shape: '', hide: false }; return had; };
+
+  // the shape in the units of the graph: { k, name, x0, x1, f }
+  function line(g, all) {
+    const s = of(g); if (!s) return null;
+    const ends = (v) => { let a = Math.min(...v), b = Math.max(...v); if (!v.length) return [0, 1]; if (g.origin || s.k === 'origin') { a = Math.min(0, a); b = Math.max(0, b); } return b > a ? [a, b] : [a - 1, b + 1]; };
+    const [x0, xn] = ends(all.map(p => p.X)), x1 = all.length ? xn + (xn - x0) * 0.05 : xn; // a little past the last point, so it doesn't seem to aim at it
+    const [y0, y1] = ends(all.map(p => p.Y));
+    if (s.k !== 'origin') return { k: s.k, name: s.name, x0, x1, f: (x) => y0 + (y1 - y0) * s.f((x - x0) / (x1 - x0)) };
+    // through (0, 0) and rising, unless the graph has room only for a falling one (such as y values below zero)
+    const up = x1 * y1 + x0 * y0, down = -(x1 * y0 + x0 * y1), m = Math.max(-y0, y1) / Math.max(-x0, x1) * (down > 4 * up ? -1 : 1);
+    return { k: s.k, name: s.name, x0, x1, f: (x) => m * x };
+  }
+
+  // ---------- on the screen (HTML) ----------
+  const thumb = (s) => `<svg width="104" height="46" viewBox="0 0 104 46" aria-hidden="true"><path d="M8 3V41H99" fill="none" stroke="#8A94A3" stroke-width="1.2"/><path d="M${Array.from({ length: 25 }, (_, i) => `${(8 + 86 * i / 24).toFixed(1)} ${(41 - 35 * s.f(i / 24)).toFixed(1)}`).join('L')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const picks = (g) => SHAPES.map(s => { const on = of(g) === s; return `<button class="pred-pick${on ? ' on' : ''}" data-shape="${s.k}" aria-pressed="${on}">${thumb(s)}<span>${s.name}</span></button>`; }).join('');
+  const hint = (g) => !of(g) ? 'Pick the shape you expect. Your data hides until you show it.' : hides(g) ? 'Choose the shape you expect, then show your data.' : 'Your prediction stays on the graph and can go in the Report.';
+  // under the graph: what is hidden, or the comparison to write
+  const hiddenNote = (gi) => `<p class="note pred-note">Your data is hidden while you predict. <button class="link pred-show" data-g="${gi}">Show My Data</button></p>`;
+  function card(an, g) {
+    const s = of(g); if (!s || !an.all.length || !drawn(g)) return '';
+    return `<div class="cards"><div class="card wide pred-card"><b>Prediction and Data.</b> You chose ${s.name}. Does your data agree? Say what is the same and what is different. <span class="muted">MVPlot does not mark this: the comparison is yours to write.</span></div></div>`;
+  }
+  return { SHAPES, of, hides, seen, drawn, clear, line, picks, hint, hiddenNote, card };
 })();
 
 // ===== 45-straighten.js =====
@@ -2606,12 +2681,12 @@ const Motion = (() => {
     if (!blank) doc.runs.push(run);
     // a graph for it: the direction that changes more, against time. A graph already in use stays as it is, even one that is out of sight.
     // It starts with no fit, because most motion is a curve and a straight line's gradient would look like the answer
-    const setUp = (g) => g.fit === 'hand' || g.fit === 'curve' || !!(g.range || g.hand || g.curve.fn || g.curve.expr || g.view || g.fitRun) || Object.values(g.quantity).some(Boolean) || Object.values(g.curve.quantity).some(Boolean) || g.tools.stats || g.tools.area || g.tools.tan || g.resid
+    const setUp = (g) => g.fit === 'hand' || g.fit === 'curve' || !!(g.range || g.hand || g.curve.fn || g.curve.expr || g.view || g.fitRun) || Object.values(g.quantity).some(Boolean) || Object.values(g.curve.quantity).some(Boolean) || g.tools.stats || g.tools.area || g.tools.tan || g.resid || !!Predict.of(g)
       || !(doc.graphs.some(o => o !== g && o.x === g.x && o.y === g.y) || (doc.columns.length > 1 && g.x === doc.columns[0].id && g.y === doc.columns[1].id) || (g.fit === 'none' && g.x === t.id)); // axes the student chose
     const fresh = (c) => Object.assign(Model.newGraph(t.id, c.id), { fit: 'none' });
     const range = (k) => Math.max(...D.map(p => p[k])) - Math.min(...D.map(p => p[k])), yc = range('y') >= range('x') ? y : x;
     let gi = doc.graphs.findIndex((g, i) => i < doc.layout && g.x === t.id && g.y === yc.id), made = false;
-    if (!hasData) { doc.graphs = [yc, yc === y ? x : y, yc, yc].map(fresh); gi = 0; }
+    if (!hasData) { const mine = doc.graphs[doc.active].predict; doc.graphs = [yc, yc === y ? x : y, yc, yc].map(fresh); gi = 0; if (mine) doc.graphs[0].predict = mine; } // a prediction made before there was any data stays
     else if (gi < 0) {
       gi = doc.graphs.findIndex((g, i) => i >= doc.layout && !setUp(g)); // -1 when all four are in use: leave them alone
       if (gi >= 0) { made = true; doc.graphs[gi] = fresh(yc); doc.layout = gi < 2 ? 2 : 4; }
@@ -2889,9 +2964,10 @@ const Report = (() => {
   }
 
   // the lines a student can tick on or off under a graph: the same settings as on Data & Graph
-  function ticks(an) {
-    if (an.curve) return [an.curve.R && { k: 'curve', name: 'Curve' }, an.curve.hand && { k: 'model', name: 'By Hand' }].filter(Boolean);
-    return Graph.LINES.filter(l => an.L && an.L[l.k]).map(l => ({ k: l.k, name: l.name }));
+  function ticks(an, g) {
+    const mine = Predict.of(g) ? [{ k: 'predict', name: 'My Prediction' }] : [];
+    if (an.curve) return [an.curve.R && { k: 'curve', name: 'Curve' }, an.curve.hand && { k: 'model', name: 'By Hand' }].filter(Boolean).concat(mine);
+    return Graph.LINES.filter(l => an.L && an.L[l.k]).map(l => ({ k: l.k, name: l.name })).concat(mine);
   }
 
   // every piece in order: { key, kind: table | graph, title, label ("Table 1"), caption (the student's own, or ''), ... }
@@ -2904,10 +2980,10 @@ const Report = (() => {
       const x = data.find(c => c.id === doc.graphs[0].x) || data[0]; // the measured column that the rest go with
       add({ key: 'processed', kind: 'table', title: 'Processed Data', tables: runTables(doc, C, (x ? [x] : []).concat(made)) });
     }
-    const graphs = doc.graphs.slice(0, doc.layout).map((g, i) => ({ g, i, an: Graph.analyse(doc, C, g) })).filter(o => o.an.all.length);
+    const graphs = doc.graphs.slice(0, doc.layout).map(Predict.seen).map((g, i) => ({ g, i, an: Graph.analyse(doc, C, g) })).filter(o => o.an.all.length);
     for (const { g, i, an } of graphs) {
       const pic = Graph.svg(doc, an, g, `r${i}`, { layout: 1, print: true });
-      add({ key: `graph_${g.id}`, kind: 'graph', title: `Graph of ${an.yc.sym} Against ${an.xc.sym}`, svg: pic.svg, w: pic.W, h: pic.totalH, gi: i, ticks: ticks(an), show: g.show, eq: g.eq || 'labels' });
+      add({ key: `graph_${g.id}`, kind: 'graph', title: `Graph of ${an.yc.sym} Against ${an.xc.sym}`, svg: pic.svg, w: pic.W, h: pic.totalH, gi: i, ticks: ticks(an, g), show: g.show, eq: g.eq || 'labels' });
     }
     const res = graphs.map(({ g, an }) => {
       const runs = an.series.filter(s => s.P.length).length > 1 && an.fitRun ? an.fitRun.run.name : '', extra = [runs, g.range ? 'selected range' : ''].filter(Boolean).join(', ');
@@ -2922,7 +2998,7 @@ const Report = (() => {
   const star = (t, i, j) => j === 0 && t.off && t.off.includes(i) ? '*' : '';
   const tableHTML = (t, words) => `${t.title ? `<div class="rep-sub">${esc(t.title)}</div>` : ''}<div class="rep-scroll"><table class="rep${words ? ' words' : ''}"><thead><tr>${t.head.map(([a, b]) => `<th scope="col">${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${esc(c)}${star(t, i, j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<div class="muted small rep-note">${esc(t.note)}</div>` : ''}`;
   const EQ = { hidden: 'Hidden', labels: 'Labels', graph: 'In Graph', caption: 'Caption' };
-  const controls = (p) => p.ticks.length ? `<div class="rep-tools">${p.ticks.map(l => `<label><input type="checkbox" class="rep-line" data-g="${p.gi}" data-line="${l.k}"${p.show[l.k] ? ' checked' : ''}> ${l.name}</label>`).join('')}<button class="sm rep-eq" data-g="${p.gi}" data-menu="1">Equations: ${EQ[p.eq]} ▾</button></div>` : '';
+  const controls = (p) => p.ticks.length ? `<div class="rep-tools">${p.ticks.map(l => `<label><input type="checkbox" class="rep-line" data-g="${p.gi}" data-line="${l.k}"${p.show[l.k] ? ' checked' : ''}> ${l.name}</label>`).join('')}${p.ticks.some(l => l.k !== 'predict') ? `<button class="sm rep-eq" data-g="${p.gi}" data-menu="1">Equations: ${EQ[p.eq]} ▾</button>` : ''}</div>` : '';
   function card(p) {
     const body = p.kind === 'table' ? p.tables.map(t => tableHTML(t, p.words)).join('') : `<div class="rep-pic">${p.svg}</div>${controls(p)}`;
     const cap = `<div class="rep-cap${p.caption ? '' : ' blank'}"><label for="cap-${esc(p.key)}">${p.label}:</label><input class="cap-in" id="cap-${esc(p.key)}" data-key="${esc(p.key)}" value="${esc(p.caption)}" maxlength="300" placeholder="Write your caption"><span class="cap-print">${esc(p.caption)}</span></div>`;
@@ -3685,6 +3761,24 @@ const App = (() => {
   }
 
   const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
+  // a graph with its data, even while the student's prediction hides it on the page
+  const full = (g) => Graph.analyse(doc, C, Predict.seen(g));
+  function renderPredict(g) {
+    const hid = Predict.hides(g), b = $('#pred-hide');
+    patchHTML($('#pred-picks'), Predict.picks(g));
+    b.disabled = !Predict.of(g); b.textContent = hid ? 'Show My Data' : 'Hide My Data'; b.classList.toggle('primary', hid);
+    $('#pred-hint').textContent = Predict.hint(g);
+  }
+  // picking a shape for the first time hides the data; picking it again takes the prediction away
+  function pickShape(k) {
+    change(() => {
+      const g = G(), had = Predict.of(g);
+      if (had && had.k === k) return Predict.clear(g);
+      g.predict = { shape: k, hide: had ? g.predict.hide : true }; g.show.predict = true;
+    });
+    if (stOpen && Predict.hides(G())) closeStraighten(false);
+  }
+  function hideData(g, hide) { change(() => { g.predict.hide = hide; if (hide) g.show.predict = true; }); if (stOpen && hide) closeStraighten(false); }
   function renderCurveTools(g) {
     const on = g.fit === 'curve', cv = g.curve;
     patchHTML($('#curve-fn'), `<option value=""${on ? '' : ' selected'}>Choose an Equation…</option>${Curve.LIST.map(o => `<option value="${o.k}"${on && cv.fn === o.k ? ' selected' : ''}>${esc(o.name)}${o.eq ? `: ${esc(o.eq('y', 'x'))}` : ''}</option>`).join('')}${on ? '<option value="none">No Curve</option>' : ''}`);
@@ -3698,7 +3792,7 @@ const App = (() => {
 
   // Model by Hand starts away from the answer, so there is something to find
   function initModel(g) {
-    const an = Graph.analyse(doc, C, g), cv = an.curve; if (!cv || !cv.def) return null;
+    const an = full(g), cv = an.curve; if (!cv || !cv.def) return null;
     const best = cv.R ? cv.R.p : cv.def.params.map(() => 1), lo = [], hi = [];
     const p = best.map((v, i) => {
       if (cv.def.params[i] === 'φ') { lo.push(-3.142); hi.push(3.142); return 0; }
@@ -3721,9 +3815,9 @@ const App = (() => {
       $(`#tools-${b.dataset.tab}`).hidden = !on;
     }
     for (const eq of $$('.eq-btn')) { eq.hidden = g.fit === 'none' || (g.fit === 'curve') === (eq.id === 'eq-btn'); eq.textContent = `Equations: ${EQ_SHOW.find(o => o[0] === (g.eq || 'labels'))[2]} ▾`; }
-    renderCurveTools(g);
+    renderCurveTools(g); renderPredict(g);
     const lb = $('#line-btns');
-    const all = doc.graphs.slice(0, n).map(gi => Graph.analyse(doc, C, gi)), lines = g.fit === 'auto' || g.fit === 'hand', an0 = !lines ? null : all[doc.active], noBars = !!(an0 && an0.A && an0.A.noBars);
+    const all = doc.graphs.slice(0, n).map(gi => Graph.analyse(doc, C, gi)), lines = g.fit === 'auto' || g.fit === 'hand', mine = all[doc.active].hidden ? full(g) : all[doc.active], an0 = !lines ? null : mine, noBars = !!(an0 && an0.A && an0.A.noBars);
     lb.hidden = !lines;
     patchHTML(lb, Graph.LINES.filter(l => !(noBars && l.k !== 'best')).map(l => {
       const on = g.show[l.k], act = g.fit === 'hand' && Graph.handLine(an0, g) === l.k && on;
@@ -3736,7 +3830,7 @@ const App = (() => {
     $('#zoom-fit').disabled = !g.view;
     $('#origin').checked = !!g.origin;
     const runsWithData = doc.runs.filter(r => r.rows.length);
-    const used = all[doc.active].fitRun;
+    const used = mine.fitRun;
     for (const fr of $$('.fit-run')) {
       const m = fr.id === 'fit-run-m';
       fr.hidden = runsWithData.length < 2 || (m ? !(g.tools.stats || g.tools.area || g.tools.tan) : fr.id === 'fit-run' ? !lines : g.fit !== 'curve');
@@ -3746,7 +3840,7 @@ const App = (() => {
     for (let i = 0; i < n; i++) {
       const gi = doc.graphs[i], an = all[i], out = Graph.svg(doc, an, gi, i, { layout: n });
       geo[i] = out;
-      h += `<div class="gbox${n > 1 && i === doc.active ? ' active' : ''}${strike ? ' striking' : ''}" data-g="${i}">${n > 1 ? `<div class="gtitle">${esc(graphTitle(gi, i))}</div>` : ''}<div class="svgwrap">${out.svg}</div><div class="res">${n === 4 ? Graph.summary(an, gi) : Graph.results(doc, an, gi)}</div></div>`;
+      h += `<div class="gbox${n > 1 && i === doc.active ? ' active' : ''}${strike ? ' striking' : ''}" data-g="${i}">${n > 1 ? `<div class="gtitle">${esc(graphTitle(gi, i))}</div>` : ''}<div class="svgwrap">${out.svg}</div><div class="res">${n === 4 ? Graph.summary(an, gi, i) : Graph.results(doc, an, gi)}</div></div>`;
     }
     // four graphs: a line of results under each, and the full cards once, for the selected graph
     if (n === 4) h += `<div class="res full"><div class="gtitle">${esc(graphTitle(g, doc.active))}</div>${Graph.results(doc, all[doc.active], g)}</div>`;
@@ -3836,6 +3930,7 @@ const App = (() => {
   function renderStraighten() {
     if (!stOpen) return;
     const g = G(), an = Graph.analyse(doc, C, g), list = $('#st-list');
+    if (an.hidden) { list.innerHTML = '<p class="help">Your data is hidden while you predict. Press Show My Data first.</p>'; return; }
     if (!an.xc || !an.yc) { list.innerHTML = '<p class="help">Choose the columns to plot first.</p>'; return; }
     const P = an.FP; // the fitted run, without struck-out points, inside the selected range
     if (P.length < 3) { list.innerHTML = '<p class="help">Straightening needs at least three points on the graph.</p>'; return; }
@@ -4012,7 +4107,7 @@ const App = (() => {
         doc.columns = doc.columns.filter(o => o.id !== c.id);
         for (const o of doc.columns) { o.sources = o.sources.filter(s => s !== c.id); if (o.unc.col === c.id) o.unc = { kind: 'none', val: 0, col: null }; }
         for (const r of doc.runs) for (const row of r.rows) { delete row.v[c.id]; if (row.s) delete row.s[c.id]; }
-        for (const g of doc.graphs) { if (g.x === c.id || g.y === c.id) noTangents(g); if (g.x === c.id) { g.x = null; g.hand = null; g.view = null; } if (g.y === c.id) { g.y = null; g.hand = null; g.view = null; } }
+        for (const g of doc.graphs) { if (g.x === c.id || g.y === c.id) { noTangents(g); Predict.clear(g); } if (g.x === c.id) { g.x = null; g.hand = null; g.view = null; } if (g.y === c.id) { g.y = null; g.hand = null; g.view = null; } }
       });
       $(`th.col-h[data-col="${doc.columns[Math.min(next, doc.columns.length - 1)].id}"]`).focus();
     }
@@ -4067,7 +4162,7 @@ const App = (() => {
     if (had) toast('Your lines start again at the new place. Undo brings the old ones back.', false, 5000);
   }
   function initHand(g) {
-    const an = Graph.analyse(doc, C, Object.assign({}, g, { fit: 'auto' }));
+    const an = full(Object.assign({}, g, { fit: 'auto' }));
     if (!an.A) return null;
     const xs = an.FP.map(p => p.X), lo = Math.min(...xs), hi = Math.max(...xs), a = lo + (hi - lo) * 0.05, b = lo + (hi - lo) * 0.95;
     const seg = (l) => { const L = Fit.lineOf(l); return { x1: a, y1: L.m * a + L.c, x2: b, y2: L.m * b + L.c }; };
@@ -4116,7 +4211,7 @@ const App = (() => {
       const tr = $(`#table-wrap tr[data-row="${row}"]`); if (tr) tr.scrollIntoView({ block: 'nearest' });
       return;
     }
-    if (p.inside) { ev.preventDefault(); drag = { kind: 'range', gi, x0: p.x, sx0: p.sx, moved: false, placing, shift: ev.shiftKey }; }
+    if (p.inside && !Predict.hides(doc.graphs[gi])) { ev.preventDefault(); drag = { kind: 'range', gi, x0: p.x, sx0: p.sx, moved: false, placing, shift: ev.shiftKey }; }
   }
   function graphMove(ev) {
     if (!drag) return;
@@ -4171,7 +4266,7 @@ const App = (() => {
   function axisMenu(el) {
     const gi = +el.dataset.g, axis = el.dataset.axis, g = doc.graphs[gi];
     doc.active = gi;
-    menu(el, doc.columns.map(c => ({ label: axisTitle(c), on: g[axis] === c.id, act: () => change(() => { g[axis] = c.id; g.note = ''; g.view = null; g.range = null; g.hand = null; if (g.fit === 'hand') g.fit = 'auto'; g.tools.x = null; noTangents(g); g.curve.hand = null; g.curve.from = null; }) })));
+    menu(el, doc.columns.map(c => ({ label: axisTitle(c), on: g[axis] === c.id, act: () => { if (g[axis] === c.id) return; const had = Predict.of(g); change(() => { Predict.clear(g); g[axis] = c.id; g.note = ''; g.view = null; g.range = null; g.hand = null; if (g.fit === 'hand') g.fit = 'auto'; g.tools.x = null; noTangents(g); g.curve.hand = null; g.curve.from = null; }); if (had) toast('Your prediction was for the old axes, so it is gone. Undo brings it back.', false, 5000); } })));
   }
 
   // ---------- files ----------
@@ -4195,11 +4290,12 @@ const App = (() => {
     if (dirty && hasWork() && !(await confirmBox('Open this file in place of the current data? Changes you have not saved will be lost.', 'Open'))) return;
     const text = await file.text(), base = file.name.replace(/\.[^.]+$/, '');
     try {
-      let d, lost = '';
-      const csv = async () => { const kind = await commaFor(Files.splitRows(text)), made = Files.fromCSV(text, base, kind); if (kind) made.comma = kind; lost = Files.unreadCSV(text); return made; };
+      let d, lost = '', sheet = false;
+      const csv = async () => { const kind = await commaFor(Files.splitRows(text)), made = Files.fromCSV(text, base, kind); if (kind) made.comma = kind; lost = Files.unreadCSV(text); sheet = true; return made; };
       if (/\.(csv|tsv|txt)$/i.test(file.name)) d = await csv();
       else { try { d = Files.fromJSON(text); } catch (e) { const looksJSON = /\.(mvplot|json)$/i.test(file.name) || /^\s*[{[]/.test(text); if (!looksJSON && /[,\t]/.test(text.split('\n')[0])) d = await csv(); else throw e; } }
       if (!d.title || d.title === 'Untitled') d.title = base;
+      if (sheet && !hasData() && Predict.of(G())) d.graphs[0].predict = Object.assign({}, G().predict); // a prediction made before opening the data stays
       load(d, file.name, null);
       toast(`Opened ${file.name}.${lost}`, !!lost, lost ? 9000 : undefined);
     } catch (e) { toast(e.message, true); }
@@ -4268,7 +4364,7 @@ const App = (() => {
         return change(() => {
           if (g.fit !== 'hand') { g.show[k] = !g.show[k]; return; }
           if (!g.show[k]) { g.show[k] = true; g.handLine = k; }
-          else if (Graph.handLine(Graph.analyse(doc, C, g), g) !== k) g.handLine = k;
+          else if (Graph.handLine(full(g), g) !== k) g.handLine = k;
           else g.show[k] = false;
         });
       }
@@ -4280,6 +4376,8 @@ const App = (() => {
         const f = b.dataset.fit, g = G();
         return change(() => { g.fit = f; if (f === 'hand' && !g.hand) g.hand = initHand(g); });
       }
+      if (b.classList.contains('pred-pick')) return pickShape(b.dataset.shape);
+      if (b.classList.contains('pred-show')) { doc.active = +b.dataset.g; tool = 'predict'; strike = false; hideData(G(), false); return $('#pred-hide').focus({ preventScroll: true }); }
       if (b.classList.contains('resid-btn')) return change(() => { G().resid = !G().resid; });
       if (b.classList.contains('eq-btn')) { const g = G(); return menu(b, EQ_SHOW.map(([k, label]) => ({ label, checked: k === (g.eq || 'labels'), act: () => change(() => { g.eq = k; }) }))); }
       if (b.classList.contains('tan-mode') || b.classList.contains('tan-line') || b.classList.contains('tan-again')) {
@@ -4321,6 +4419,7 @@ const App = (() => {
         case 'rep-print': return printReport();
         case 'rep-back': openView('data'); return focusCell(0, doc.columns[0].id);
         case 'copy-graph': return copyGraph();
+        case 'pred-hide': return hideData(G(), !Predict.hides(G()));
         case 'row-menu': return menu(b, rowItems(at.row));
         case 'strike': strike = !strike; return renderGraphs();
         case 'curve-hand': return change(() => { const g = G(); g.curve.hand = g.curve.hand ? null : initModel(g); if (g.curve.hand) g.show.model = true; });
@@ -4329,7 +4428,7 @@ const App = (() => {
         case 'draw-lines': return change(() => { G().hand = initHand(G()); });
         case 'zoom-in': {
           const g = G(); if (!g.range) return;
-          const an = Graph.analyse(doc, C, g), [a, c] = g.range, P = an.all.filter(p => p.X >= a && p.X <= c);
+          const an = full(g), [a, c] = g.range, P = an.all.filter(p => p.X >= a && p.X <= c);
           const ys = P.length ? P.flatMap(p => [p.Y - p.eY, p.Y + p.eY]) : [an.S.y0, an.S.y1], pad = (Math.max(...ys) - Math.min(...ys)) * 0.08 || 1;
           return change(() => { g.view = { x0: a, x1: c, y0: Math.min(...ys) - pad, y1: Math.max(...ys) + pad }; });
         }
