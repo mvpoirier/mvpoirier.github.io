@@ -260,6 +260,12 @@ table.stats th { font-weight: 500; color: var(--muted); font-size: 12.5px; }
 .slide .m-val { width: 74px; min-height: 28px; padding: 3px 6px; font-size: 13px; } .slide .unit { min-width: 34px; font-size: 12.5px; }
 .tan .tan-x { width: 84px; }
 .tan-dot { pointer-events: none; }
+.t-handle { cursor: grab; }
+.tan-row { flex-wrap: wrap; gap: 6px 8px; } .tan-row .seg .sm { padding: 4px 9px; }
+.tan-picks { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .card.wide .tan-picks { margin-left: auto; }
+.tan-line { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; } .tan-line svg { width: 22px; height: 8px; }
+.tan-line.on { border-color: var(--c); background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--c); }
+.tan-again { margin-top: 6px; }
 .col-stats { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin-top: 6px; } .col-stats .k { font-size: 12.5px; color: var(--muted); }
 
 /* the Report page */
@@ -481,7 +487,7 @@ main.video { display: block; }
   <div id="report"></div>
 </main>
 
-<footer class="foot">MVPlot Beta 1.6.3 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
+<footer class="foot">MVPlot Beta 1.7 · Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI · Free for students · Your data stays on this computer.</footer>
 
 <aside id="straighten" class="st-panel" hidden aria-labelledby="st-h" role="dialog">
   <div class="st-head"><h2 id="st-h">Straighten the Graph</h2><span class="grow"></span><button id="st-close" class="sm">Close</button></div>
@@ -508,12 +514,12 @@ main.video { display: block; }
     <li><b>Straighten Graph:</b> when your graph curves, it shows your data re-plotted seven ways (such as T² against L, or ln T against ln L). Pick the one your theory predicts, and MVPlot adds the columns and draws the straight-line graph.</li>
     <li><b>Lines:</b> LOBF is the line of best fit. Max and Min are the steepest and shallowest lines that still pass through the error bars; the uncertainty in the gradient comes from them.</li>
     <li><b>Curve:</b> choose an equation or type your own, such as <code>A*exp(-t/tau)+C</code>. MVPlot finds the letters, each with its standard error. Try <b>Model by Hand</b> first, then compare. <b>Residuals</b> show how far each point is from the line or curve.</li>
-    <li><b>Measure:</b> statistics, the area under the graph, and the gradient of a tangent, for the whole run or the part you select.</li>
+    <li><b>Measure:</b> statistics, the area under the graph, and the gradient of a tangent, for the whole run or the part you select. The tangent can be <b>Automatic</b>, or drawn <b>By Hand</b>: drag it until it touches the curve, then drag the steepest (Max) and shallowest (Min) ones you could still accept.</li>
     <li><b>Video:</b> open a video of a moving object, set the scale and origin, and click the object in each frame. MVPlot sends t, x and y to a new run. The example videos are drawn by MVPlot and have known answers.</li>
     <li><b>Report:</b> your tables, your graphs and the equations of their lines, each with a <b>Copy</b> button for Word or Google Docs. Tick which lines to show and write your own captions there.</li>
     <li><b>Saving:</b> Save makes an <code>.mvplot</code> file you can open again. Your work is also kept in this browser in case the tab closes. On a shared computer, choose New, then Blank when you finish, to clear your work from this browser.</li>
   </ul>
-  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.6.3.</p>
+  <p class="muted small">Nothing you type or open is uploaded: MVPlot runs entirely in your browser. Made by <a href="https://mvpoirier.github.io/" target="_blank" rel="noopener">Mike Poirier</a> with the help of AI. Font: Inter (SIL Open Font License). Version Beta 1.7.</p>
   <div class="btn-row end"><button id="about-close" class="primary">Close</button></div>
 </div></div>
 
@@ -1098,7 +1104,7 @@ const Model = (() => {
   const newCurve = () => ({ fn: '', expr: '', hand: null, from: null, quantity: { name: '', expr: '', unit: '', known: '' } });
   function newGraph(x, y) {
     return { id: uid(), x: x || null, y: y || null, fit: 'auto', eq: 'labels', eqPos: null, hand: null, show: { best: true, max: true, min: true, curve: true, model: true }, handLine: 'best', fitRun: null, range: null, view: null, origin: true, quantity: { name: '', expr: '', unit: '', known: '' },
-      curve: newCurve(), tools: { stats: false, area: false, tan: false, x: null }, resid: false };
+      curve: newCurve(), tools: { stats: false, area: false, tan: false, x: null, hand: false, line: 'best', lines: null }, resid: false };
   }
   function newDoc() {
     const x = newColumn('x', ''), y = newColumn('y', '');
@@ -1115,6 +1121,8 @@ const Model = (() => {
   const viewOk = (v) => { const o = numsOf(v, ['x0', 'x1', 'y0', 'y1']); return o && wide(o.x0, o.x1) && wide(o.y0, o.y1) ? o : null; };
   const lineOk = (l) => numsOf(l, ['x1', 'y1', 'x2', 'y2']);
   function handOk(h) { const best = h && lineOk(h.best); return best ? { best, max: lineOk(h.max), min: lineOk(h.min) } : null; }
+  // tangents drawn by hand: an upright line has no gradient, so it is dropped
+  function tanLinesOk(h) { const o = handOk(h), ok = (l) => l && l.x1 !== l.x2 ? l : null; return o && ok(o.best) ? { best: o.best, max: ok(o.max), min: ok(o.min) } : null; }
   const text = (x, other) => typeof x === 'string' || typeof x === 'number' ? String(x) : other;
   function tidyColumn(c) {
     const kind = ['data', 'calc', 'mean'].includes(c.kind) ? c.kind : 'data', u = c.unc;
@@ -1140,7 +1148,7 @@ const Model = (() => {
     g.eq = oneOf(EQ_MODES, g.eq, 'labels'); g.eqPos = numsOf(g.eqPos, ['fx', 'fy']); g.handLine = oneOf(['best', 'max', 'min'], g.handLine, 'best'); g.origin = !!g.origin;
     g.quantity = Object.fromEntries(['name', 'expr', 'unit', 'known'].map(k => [k, text(g.quantity[k], '')]));
     const t = g.tools && typeof g.tools === 'object' ? g.tools : {};
-    g.curve = tidyCurve(g.curve); g.tools = { stats: !!t.stats, area: !!t.area, tan: !!t.tan, x: typeof t.x === 'number' && isFinite(t.x) ? t.x : null }; g.resid = !!g.resid;
+    g.curve = tidyCurve(g.curve); g.tools = { stats: !!t.stats, area: !!t.area, tan: !!t.tan, x: typeof t.x === 'number' && isFinite(t.x) ? t.x : null, hand: !!t.hand, line: tanLinesOk(t.lines) ? oneOf(['best', 'max', 'min'], t.line, 'best') : 'best', lines: tanLinesOk(t.lines) }; g.resid = !!g.resid;
     const range = Array.isArray(g.range) && g.range.length === 2 && g.range.every(x => typeof x === 'number' && isFinite(x)) ? g.range : null;
     return Object.assign(g, { id: safeId(g.id) || uid(), x: safeId(g.x), y: safeId(g.y), fitRun: safeId(g.fitRun), fit: ['none', 'auto', 'hand'].includes(g.fit) || (g.fit === 'curve' && Curve.LIST.some(o => o.k === g.curve.fn)) ? g.fit : 'auto', range, view: viewOk(g.view), hand: handOk(g.hand) });
   }
@@ -1716,7 +1724,41 @@ const Measure = (() => {
     return { v: pick.m, y: pick.y, u: used.length > 1 ? (Math.max(...ms) - Math.min(...ms)) / 2 : NaN, used: used.map(o => o.n) };
   }
 
-  return { stats, odd, area, tangent, byX };
+  // ---------- a tangent drawn by hand ----------
+  // the height of the graph at x, straight between the points: where the hand-drawn lines start
+  function heightAt(points, x) {
+    const P = byX(points), n = P.length; if (n < 2) return { error: 'A tangent needs at least two points with different x values.' };
+    const W = P[n - 1].X - P[0].X; if (x < P[0].X - W * 1e-9 || x > P[n - 1].X + W * 1e-9) return { error: 'Choose a place between the first and last points.' };
+    const i = Math.min(n - 1, Math.max(1, P.findIndex(p => p.X >= x))), a = P[i - 1], b = P[i];
+    return { y: x >= b.X ? b.Y : a.Y + (b.Y - a.Y) * Math.max(0, x - a.X) / (b.X - a.X) };
+  }
+  // an end of a line is read to a power of ten that is at most 1/400 of the axis, so the working on the card gives exactly the gradient shown
+  const readDp = (span) => -Math.floor(Math.log10(span / 400));
+  function read(v, span) { const d = readDp(span); return d >= 0 ? +v.toFixed(Math.min(d, 100)) : Math.round(v / 10 ** -d) * 10 ** -d; }
+  // a line of gradient m through (x, y), reaching `part` of the graph's width each way, with both ends inside the view S
+  function startLine(S, x, y, m, part) {
+    const w = S.x1 - S.x0, h = S.y1 - S.y0, seen = x >= S.x0 && x <= S.x1 && y >= S.y0 && y <= S.y1, within = (v, a, b, gap) => Math.max(a + gap, Math.min(b - gap, v));
+    if (!seen) return { x1: read(x - part * w, w), y1: read(y - m * part * w, h), x2: read(x + part * w, w), y2: read(y + m * part * w, h) };
+    const low = Math.min(y, S.y0 + 0.03 * h), high = Math.max(y, S.y1 - 0.03 * h);
+    const end = (t) => { t = within(t, S.x0, S.x1, 0.03 * w); const v = y + m * (t - x); return v < low ? x + (low - y) / m : v > high ? x + (high - y) / m : t; };
+    let a = end(x - part * w), b = end(x + part * w);
+    if (b - a < 0.05 * w) { a = within(x - 0.03 * w, S.x0, S.x1 - 0.06 * w, 0); b = a + 0.06 * w; } // in a corner: short, but with two ends to hold
+    const up = (t) => read(within(y + m * (t - x), S.y0, S.y1, 0), h);
+    return { x1: read(a, w), y1: up(a), x2: read(b, w), y2: up(b) };
+  }
+  // the three hand-drawn lines at x: { lines, set, v, u, max, min, wrong }. A line that has not been dragged yet has set[k] false: the tangent
+  // starts level (it must not give the answer away), Max and Min start a little either side of the student's tangent.
+  function byHand(T, S, x, y) {
+    const got = T.lines || {}, best = got.best || startLine(S, x, y, 0, 0.2), b = Fit.lineOf(best), up = b.m < 0 ? -1 : 1, turn = up * (S.y1 - S.y0) * 0.05 / ((S.x1 - S.x0) * 0.15);
+    const other = (k, m) => got[k] || (got.best && T.line === k ? startLine(S, x, b.m * x + b.c, m, 0.15) : null);
+    const lines = { best, max: other('max', b.m + turn), min: other('min', b.m - turn) }, F = Fit.facts({ best, max: got.max, min: got.min }), wrong = [];
+    const mx = F.mx ? F.mx.m : NaN, mn = F.mn ? F.mn.m : NaN;
+    // Max is always the steepest: the most negative one when the tangent falls. With a level tangent they must be on different sides
+    if (b.m !== 0 || (F.mx && F.mn)) { const s = b.m ? up : mx < mn ? -1 : 1; if (s * mx <= s * b.m) wrong.push('max'); if (s * mn >= s * b.m) wrong.push('min'); }
+    return { lines, set: { best: !!got.best, max: !!got.max, min: !!got.min }, v: got.best ? b.m : NaN, u: got.best ? F.dm : NaN, max: mx, min: mn, wrong };
+  }
+
+  return { stats, odd, area, tangent, byX, heightAt, read, readDp, byHand };
 })();
 
 // ===== 40-graph.js =====
@@ -1784,7 +1826,7 @@ const Graph = (() => {
     if (L && L.best) { const l = Fit.lineOf(L.best); fn = (x) => l.m * x + l.c; }
     const an = { angle: doc.angle, xc, yc, series, all, fitRun, FP, A, L, msg, curve, fn, S: scale(all, g), area: null, tan: null }, T = g.tools;
     if (T.area) { an.area = Measure.area(FP); if (an.area && fn) { const v = Curve.area(fn, an.area.x0, an.area.x1); if (isFinite(v)) an.area.fitted = v; } }
-    if (T.tan && T.x !== null && FP.length) an.tan = tangentAt(an, T.x);
+    if (T.tan && T.x !== null && FP.length) an.tan = T.hand ? handTangent(an, T) : tangentAt(an, T.x);
     return an;
   }
   // { def, R } for a fit, { def, error } when the points don't suit the equation, { error } when the equation can't be read
@@ -1803,6 +1845,13 @@ const Graph = (() => {
     const t = Measure.tangent(an.FP, x); if (t.error) return { x, error: t.error };
     const list = t.used.join(', ').replace(/, (\d+)$/, ' and $1');
     return { x, y: t.y, v: t.v, u: t.u, how: `From a smooth curve through the ${t.used.includes(5) ? 5 : t.used[0]} nearest points${isFinite(t.u) ? `. ± is half the range of the gradients from the nearest ${list} points` : ''}` };
+  }
+
+  // the tangent drawn by hand, with its Max and Min
+  function handTangent(an, T) {
+    const x = T.x, h = Measure.heightAt(an.FP, x); if (h.error) return { x, hand: true, error: h.error };
+    const y = an.curve && an.fn && isFinite(an.fn(x)) ? an.fn(x) : h.y; // on the fitted curve when there is one
+    return Object.assign({ x, y, hand: true }, Measure.byHand(T, an.S, x, y));
   }
 
   // a value written with the decimals that an uncertainty sets, and a power of ten shared with the best-fit line (so Max and Min
@@ -1877,7 +1926,7 @@ const Graph = (() => {
     let t = `. ${n} point${n > 1 ? 's' : ''}, ${r(an.xc, xs)}, ${r(an.yc, ys)}`;
     if (an.curve && an.curve.R && g.show.curve) t += `. Curve fit ${an.curve.def.eq}: ${Cards.params(an.curve).join(', ')}`;
     else if (!an.curve && an.L && an.L.best) { const F = Fit.facts(an.L); t += `. Line of best fit: gradient ${Cards.val(F.b.m, F.dm, 3)}, intercept ${Cards.val(F.b.c, F.dc, 3)}`; }
-    if (an.tan && !an.tan.error) t += `. Tangent at ${Cards.at(an.xc, an.tan.x)}: gradient ${Cards.val(an.tan.v, an.tan.u)}`;
+    if (an.tan && !an.tan.error && !(an.tan.hand && !an.tan.set.best)) t += `. Tangent${an.tan.hand ? ' drawn by hand' : ''} at ${Cards.at(an.xc, an.tan.x)}: gradient ${Cards.val(an.tan.v, an.tan.u)}`;
     return t + (g.range ? '. Part of the graph is selected' : '');
   }
 
@@ -1920,8 +1969,14 @@ const Graph = (() => {
       if (an.curve.hand) drawn.push([CURVES[1], (x) => an.curve.def.f(x, an.curve.hand)]);
       for (const [ln, f] of drawn) if (show[ln.k]) s += `<path class="curve" data-line="${ln.k}" d="${trace(f, S, X, Y)}" fill="none" stroke="${ln.color}" stroke-width="${ln.width}"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/>`;
     }
-    const tan = an.tan && !an.tan.error ? an.tan : null;
-    if (tan) { // a short straight line, two fifths of the width of the graph
+    // in a copied graph or the Report, a hand-drawn tangent appears once the student has dragged it
+    const tan = an.tan && !an.tan.error && !(print && an.tan.hand && !an.tan.set.best) ? an.tan : null;
+    const TL = tan && tan.hand ? [LINE.max, LINE.min, { k: 'best', name: 'Tangent', color: TAN, dash: '', width: 2 }].filter(ln => tan.lines[ln.k] && (!print || tan.set[ln.k])) : [];
+    for (const ln of TL) { // from end to end, and a little beyond
+      const l = tan.lines[ln.k], dx = (l.x2 - l.x1) * 0.05, dy = (l.y2 - l.y1) * 0.05;
+      s += `<line class="tangent" data-line="${ln.k}" x1="${X(l.x1 - dx)}" y1="${Y(l.y1 - dy)}" x2="${X(l.x2 + dx)}" y2="${Y(l.y2 + dy)}" stroke="${ln.color}" stroke-width="2"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/>`;
+    }
+    if (tan && !tan.hand) { // a short straight line, two fifths of the width of the graph
       const w = (S.x1 - S.x0) * 0.2, line = (x) => tan.y + tan.v * (x - tan.x), flat = Math.hypot(X(tan.x + w) - X(tan.x - w), Y(line(tan.x + w)) - Y(line(tan.x - w))), k = Math.min(1, (W - M.l - M.r) * 0.45 / flat);
       s += `<line class="tangent" x1="${X(tan.x - w * k)}" y1="${Y(line(tan.x - w * k))}" x2="${X(tan.x + w * k)}" y2="${Y(line(tan.x + w * k))}" stroke="${TAN}" stroke-width="2"/>`;
     }
@@ -1949,6 +2004,14 @@ const Graph = (() => {
       }
     }
     if (tan) s += `<circle class="tan-dot" cx="${X(tan.x)}" cy="${Y(tan.y)}" r="4" fill="#fff" stroke="${TAN}" stroke-width="2"/>`;
+    // round ends for the hand-drawn tangents: the chosen line's are larger and on top, and each has a wider ring to press on
+    if (!print) for (const ln of TL.slice().sort((a, b) => (a.k === g.tools.line) - (b.k === g.tools.line))) {
+      const l = tan.lines[ln.k], on = ln.k === g.tools.line;
+      for (const h of ['1', '2']) {
+        const cx = X(l['x' + h]), cy = Y(l['y' + h]); if (!(cx > M.l - 2 && cx < W - M.r + 2 && cy > M.t - 2 && cy < H - M.b + 2)) continue; // out of sight after zooming
+        s += `<g class="t-handle${on ? ' on' : ''}" data-line="${ln.k}" data-h="${h}"><circle cx="${cx}" cy="${cy}" r="14" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="${on ? 7 : 5}" fill="#fff" stroke="${ln.color}" stroke-width="2.2"/><circle cx="${cx}" cy="${cy}" r="1.8" fill="${ln.color}"/></g>`;
+      }
+    }
     // handles for lines drawn by hand: the line being moved has big handles, the others small ones
     if (hand && g.hand) {
       for (const k of ['max', 'min', 'best'].sort((a, b) => (a === moving) - (b === moving))) {
@@ -1966,7 +2029,11 @@ const Graph = (() => {
       const off = !show[ln.k], iw = 22 + 9 + ln.name.length * 7.5 + 8;
       items.push([iw, `<g class="legend-line" data-g="${gi}" data-line="${ln.k}"${off ? ' opacity="0.4"' : ''}><rect x="-4" y="-14" width="${iw - 4}" height="18" fill="transparent"/><line x1="0" y1="-4" x2="22" y2="-4" stroke="${ln.color}" stroke-width="${ln.width}"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="28" y="0"${off ? ' text-decoration="line-through"' : ''}>${ln.name}</text></g>`]);
     }
-    if (tan) items.push([22 + 9 + 7 * 7.5 + 8, `<line x1="0" y1="-4" x2="22" y2="-4" stroke="${TAN}" stroke-width="2"/><text x="28" y="0">Tangent</text>`]);
+    // the fit has a Max and Min of its own, so with both on the graph the tangent's say so
+    if (tan) for (const ln of tan.hand ? TL.slice().sort((a, b) => (b.k === 'best') - (a.k === 'best')) : [{ k: 'best', color: TAN, dash: '' }]) {
+      const name = ln.k === 'best' ? 'Tangent' : L && L.max ? `Tangent ${ln.name}` : ln.name;
+      items.push([22 + 9 + name.length * 7.5 + 8, `<line x1="0" y1="-4" x2="22" y2="-4" stroke="${ln.color}" stroke-width="2"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/><text x="28" y="0">${name}</text>`]);
+    }
     const shown = series.filter(x => x.P.length);
     if (shown.length > 1) for (const { run } of shown) items.push([24 + 7 * run.name.length, `${mark(shapeOf(run), 6, -4, 4.5, `fill="${run.color}"`)}<text x="16" y="0">${esc(run.name)}</text>`]);
     let legendBottom = M.t + 6, legendBox = null;
@@ -2086,7 +2153,7 @@ const Graph = (() => {
     </div>`;
   }
 
-  return { handLine, summary, svg, analyse, results, equations, whyLine, signedNum, sciE, SIZES, M, scale, LINES };
+  return { sciE, TAN, handLine, summary, svg, analyse, results, equations, whyLine, signedNum, sciE, SIZES, M, scale, LINES };
 })();
 
 // ===== 42-cards.js =====
@@ -2145,6 +2212,31 @@ const Cards = (() => {
     return h + '</div>';
   }
 
+  // By Hand: which of the three tangents to drag
+  const TANS = [{ k: 'best', name: 'Tangent', dash: '' }, { k: 'max', name: 'Max', dash: '7 5' }, { k: 'min', name: 'Min', dash: '2 4' }], tanColor = (k) => k === 'best' ? Graph.TAN : LINE[k].color;
+  const tanPicks = (T) => `<span class="tan-picks" role="group" aria-label="The line to drag"><span class="k">Drag:</span>${TANS.map(o => `<button class="sm tan-line${T.line === o.k ? ' on' : ''}" data-line="${o.k}" aria-pressed="${T.line === o.k}" style="--c:${tanColor(o.k)}"><svg viewBox="0 0 22 8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="${tanColor(o.k)}" stroke-width="2"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/></svg>${o.name}</button>`).join('')}</span>`;
+  // "(0.969 − 0.081) ÷ (1.80 − 0.60)": the readings at the two ends of a line, left end first
+  function working(l, S) {
+    const [a, b] = l.x1 < l.x2 ? ['1', '2'] : ['2', '1'];
+    const less = (k, span) => {
+      const p = l[k + b], q = l[k + a], big = Math.max(Math.abs(p), Math.abs(q)), P = big ? Math.floor(Math.log10(big)) : 0, E = P >= 5 || P <= -4 ? P : 0;
+      const places = (v) => { const [m, e] = (+v.toPrecision(12)).toExponential().split('e'); return (m.split('.')[1] || '').length - +e; }; // decimals a value needs
+      const dp = Math.min(12, Math.max(0, Measure.readDp(span) + E, places(p) + E, places(q) + E)), t = (v) => minus((v / 10 ** E).toFixed(dp));
+      return `(${t(p)} − ${q < 0 ? `(${t(q)})` : t(q)})${E ? `×10${sup(E)}` : ''}`;
+    };
+    return `${less('y', S.y1 - S.y0)} ÷ ${less('x', S.x1 - S.x0)}`;
+  }
+  function handCard(t, an, gu) {
+    if (!t.set.best) return '<div class="k">Drag the two round ends until the line just touches the curve here. If it should be level, press <b>Max</b>.</div>';
+    const known = isFinite(t.u) && t.u > 0, E = Graph.sciE(t.v, t.u), m = (v) => known ? Graph.signedNum(v, t.u, E) : minus(fmt(v, 3)), kv = (k, name) => t.set[k] ? `<b style="color:${tanColor(k)}">${name} ${m(t[k])}</b> · ` : '';
+    let h = `<div class="v">${val(t.v, t.u, 3)}${unit(gu)}</div>`;
+    h += `<div class="k">${kv('max', 'Max')}${kv('min', 'Min')}${t.set.max && t.set.min ? '± is ½(max − min)' : `Drag ${!t.set.max && !t.set.min ? 'Max and Min' : t.set.max ? 'Min' : 'Max'} too, to get the ±`}</div>`;
+    h += `<div class="k">Gradient = <span class="tan-working">${working(t.lines.best, an.S)}</span>, read from the two ends of your tangent.${t.set.max && t.set.min ? '' : ' Drag Max and Min to the steepest and shallowest tangents you could still accept.'}</div>`;
+    const WRONG = { max: `Max should be steeper than your tangent${t.v < 0 ? ': more negative, because this one falls' : ''}.`, min: 'Min should be less steep than your tangent.' };
+    if (t.wrong.length) h += `<div class="k warn">${t.v === 0 ? 'Max and Min should tilt opposite ways, because your tangent is level.' : t.wrong.map(k => WRONG[k]).join(' ')}</div>`;
+    return h + '<button class="sm tan-again" title="Put the lines back where they started">Start Again</button>';
+  }
+
   // Statistics, Area Under and Tangent
   function measure(doc, an, g) {
     const T = g.tools, { xc, yc, FP, fitRun, series } = an;
@@ -2168,9 +2260,10 @@ const Cards = (() => {
     }
     if (T.tan) {
       const t = an.tan;
-      h += `<div class="card tan" data-k="tan" data-g="${doc.graphs.indexOf(g)}"><div class="k">Tangent${note}</div><div class="q-edit"><label for="tan-x-${doc.graphs.indexOf(g)}">At ${esc(xc.sym)} =</label> <input class="tan-x" id="tan-x-${doc.graphs.indexOf(g)}" value="${t && isFinite(t.x) ? +t.x.toPrecision(6) : ''}" inputmode="decimal"> <span class="unit">${esc(xc.unit)}</span></div>`;
+      h += `<div class="card tan${T.hand ? ' wide' : ''}" data-k="tan" data-g="${doc.graphs.indexOf(g)}"><div class="k">Tangent${note}</div><div class="q-edit tan-row"><div class="seg" role="group" aria-label="How the tangent is drawn"><button class="sm tan-mode${T.hand ? '' : ' on'}" data-mode="auto" aria-pressed="${!T.hand}">Automatic</button><button class="sm tan-mode${T.hand ? ' on' : ''}" data-mode="hand" aria-pressed="${T.hand}">By Hand</button></div><label for="tan-x-${doc.graphs.indexOf(g)}">At ${esc(xc.sym)} =</label> <input class="tan-x" id="tan-x-${doc.graphs.indexOf(g)}" value="${t && isFinite(t.x) ? +t.x.toPrecision(6) : ''}" inputmode="decimal"> <span class="unit">${esc(xc.unit)}</span>${T.hand && t && !t.error ? tanPicks(T) : ''}</div>`;
       if (!t) h += '<div class="k">Click a point on the graph, or type a value.</div>';
       else if (t.error) h += `<div class="k warn">${esc(t.error)}</div>`;
+      else if (T.hand) h += handCard(t, an, gu);
       else h += `<div class="v">${val(t.v, t.u)}${unit(gu)}</div><div class="k">${esc(t.how)}.</div>`;
       h += '</div>';
     }
@@ -2524,7 +2617,7 @@ const Motion = (() => {
       if (gi >= 0) { made = true; doc.graphs[gi] = fresh(yc); doc.layout = gi < 2 ? 2 : 4; }
     }
     // a range, a line or a result belongs to the run it was made for, so such a graph keeps its run
-    if (gi >= 0) { const g = doc.graphs[gi], own = g.range || g.hand || g.fit === 'curve' || Object.values(g.quantity).some(Boolean); doc.active = gi; if (hasData && (made || !own)) g.fitRun = run.id; }
+    if (gi >= 0) { const g = doc.graphs[gi], own = g.range || g.hand || g.tools.lines || g.fit === 'curve' || Object.values(g.quantity).some(Boolean); doc.active = gi; if (hasData && (made || !own)) g.fitRun = run.id; }
     return { run, index: doc.runs.indexOf(run), graph: gi };
   }
 
@@ -3600,7 +3693,7 @@ const App = (() => {
     press($('#curve-hand'), !!cv.hand); press($('#curve-show'), g.show.curve);
     for (const b of $$('.resid-btn')) { b.hidden = g.fit === 'none' || on === !!b.closest('#tools-fit'); press(b, g.resid); }
     for (const b of $$('.tool-btn')) press(b, g.tools[b.dataset.tool]);
-    $('#measure-hint').textContent = g.tools.tan ? 'Click the graph to place the tangent. Hold Shift for a place between points.' : 'Drag across the graph to measure only part of it.';
+    $('#measure-hint').textContent = g.tools.tan && g.tools.hand && g.tools.x !== null ? 'Drag the round ends of the lines. Click the graph to choose another place.' : g.tools.tan ? 'Click the graph to place the tangent. Hold Shift for a place between points.' : 'Drag across the graph to measure only part of it.';
   }
 
   // Model by Hand starts away from the answer, so there is something to find
@@ -3919,7 +4012,7 @@ const App = (() => {
         doc.columns = doc.columns.filter(o => o.id !== c.id);
         for (const o of doc.columns) { o.sources = o.sources.filter(s => s !== c.id); if (o.unc.col === c.id) o.unc = { kind: 'none', val: 0, col: null }; }
         for (const r of doc.runs) for (const row of r.rows) { delete row.v[c.id]; if (row.s) delete row.s[c.id]; }
-        for (const g of doc.graphs) { if (g.x === c.id) { g.x = null; g.hand = null; g.view = null; } if (g.y === c.id) { g.y = null; g.hand = null; g.view = null; } }
+        for (const g of doc.graphs) { if (g.x === c.id || g.y === c.id) noTangents(g); if (g.x === c.id) { g.x = null; g.hand = null; g.view = null; } if (g.y === c.id) { g.y = null; g.hand = null; g.view = null; } }
       });
       $(`th.col-h[data-col="${doc.columns[Math.min(next, doc.columns.length - 1)].id}"]`).focus();
     }
@@ -3966,6 +4059,13 @@ const App = (() => {
     const p = pt.matrixTransform(svg.getScreenCTM().inverse()), { S, W, H, M } = o;
     return { sx: p.x, sy: p.y, x: S.x0 + (p.x - M.l) / (W - M.l - M.r) * (S.x1 - S.x0), y: S.y0 + (H - M.b - p.y) / (H - M.t - M.b) * (S.y1 - S.y0), inside: p.x >= M.l && p.x <= W - M.r && p.y >= M.t && p.y <= H - M.b };
   }
+  // tangents drawn by hand belong to one place, run and pair of axes: anything else starts them again
+  function noTangents(g) { g.tools.lines = null; g.tools.line = 'best'; }
+  function placeTangent(g, x) {
+    const T = g.tools, had = T.hand && T.lines; if (x === T.x) return renderGraphs();
+    change(() => { T.x = x; noTangents(g); });
+    if (had) toast('Your lines start again at the new place. Undo brings the old ones back.', false, 5000);
+  }
   function initHand(g) {
     const an = Graph.analyse(doc, C, Object.assign({}, g, { fit: 'auto' }));
     if (!an.A) return null;
@@ -3992,6 +4092,14 @@ const App = (() => {
       ev.preventDefault();
       drag = { kind: 'handle', gi, line: t.dataset.line, h: t.dataset.h, before: JSON.stringify(doc) };
       if (doc.graphs[gi].handLine !== t.dataset.line) { doc.graphs[gi].handLine = t.dataset.line; renderGraphs(); }
+      return;
+    }
+    const th = t.closest('.t-handle');
+    if (th) {
+      if (field && field.classList.contains('tan-x') && field.value !== field.defaultValue) { ev.preventDefault(); field.blur(); return; } // a new place was typed: the lines move there first
+      const T = doc.graphs[gi].tools, an = Graph.analyse(doc, C, doc.graphs[gi]);
+      ev.preventDefault(); drag = { kind: 'tan', gi, line: th.dataset.line, h: th.dataset.h, before: JSON.stringify(doc), from: Object.assign({}, an.tan.lines[th.dataset.line]), dx: p.x - an.tan.lines[th.dataset.line]['x' + th.dataset.h], dy: p.y - an.tan.lines[th.dataset.line]['y' + th.dataset.h], sx0: p.sx, sy0: p.sy };
+      if (T.line !== drag.line) { T.line = drag.line; renderGraphs(); }
       return;
     }
     const eb = t.closest('.eqbox');
@@ -4022,6 +4130,14 @@ const App = (() => {
     } else if (drag.kind === 'handle') {
       g.hand[drag.line]['x' + drag.h] = p.x; g.hand[drag.line]['y' + drag.h] = p.y;
       renderGraphs();
+    } else if (drag.kind === 'tan') {
+      if (!drag.moved && Math.abs(p.sx - drag.sx0) + Math.abs(p.sy - drag.sy0) < 2) return; // a press is not a drag
+      drag.moved = true;
+      const S = geo[drag.gi].S, w = S.x1 - S.x0, h = S.y1 - S.y0, T = g.tools, k = drag.line, l = Object.assign({}, (T.lines && T.lines[k]) || drag.from), other = l[drag.h === '1' ? 'x2' : 'x1'];
+      const x = Measure.read(Math.max(S.x0, Math.min(S.x1, p.x - drag.dx)), w), y = Measure.read(Math.max(S.y0, Math.min(S.y1, p.y - drag.dy)), h);
+      if (Math.abs(x - other) > 0.01 * w) l['x' + drag.h] = x; // never upright
+      l['y' + drag.h] = y; T.lines = Object.assign({ best: null, max: null, min: null }, T.lines, { [k]: l });
+      renderGraphs();
     } else if (drag.kind === 'range') {
       if (Math.abs(p.sx - drag.sx0) > 4) drag.moved = true;
       const svg = $(`.graph-svg[data-g="${drag.gi}"]`), o = geo[drag.gi];
@@ -4039,14 +4155,14 @@ const App = (() => {
       const o = geo[d.gi];
       if (d.moved && d.nx !== undefined) change(() => { g.eqPos = { fx: (d.nx - o.M.l) / (o.W - o.M.l - o.M.r), fy: (d.ny - o.M.t) / (o.H - o.M.t - o.M.b) }; });
       else renderGraphs();
-    } else if (d.kind === 'handle') {
+    } else if (d.kind === 'handle' || d.kind === 'tan') {
       if (JSON.stringify(doc) === d.before) renderGraphs(); else { undoStack.push(d.before); redoStack = []; changed(); }
     } else if (d.kind === 'range') {
       const p = svgPoint(d.gi, ev);
       if (d.moved && p) { const o = geo[d.gi].S, x1 = Math.max(o.x0, Math.min(o.x1, p.x)), x0 = Math.max(o.x0, Math.min(o.x1, d.x0)); change(() => { g.range = [Math.min(x0, x1), Math.max(x0, x1)]; if (g.fit === 'hand') g.hand = initHand(g); }); }
       else if (d.placing) {
         const xs = Graph.analyse(doc, C, g).FP.map(q => q.X); // the nearest point, or exactly there with Shift
-        if (xs.length) change(() => { g.tools.x = d.shift ? +d.x0.toPrecision(4) : xs.reduce((a, b) => Math.abs(b - d.x0) < Math.abs(a - d.x0) ? b : a); });
+        if (xs.length) placeTangent(g, d.shift ? +d.x0.toPrecision(4) : xs.reduce((a, b) => Math.abs(b - d.x0) < Math.abs(a - d.x0) ? b : a));
       }
       else if (g.range) change(() => { g.range = null; });
       else renderGraphs();
@@ -4055,7 +4171,7 @@ const App = (() => {
   function axisMenu(el) {
     const gi = +el.dataset.g, axis = el.dataset.axis, g = doc.graphs[gi];
     doc.active = gi;
-    menu(el, doc.columns.map(c => ({ label: axisTitle(c), on: g[axis] === c.id, act: () => change(() => { g[axis] = c.id; g.note = ''; g.view = null; g.range = null; g.hand = null; if (g.fit === 'hand') g.fit = 'auto'; g.tools.x = null; g.curve.hand = null; g.curve.from = null; }) })));
+    menu(el, doc.columns.map(c => ({ label: axisTitle(c), on: g[axis] === c.id, act: () => change(() => { g[axis] = c.id; g.note = ''; g.view = null; g.range = null; g.hand = null; if (g.fit === 'hand') g.fit = 'auto'; g.tools.x = null; noTangents(g); g.curve.hand = null; g.curve.from = null; }) })));
   }
 
   // ---------- files ----------
@@ -4166,6 +4282,19 @@ const App = (() => {
       }
       if (b.classList.contains('resid-btn')) return change(() => { G().resid = !G().resid; });
       if (b.classList.contains('eq-btn')) { const g = G(); return menu(b, EQ_SHOW.map(([k, label]) => ({ label, checked: k === (g.eq || 'labels'), act: () => change(() => { g.eq = k; }) }))); }
+      if (b.classList.contains('tan-mode') || b.classList.contains('tan-line') || b.classList.contains('tan-again')) {
+        const g = doc.graphs[+b.closest('.tan').dataset.g], T = g.tools, k = b.dataset.line;
+        if (b.dataset.mode ? T.hand === (b.dataset.mode === 'hand') : k === T.line) return;
+        return change(() => {
+          if (b.dataset.mode) T.hand = b.dataset.mode === 'hand';
+          else if (!k) noTangents(g);
+          else { // choosing Max or Min accepts the tangent where it is, so a level one can be the answer
+            const t = Graph.analyse(doc, C, g).tan;
+            if (!T.lines && k !== 'best') T.lines = { best: t.lines.best, max: null, min: null };
+            T.line = k;
+          }
+        });
+      }
       if (b.classList.contains('tool-btn')) {
         const k = b.dataset.tool, T = G().tools;
         change(() => { T[k] = !T[k]; });
@@ -4183,7 +4312,7 @@ const App = (() => {
             doc.runs.splice(runIdx, 1);
             if (!doc.runs.length) doc.runs.push(Model.newRun(0));
             runIdx = Math.max(0, Math.min(runIdx, doc.runs.length - 1));
-            doc.graphs.forEach(g => { if (g.fitRun === run.id) g.fitRun = null; });
+            doc.graphs.forEach(g => { if (g.fitRun === run.id) { g.fitRun = null; noTangents(g); } });
           });
           return $('.run-tab.on').focus();
         }
@@ -4247,7 +4376,7 @@ const App = (() => {
       if (t.id === 'run-name') return change(() => { doc.runs[runIdx].name = t.value.trim() || `Run ${runIdx + 1}`; });
       if (t.id === 'run-note') return change(() => { doc.runs[runIdx].note = t.value.trim(); });
       if (t.id === 'origin') return change(() => { G().origin = t.checked; });
-      if (t.classList.contains('fit-run')) return change(() => { const g = G(); g.fitRun = t.value; if (g.fit === 'hand') g.hand = initHand(g); });
+      if (t.classList.contains('fit-run')) return change(() => { const g = G(); g.fitRun = t.value; noTangents(g); if (g.fit === 'hand') g.hand = initHand(g); });
       if (t.id === 'curve-fn') {
         const k = t.value; if (!k) return renderGraphs();
         change(() => { const g = G(); if (k === 'none') { g.fit = 'auto'; return; } if (g.curve.fn !== k) Object.assign(g.curve, { fn: k, hand: null, from: null, quantity: Model.newCurve().quantity }); g.fit = 'curve'; g.show.curve = true; });
@@ -4265,7 +4394,7 @@ const App = (() => {
         const xc = Model.col(doc, doc.graphs[+t.closest('.tan').dataset.g].x), unit = xc ? xc.unit : '', s = t.value.trim();
         const v = parseNum(unit && s.endsWith(unit) ? s.slice(0, -unit.length) : s); // "1.25 s" is fine too
         if (Number.isNaN(v)) { toast(`“${s}” is not a number, so the tangent stays where it was.`, true); t.value = t.defaultValue; return; }
-        return change(() => { doc.graphs[+t.closest('.tan').dataset.g].tools.x = v; });
+        return placeTangent(doc.graphs[+t.closest('.tan').dataset.g], v);
       }
       if (t.id === 'file-in') { const f = t.files[0]; t.value = ''; return openFile(f); }
       if (t.closest('.card.q')) {
