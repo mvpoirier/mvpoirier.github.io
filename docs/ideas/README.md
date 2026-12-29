@@ -56,6 +56,6 @@ Evidence or reasoning.
 | [What's New Strip on Home and Projects](2026-12-28-whats-new-strip.md) | Home | Claude · 2026-12-28 | Built (2026-12-29) |
 | [Start With Your Course on the Physics Hub](2026-12-28-physics-hub-for-my-students.md) | Physics pages | Claude · 2026-12-28 | Built (2026-12-29) |
 | [Point Old Sims to Newer Versions](2026-12-28-sims-newer-version-links.md) | Portfolio and projects | Claude · 2026-12-28 | Checked |
-| [DP Physics IA Guide Page](2026-12-29-ia-guide-page.md) | Physics pages | Claude · 2026-12-29 | Accepted |
+| [DP Physics IA Guide Page](2026-12-29-ia-guide-page.md) | Physics pages | Claude · 2026-12-29 | Built (2026-12-29) |
 | [Show on the Board](2026-12-29-show-on-the-board.md) | Portfolio and projects | Claude · 2026-12-29 | Not doing |
 | [Find Your Topic](2026-12-29-find-your-topic.md) | Physics pages | Claude · 2026-12-29 | Not doing |

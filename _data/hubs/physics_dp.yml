@@ -17,6 +17,10 @@
       note: "Extras for teaching and learning"
       link: "https://drive.google.com/drive/folders/1TxSI2nMl2Cj8kDSBVJPbl0Y2g4ZIeB4z"
       icon: folder
+    - title: "DP Physics IA Guide"
+      note: "IA documents and tools, in order"
+      link: "/ia/"
+      icon: star
 
 - title: "Previous Course (First Exams 2016)"
   icon: book

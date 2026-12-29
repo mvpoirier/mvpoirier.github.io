@@ -19,6 +19,9 @@
         - title: "DP Physics Archive"
           link: "/physics_dp/"
           icon: book
+        - title: "IA Guide"
+          link: "/ia/"
+          icon: star
     - name: "MYP Science"
       links:
         - title: "MYP Science Lab"
