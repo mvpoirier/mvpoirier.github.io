@@ -61,7 +61,7 @@ None.
 
 | # | Verdict | Reason |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
+| 1 | Rejected | Opened 29 Dec: the link still shows Replit Professional Development: Project Based Learning, 26 to 28 July 2021, marked as ended. |
+| 2 | Confirmed | Redirects to science.nasa.gov/apod. Fixed. |
+| 3 | Needs Mike | The picture gave the builder's fetcher a server error too. Someone needs to look in a normal browser. |
+| 4 | Part confirmed | Grade Gorilla: note added. Vernier: rejected, a free Basic version still exists. Drive years: rejected, the archive pages already give them. |
