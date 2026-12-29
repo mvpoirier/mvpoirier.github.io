@@ -23,6 +23,15 @@
   var u = 'y02oki9hp', d = 'mozmail.com';
   document.querySelectorAll('a.mail').forEach(function (a) { a.href = 'mailto:' + u + '@' + d; });
 
+  // Embeds in posts print as links (shown only on paper: .print-link in site.css)
+  document.querySelectorAll('.prose iframe[src]').forEach(function (f) {
+    var p = document.createElement('p'), a = document.createElement('a');
+    p.className = 'print-link';
+    a.href = f.src; a.textContent = f.src.replace(/^https?:\/\//, '');
+    p.append((f.title || 'Embedded page') + ': ', a);
+    f.after(p);
+  });
+
   // Hero wave: two travelling waves and their standing-wave sum
   var cv = document.getElementById('wave');
   if (cv) {

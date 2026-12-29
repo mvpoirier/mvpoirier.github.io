@@ -382,11 +382,20 @@ pre.jets .k { color: var(--accent); font-weight: 600; } pre.jets .str { color: v
 .allbtn:hover .arrow { transform: translateX(5px); }
 .allbtn:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
 
+.print-link { display: none; } /* added by site.js after each embed; paper only */
 /* Printing: no menus or buttons, and cards don't split across pages */
 @media print {
   .skip, header.top, #wave, .jump, .postnav, footer.site .fnav, footer.site .fsocial { display: none; }
   .hero .wrap { padding-block: 24px; }
-  footer.site { margin-top: 32px; }
-  .proj, .pcard, .card, .tile, .pf-col, .prose pre, .prose img { break-inside: avoid; }
-  h1, h2, h3, h4 { break-after: avoid; }
+  footer.site { margin-top: 12px; }
+  footer.site .wrap { padding-block: 8px 0; }
+  .pgsec, .proj, .pcard, .card, .tile, .pf-col, .prose pre, .prose img { break-inside: avoid; }
+  h1, h2, h3, h4, .hub h2 + p { break-after: avoid; }
+  /* Long code lines wrap; line numbers go, as they wouldn't line up */
+  .prose pre, .prose pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .prose .rouge-gutter { display: none; }
+  /* Sims, videos and other embeds print as links */
+  .tile .cover, .player, .prose iframe { display: none; }
+  .tile::after { content: "mvpoirier.github.io" attr(href); font-family: var(--mono); font-size: .7rem; color: var(--muted); overflow-wrap: anywhere; }
+  .prose .print-link { display: block; font-size: .9rem; overflow-wrap: anywhere; }
 }

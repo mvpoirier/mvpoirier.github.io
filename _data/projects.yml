@@ -13,7 +13,7 @@
     - "Practice questions by topic"
     - "Mock Exams and Test Mode"
     - "Skills, recall, notes and stats"
-    - "Simulations and games"
+    - "Simulations and games, including live class games"
   button: "Open MVPhysics Lab ↗"
 
 - name: "MYP Science Lab"
@@ -58,6 +58,7 @@
     - "Rotating cycles, such as A to J days"
     - "Bump lessons forward when plans change"
     - "Unit planner and lesson sequences"
+    - "Seating plans, groups and a class timer"
     - "Duplex printing, and sync through a file with no sign-in"
   button: "Open MVPlanner ↗"
 

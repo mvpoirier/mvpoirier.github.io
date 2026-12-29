@@ -85,10 +85,10 @@ None.
 
 | # | Verdict | Reason |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
+| 1 | Confirmed | Fixed: code lines wrap in print. |
+| 2 | Confirmed | Fixed: each Projects section stays together. |
+| 3 | Confirmed | For the mvp-feedback project (`site/page.css`). |
+| 4 | Confirmed | Fixed: sims, videos and other embeds print as links. |
+| 5 | Not doing | Close and Back both work. |
+| 6 | Confirmed | For the mvp-feedback project. |
+| 7 | Confirmed | Live class games and MVPlanner's seating plans, groups and timer added, after checking both live apps. The rest left out to keep the cards short. |
