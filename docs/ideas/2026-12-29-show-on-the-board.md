@@ -1,5 +1,5 @@
 # Idea: Show on the Board
-Status: Checked
+Status: Not doing
 From: Claude · Date: 2026-12-29
 Area: Portfolio and projects
 
@@ -16,4 +16,4 @@ Quick for Mike and for other teachers using the apps.
 Fits the rules. Small: the codes are pictures made once, with no outside service or tracking. Live class games may already have their own way to join, so this is only for opening the app. Mock-up made. Suggestion: build.
 
 ## Decision
-(added by Mike, via the builder)
+No (Mike, 29 Dec 2026).
