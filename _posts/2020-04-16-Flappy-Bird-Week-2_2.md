@@ -3,12 +3,15 @@ published: true
 title: Flappy Bird Clone > Week 2.2 Progress
 topic: Coding
 layout: post
+excerpt: "Infinite pipes, hit detection and a try at two players."
 ---
-**Key Changes**
+## Key Changes
+
 - Added two players... but will return to one player.
 - Infinite pipes and hit detection.
 
-**pipe.js Class**
+## pipe.js Class
+
 ```javascript
     show() {
         if (!this.highlight) {
@@ -35,11 +38,12 @@ layout: post
     }
 ```
 
-**Current State**  
+## Current State
+
 **Player 1** = Spacebar  
 **Player 2** = Left Shift Key  
 <!--Added additional pixels to width and height to remove iframe scrolling -->
-<iframe loading="lazy" title="Embedded sketch" 
+<iframe loading="lazy" title="Flappy Bird Clone, Week 2.2 sketch" 
 width="475" height="625"
 frameborder="0" 
 src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK2_2/index.html">
@@ -47,6 +51,7 @@ src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK2_2/index.html"
 
 [Open the sketch in its own tab ↗](https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK2_2/index.html)
 
-**Next Steps**
+## Next Steps
+
 - Scoring
 - Pause Game on Game Over

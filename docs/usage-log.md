@@ -18,4 +18,4 @@ One line per finished Claude thread or session in this repo, newest at the botto
 | 2026-12-25 | Rename Science Lab on website | Claude Sonnet 5.6 | Medium | not shown to the session | ok |
 | 2026-12-28 | Check and improve the website | Claude Opus 5.6 | not shown | not shown to the session | ok |
 | 2026-12-28 | Finish all outstanding reviews (reviews 08 and 09) | Claude Opus 5.6 | medium | not shown | ok |
-| 2026-12-29 | Check and improve the website (recheck, print fixes, two new features) | Claude Opus 5.6, one mock-up by Fable | not shown | not shown to the session | ok |
+| 2026-12-29 | Check and improve the website (recheck, print fixes, two new features, blog and screen reader pass) | Claude Opus 5.6, one mock-up by Fable | not shown | not shown to the session | ok |

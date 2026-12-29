@@ -1,6 +1,6 @@
 ---
 published: true
-excerpt: "Develop a separate folder in posts, which will act as a category: 2019-ABA-CS"
+excerpt: "How course pages were set up in Jekyll in 2019, with the Liquid template code for listing the posts in a folder."
 title: Making Course Pages in Jekyll
 topic: Website
 layout: post

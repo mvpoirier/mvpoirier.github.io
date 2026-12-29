@@ -3,6 +3,7 @@ published: true
 title: Flappy Bird Clone > Week 3 Progress
 topic: Coding
 layout: post
+excerpt: "Back to a one player game, with a splash screen, sound effects, and current and record scores."
 ---
 ## Key Changes
 - Back to one player game
@@ -16,13 +17,14 @@ layout: post
 - Source Code: [GitHub Repository](https://github.com/mvpoirier/Javascript/tree/master/flappyBirdClones)
 
 <!--Added additional pixels to width and height to remove iframe scrolling -->
-<iframe loading="lazy" title="Embedded sketch" 
+<iframe loading="lazy" title="Flappy Bird Clone, Week 3 sketch" 
 width="475" height="625"
 frameborder="0" 
 src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK3/index.html">
 </iframe>
 
-**pipe.js - Colour Transition (x-axis)**
+### pipe.js - Colour Transition (x-axis)
+
 ```javascript
     show() {
         //draw the top and bottom of the rectangle (with spacing)
@@ -32,7 +34,8 @@ src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK3/index.html">
     }
 ```
 
-**bird.js - Colour Transition (y-axis)**
+### bird.js - Colour Transition (y-axis)
+
 ```javascript
     show() {
         //change colour of bird based on vertical location
@@ -41,7 +44,8 @@ src="https://mvpoirier.github.io/Javascript/flappyBirdClones/WEEK3/index.html">
     }
 ```
 
-**sketch.js - New Record After 1st Round**
+### sketch.js - New Record After 1st Round
+
 ```javascript
 function showScores() {
     if (score > maxScore) {

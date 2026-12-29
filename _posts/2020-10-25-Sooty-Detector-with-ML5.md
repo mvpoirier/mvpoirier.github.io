@@ -3,6 +3,7 @@ published: true
 title: Sooty MusCAT Detector with ML5.js
 topic: Coding
 layout: post
+excerpt: "A lockdown project that uses machine learning and image processing to find our cat Sooty in photos."
 ---
 ## When Life Gives You Lockdown... Make Things!
 - Still under COVID-19 lockdown restrictions, so I coded a project that uses machine learning and image processing.
@@ -12,7 +13,7 @@ layout: post
 
 ## The Program
 <!--Added additional 25 pixels to both width and height to remove iframe scrolling -->
-<iframe loading="lazy" title="Embedded sketch" 
+<iframe loading="lazy" title="Sooty Detector sketch" 
 width="825" height="625"
 frameborder="0" 
 src="https://mvpoirier.github.io/Javascript/sootyDetector/index.html">
@@ -21,7 +22,8 @@ src="https://mvpoirier.github.io/Javascript/sootyDetector/index.html">
 [Open the sketch in its own tab ↗](https://mvpoirier.github.io/Javascript/sootyDetector/index.html)
 
 ## How It Works in a Nutshell...
-**index.html - import p5.js and ml5.js libraries**
+### index.html - import p5.js and ml5.js libraries
+
 ```html
     <head>
         <meta charset="utf-8" />
@@ -31,7 +33,8 @@ src="https://mvpoirier.github.io/Javascript/sootyDetector/index.html">
     </head>
 ```
 
-**sketch.js - preload images, initiate ml5 object detector with COCO-SSD dataset**
+### sketch.js - preload images, initiate ml5 object detector with COCO-SSD dataset
+
 ```javascript
     function preload() {
         // Load all sooty#.jpg images from 1 to NUM
@@ -44,7 +47,8 @@ src="https://mvpoirier.github.io/Javascript/sootyDetector/index.html">
     }
 ```
 
-**sketch.js - if the object detected is a 'cat' draw a rectangle and label as Sooty!**
+### sketch.js - if the object detected is a 'cat' draw a rectangle and label as Sooty!
+
 ```javascript
     for (let i = 0; i < results.length; i++){
         let object = results[i];
