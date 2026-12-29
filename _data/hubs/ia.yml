@@ -1,0 +1,47 @@
+# Link cards on /ia/, drawn by _layouts/hub.html.
+# Each section: title, icon (a name from _includes/icon.html), optional flag, and cards.
+# Each card: title, note (the small grey line), link, and either icon (a name) or badge (1 to 3 letters).
+
+- title: "Plan"
+  icon: sparkle
+  cards:
+    - title: "Topic Approval Form"
+      note: "Brainstorm, then get your topic approved"
+      link: "https://drive.google.com/file/d/1MP6TvycGrDEkD_h73gCz5FA-yRZcJPPn/view"
+      icon: folder
+    - title: "Past IA and EE Topics"
+      note: "Topics and research questions, for ideas"
+      link: "https://drive.google.com/file/d/1js0pRRLGBPc40pxsKffXMl7eH1SNkehW/view"
+      icon: folder
+
+- title: "Measure and Analyse"
+  icon: tools
+  cards:
+    - title: "MVPlot"
+      note: "Graphs, error bars and uncertainties"
+      link: "/mvplot/"
+      icon: wave
+    - title: "Skills in the Study of Physics"
+      note: "Measurement, uncertainties and graphs"
+      link: "https://drive.google.com/file/d/1qACHas-aAYSp2OEeWZwuVMe_3krDs17m/view"
+      icon: folder
+    - title: "Statistics for Scientists"
+      note: "Comparing data (by Mike Holland)"
+      link: "/sims-sketches/#statisticalAnalysis"
+      icon: wave
+
+- title: "Write and Check"
+  icon: book
+  cards:
+    - title: "Lab Report Headings Guide"
+      note: "What goes in each section"
+      link: "https://drive.google.com/file/d/1mqT_ftU4sTFLfd83iTjJQBedEozsoFfk/view"
+      icon: folder
+    - title: "Student Checklist"
+      note: "Check your draft against each criterion"
+      link: "https://drive.google.com/file/d/1tYEhTG6qHswMvAiM5OO14-mpEhERakik/view"
+      icon: folder
+    - title: "Assessment Rubric"
+      note: "Predict your own score before you submit"
+      link: "https://drive.google.com/file/d/1lhUZPIl-nc1aPudTPrUhxZVwynTLwYDl/view"
+      icon: folder

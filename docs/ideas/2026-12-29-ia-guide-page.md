@@ -1,5 +1,5 @@
 # Idea: DP Physics IA Guide Page
-Status: Checked
+Status: Built (2026-12-29)
 From: Claude · Date: 2026-12-29
 Area: Physics pages
 
@@ -16,4 +16,4 @@ One link to give a class at the start of the IA. The blog post stays as it is.
 Fits the rules. Small: one data file and one short page using the existing hub layout. The documents are already shared publicly in the blog post. Mike should confirm they are still the versions he uses. Mock-up made (desktop, dark, phone). Suggestion: build.
 
 ## Decision
-(added by Mike, via the builder)
+Build it (Mike, 29 Dec 2026). Plan approved the same day.

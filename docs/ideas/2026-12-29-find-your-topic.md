@@ -1,5 +1,5 @@
 # Idea: Find Your Topic
-Status: Checked
+Status: Not doing
 From: Claude · Date: 2026-12-29
 Area: Physics pages
 
@@ -16,4 +16,4 @@ Students think in topics, not in apps.
 Fits the rules. Medium: a data file with links for 24 topics, which must be kept up to date as apps change. MVPhysics Lab has addresses for single notes and sims, but how they behave for visitors without access, and whether practice can open on one topic, still need checking. Only seven older sims exist here, so many topics would show few links. Mock-up made. Suggestion: later.
 
 ## Decision
-(added by Mike, via the builder)
+No (Mike, 29 Dec 2026).
