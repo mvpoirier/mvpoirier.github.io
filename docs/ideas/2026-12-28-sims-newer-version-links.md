@@ -1,5 +1,5 @@
 # Idea: Point Old Sims to Newer Versions
-Status: Checked
+Status: Accepted
 From: Claude · Date: 2026-12-28
 Area: Portfolio and projects
 
@@ -15,5 +15,7 @@ It sends students to the version that is kept up to date.
 ## Claude's check
 Fits the rules. Small job once the pairs are known, but Mike should confirm each pair, and a link straight to one sim needs MVPhysics Lab to support it (its own project). Suggestion: later.
 
+**2 Jan 2027:** MVPhysics Lab now has direct links to single sims, and they open without signing in (checked on the live site). Pairs found: Projectile Motion to Projectile Lab (`#sims/proj`), Dynamic Friction to Forces & Momentum (`#sims/forces`), Relativistic Velocity and Spacetime Intervals to Relativity Lab (`#sims/relativity`), Thermal Energy Transfer to Conduction Rod (`#sims/rod`). No direct match: SUVAT Question Generator and Paper 1B Practice.
+
 ## Decision
-(added by Mike, via the builder)
+Accept (Mike, 2 Jan 2027, in Workflow HQ). Plan it and ask for his go before building.
